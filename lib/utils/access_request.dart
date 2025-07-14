@@ -87,6 +87,7 @@ class AccessRequest {
     } on DioException catch (e) {
       if (_shouldShowToast(e.response?.data['message'])) {
         ToastTitle.showToast(e.response!.data['message']);
+        throw e.response!.data['message'];
       }
       return e.response;
     }

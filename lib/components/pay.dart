@@ -35,11 +35,6 @@ void showPayDialog() {
   );
 }
 
-final user = Get.find<UserLogic>();
-final trade = Get.find<PointsTradeLogic>();
-final alive = Get.find<PointsBaoLogic>();
-final products = Get.find<ProductsLogic>();
-
 class PinCodeExample extends StatefulWidget {
   const PinCodeExample({super.key});
 
@@ -48,6 +43,7 @@ class PinCodeExample extends StatefulWidget {
 }
 
 class PinCodeExampleState extends State<PinCodeExample> {
+  final user = Get.find<UserLogic>();
   TextEditingController textEditingController = TextEditingController();
   late FocusNode focusNode;
   @override
@@ -98,10 +94,12 @@ class PinCodeExampleState extends State<PinCodeExample> {
       autoDisposeControllers: false,
       onCompleted: (v) {
         try {
-          if (user.payType.value == 0) trade.transfer(v);
-          if (user.payType.value == 1) alive.getAliveTrade(v);
-          if (user.payType.value == 2) products.createProduct(v);
-          Navigator.pop(context);
+          if (user.payType.value == 0) Get.find<PointsTradeLogic>().transfer(v);
+          if (user.payType.value == 1)
+            Get.find<PointsBaoLogic>().getAliveTrade(v);
+          if (user.payType.value == 2)
+            Get.find<ProductsLogic>().createProduct(v);
+          Get.back();
         } catch (e) {
           print(e);
         }

@@ -1,5 +1,3 @@
-// utils/toast_utils.dart
-
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -12,7 +10,7 @@ class ToastTitle {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.CENTER,
       timeInSecForIosWeb: 2,
-      backgroundColor: Colors.black38,
+      backgroundColor: Colors.black87,
       textColor: Colors.white,
       fontSize: 14.0,
     );

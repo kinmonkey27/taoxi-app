@@ -63,10 +63,10 @@ class _PointsTradePageState extends State<PointsTradePage> {
                       children: [
                         Container(
                           padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: const Row(
+                          child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
+                              const Text(
                                 '接收地址',
                                 style: TextStyle(
                                     fontSize: 16, fontWeight: FontWeight.w600),
@@ -338,7 +338,8 @@ class _PointsTradePageState extends State<PointsTradePage> {
 }
 
 class Friend extends StatelessWidget {
-  const Friend({super.key});
+  final trade = Get.find<PointsTradeLogic>();
+  Friend({super.key});
 
   @override
   Widget build(BuildContext context) {

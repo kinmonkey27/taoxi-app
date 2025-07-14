@@ -1,6 +1,7 @@
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/divider.dart';
 import 'package:boss_im/components/pay.dart';
+import 'package:boss_im/getX/user_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,6 +18,7 @@ class PointsBaoTradePage extends StatefulWidget {
 
 class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
   final alive = Get.find<PointsBaoLogic>();
+  final user = Get.find<UserLogic>();
 
   String getDay() {
     return DateFormat('MM-dd').format(DateTime.now().add(Duration(days: 2)));
