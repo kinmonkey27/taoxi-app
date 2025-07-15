@@ -151,20 +151,32 @@ class _ContentState extends State<Content> {
                         },
                         behavior: HitTestBehavior.translucent,
                         child: Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 16.w, vertical: 12.h),
+                          padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
                           child: Column(
                             children: [
                               Row(
                                 children: [
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(22.w),
-                                    child: Image.network(
-                                      item.userInfo.avatar,
-                                      height: 44.w,
-                                      width: 44.h,
-                                      fit: BoxFit.cover,
-                                    ),
+                                  Stack(
+                                    children: [
+                                      ClipRRect(
+                                        borderRadius:
+                                            BorderRadius.circular(22.w),
+                                        child: Image.network(
+                                          item.userInfo.avatar,
+                                          height: 44.w,
+                                          width: 44.h,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                      Positioned(
+                                        bottom: 0,
+                                        right: 0,
+                                        child: Image.network(
+                                          item.userContributionInfo.gradeIcon,
+                                          width: 20.w,
+                                        ),
+                                      )
+                                    ],
                                   ),
                                   SizedBox(width: 12.w),
                                   Expanded(
@@ -177,14 +189,14 @@ class _ContentState extends State<Content> {
                                           style: TextStyle(
                                             fontWeight: FontWeight.w600,
                                             color: Color(0xff333333),
-                                            fontSize: 16,
+                                            fontSize: 16.w,
                                           ),
                                         ),
                                         Text(
                                           item.createdAt.toString(),
                                           style: TextStyle(
                                               color: Color(0xff999999),
-                                              fontSize: 12),
+                                              fontSize: 12.w),
                                         ),
                                       ],
                                     ),
@@ -200,54 +212,37 @@ class _ContentState extends State<Content> {
                                 ],
                               ),
                               if (isExpanded) SizedBox(height: 12.h),
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                                decoration: BoxDecoration(
-                                  color: Color(0xfff7f7f7),
-                                  borderRadius: BorderRadius.circular(8),
+                              if (isExpanded)
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 12.w, vertical: 12.h),
+                                  decoration: BoxDecoration(
+                                    color: Color(0xfff7f7f7),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      inviteRow(
+                                        '算力包冻结',
+                                        item.userContributionInfo.pledge
+                                            .toString(),
+                                      ),
+                                      SizedBox(height: 4.h),
+                                      inviteRow(
+                                        '社区邀请人数',
+                                        item.userContributionInfo.invite
+                                            .toString(),
+                                      ),
+                                      SizedBox(height: 4.h),
+                                      inviteRow(
+                                        '社区冻结',
+                                        item.userContributionInfo
+                                            .communityPledge
+                                            .toString(),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                child: isExpanded
-                                    ? Column(
-                                        children: [
-                                          Container(
-                                            margin: EdgeInsets.symmetric(
-                                                vertical: 12.h),
-                                            child: Column(
-                                              children: [
-                                                inviteRow(
-                                                  '社区邀请人数',
-                                                  item.userContributionInfo
-                                                      .invite
-                                                      .toString(),
-                                                ),
-                                                SizedBox(height: 4.h),
-                                                inviteRow(
-                                                  '消费BTB',
-                                                  item.userContributionInfo
-                                                      .expend
-                                                      .toString(),
-                                                ),
-                                                SizedBox(height: 4.h),
-                                                inviteRow(
-                                                  '贡献值',
-                                                  item.userContributionInfo
-                                                      .contribute
-                                                      .toString(),
-                                                ),
-                                                SizedBox(height: 4.h),
-                                                inviteRow(
-                                                  '软件算力包BTB',
-                                                  item.userContributionInfo
-                                                      .pledge
-                                                      .toString(),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      )
-                                    : null,
-                              ),
                             ],
                           ),
                         ),

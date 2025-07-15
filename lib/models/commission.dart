@@ -1,15 +1,15 @@
 class InviteCommissionsModel {
-  final int userUuid;
-  final int orgUuid;
-  final String type;
-  final int otherSide;
-  final int otherSideNum;
-  final int otherSideCode;
-  final String mark;
+  final dynamic userUuid;
+  final dynamic orgUuid;
+  final dynamic type;
+  final dynamic otherSide;
+  final dynamic otherSideNum;
+  final dynamic otherSideCode;
+  final dynamic mark;
   final dynamic contribution;
-  final String updatedAt;
-  final String createdAt;
-  final String id;
+  final dynamic updatedAt;
+  final dynamic createdAt;
+  final dynamic id;
   final ClientInfoModel userInfo;
   final CommissionsInfoModel userContributionInfo;
 
@@ -129,6 +129,8 @@ class CommissionsInfoModel {
   final dynamic contribute;
   final dynamic income;
   final dynamic pledge;
+  final dynamic communityPledge;
+  final dynamic gradeIcon;
 
   CommissionsInfoModel({
     required this.invite,
@@ -136,6 +138,8 @@ class CommissionsInfoModel {
     required this.contribute,
     required this.income,
     required this.pledge,
+    required this.communityPledge,
+    required this.gradeIcon,
   });
 
   factory CommissionsInfoModel.fromJson(Map<String, dynamic> json) {
@@ -145,6 +149,8 @@ class CommissionsInfoModel {
       contribute: json['contribute'],
       income: json['income'],
       pledge: json['pledge'],
+      communityPledge: json['community_pledge'],
+      gradeIcon: json['grade_icon'],
     );
   }
 }

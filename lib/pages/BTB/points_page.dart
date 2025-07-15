@@ -18,7 +18,7 @@ class PointsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return VisibilityDetector(
-      key: const Key('PointsPageKey'), // 固定 key
+      key: const Key('Key'), // 固定 key
       onVisibilityChanged: (info) {
         if (info.visibleFraction > 0.5) {
           points.type.value = 'all';
@@ -47,54 +47,81 @@ class PointsPage extends StatelessWidget {
                   points.refreshData();
                 },
                 child: ListView(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                   children: [
-                    Column(
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          height: 200.h,
-                          padding: EdgeInsets.fromLTRB(36.w, 20.h, 36.w, 0),
-                          decoration: const BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage('assets/images/BTB_bg.png'),
-                              fit: BoxFit.fitHeight,
-                            ),
+                    AspectRatio(
+                      aspectRatio: 345 / 200,
+                      child: Container(
+                        padding: EdgeInsets.fromLTRB(36.w, 20.h, 36.w, 0),
+                        decoration: const BoxDecoration(
+                          image: DecorationImage(
+                            image: AssetImage('assets/images/BTB_bg.png'),
+                            fit: BoxFit.cover,
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'BTB账户余额',
-                                    style: TextStyle(
-                                        color: Color(0xffffffff),
-                                        fontSize: 13.w),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'BTB账户余额',
+                                  style: TextStyle(
+                                      color: Color(0xffffffff), fontSize: 13.w),
+                                ),
+                                Text(
+                                  user.infoModel.value?.valueOrg.total
+                                          .toString() ??
+                                      '0',
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 28.w,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xffffffff),
                                   ),
-                                  Text(
-                                    user.infoModel.value?.valueOrg.total
-                                            .toString() ??
-                                        '0',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 28.w,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xffffffff),
-                                    ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 18.h),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '待结算',
+                                        style: TextStyle(
+                                            color: Color(0xffffffff),
+                                            fontSize: 12.w),
+                                      ),
+                                      Text(
+                                        formatNumber(
+                                          user.infoModel.value?.valueOrg.freeze
+                                                  .toString() ??
+                                              '0',
+                                        ),
+                                        style: TextStyle(
+                                          color: Color(0xffffffff),
+                                          fontSize: 19.w,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
-                              SizedBox(height: 18.h),
-                              Row(
-                                children: [
-                                  Expanded(
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    padding: EdgeInsets.only(left: 20.w),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '待结算',
+                                          '可用',
                                           style: TextStyle(
                                               color: Color(0xffffffff),
                                               fontSize: 12.w),
@@ -102,7 +129,7 @@ class PointsPage extends StatelessWidget {
                                         Text(
                                           formatNumber(
                                             user.infoModel.value?.valueOrg
-                                                    .freeze
+                                                    .balance
                                                     .toString() ??
                                                 '0',
                                           ),
@@ -115,81 +142,47 @@ class PointsPage extends StatelessWidget {
                                       ],
                                     ),
                                   ),
-                                  Expanded(
-                                    child: Container(
-                                      padding: EdgeInsets.only(left: 20.w),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            '可用',
-                                            style: TextStyle(
-                                                color: Color(0xffffffff),
-                                                fontSize: 12.w),
-                                          ),
-                                          Text(
-                                            formatNumber(
-                                              user.infoModel.value?.valueOrg
-                                                      .balance
-                                                      .toString() ??
-                                                  '0',
-                                            ),
-                                            style: TextStyle(
-                                              color: Color(0xffffffff),
-                                              fontSize: 19.w,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                              Spacer(),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: pointsButton(
-                                      'assets/images/icons/BTB_trade.png',
-                                      '互转',
-                                      onTap: () {
-                                        if (user.userModel.value!
-                                                .idAuthStatus ==
-                                            0) {
-                                          authDialog();
-                                        } else {
-                                          Get.toNamed(
-                                              AppRoutes.pointsTradePage);
-                                        }
-                                      },
-                                    ),
+                                )
+                              ],
+                            ),
+                            Spacer(),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: pointsButton(
+                                    'assets/images/icons/BTB_trade.png',
+                                    '互转',
+                                    onTap: () {
+                                      if (user.userModel.value!.idAuthStatus ==
+                                          0) {
+                                        authDialog();
+                                      } else {
+                                        Get.toNamed(AppRoutes.pointsTradePage);
+                                      }
+                                    },
                                   ),
-                                  Container(
-                                      width: .5,
-                                      color: Color(0xffDFDFDF),
-                                      height: 20),
-                                  Expanded(
-                                    child: pointsButton(
-                                      'assets/images/icons/BTB_code.png',
-                                      'BTB收取码',
-                                      onTap: () {
-                                        Get.toNamed(
-                                            AppRoutes.pointsPaymentPage);
-                                      },
-                                    ),
+                                ),
+                                Container(
+                                    width: .5,
+                                    color: Color(0xffDFDFDF),
+                                    height: 20),
+                                Expanded(
+                                  child: pointsButton(
+                                    'assets/images/icons/BTB_code.png',
+                                    'BTB收取码',
+                                    onTap: () {
+                                      Get.toNamed(AppRoutes.pointsPaymentPage);
+                                    },
                                   ),
-                                ],
-                              ),
-                            ],
-                          ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                     GridView.count(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 10.h),
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
                       crossAxisCount: 2,
                       mainAxisSpacing: 10,
                       crossAxisSpacing: 10,
@@ -239,7 +232,6 @@ class PointsPage extends StatelessWidget {
                       behavior: HitTestBehavior.translucent,
                       child: Container(
                           padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
-                          margin: EdgeInsets.symmetric(horizontal: 16.w),
                           decoration: BoxDecoration(
                             color: Color(0xffffffff),
                             borderRadius: BorderRadius.circular(8),
@@ -279,9 +271,33 @@ class PointsPage extends StatelessWidget {
                                   final item = points.list[index];
                                   return ListTile(
                                     contentPadding: EdgeInsets.zero,
-                                    title: Text(
-                                      PointsTypeEnum.getLabel(item.changeType),
-                                      style: TextStyle(fontSize: 14.w),
+                                    title: Row(
+                                      children: [
+                                        Text(
+                                          PointsTypeEnum.getLabel(
+                                              item.changeType),
+                                          style: TextStyle(fontSize: 14.w),
+                                        ),
+                                        if (item.changeType == 'aliveOutDo')
+                                          Tooltip(
+                                            message:
+                                                '转出申请提交后，当天晚上0点起转出积分将恢复为可用状态，您的贡献值将同步更新',
+                                            child: Icon(
+                                              Icons.info,
+                                              color: Color(0xff000000),
+                                              size: 15.w,
+                                            ),
+                                            padding: EdgeInsets.all(12.w),
+                                            margin: EdgeInsets.symmetric(
+                                                horizontal: 80.w),
+                                            decoration: BoxDecoration(
+                                              color: Color(0x99000000),
+                                              borderRadius:
+                                                  BorderRadius.circular(6.w),
+                                            ),
+                                            triggerMode: TooltipTriggerMode.tap,
+                                          ),
+                                      ],
                                     ),
                                     subtitle: Text(
                                       item.createdAt,

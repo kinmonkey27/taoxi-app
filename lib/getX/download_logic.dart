@@ -22,7 +22,7 @@ class DownloadLogic extends GetxController {
 
   @override
   void onInit() {
-    getPackageInfo();
+    versionDialog();
     super.onInit();
   }
 
@@ -36,148 +36,202 @@ class DownloadLogic extends GetxController {
 
   Future<void> versionDialog() async {
     await getPackageInfo();
-
     if (versionModel.value != null) {
       // 版本不同时弹出更新提示
       if (versionModel.value!.version != version.value) {
         await Get.dialog(
           AlertDialog(
-            contentPadding: EdgeInsets.zero,
+            // contentPadding: EdgeInsets.zero,
             insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12), // 设置圆角
             ),
             backgroundColor: Colors.transparent,
             content: Obx(
-              () => Container(
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage('assets/images/version_update.png'),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                width: 280.w,
-                height: 365.h,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(height: 120.h),
-                    Text(
-                      '发现新版本',
-                      style: TextStyle(
-                        color: Color(0xff333333),
-                        fontSize: 18.w,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Text(
-                      'V${versionModel.value!.version}',
-                      style:
-                          TextStyle(color: Color(0xff999999), fontSize: 13.w),
-                    ),
-                    Container(
+              () => Stack(
+                children: [
+                  Container(
                       decoration: BoxDecoration(
-                        color: Color(0xffffffff),
-                        borderRadius: BorderRadius.circular(12),
+                        image: const DecorationImage(
+                          image: AssetImage('assets/images/version_bg.png'),
+                          fit: BoxFit.cover,
+                        ),
+                        borderRadius: BorderRadius.circular(16),
                       ),
                       padding: EdgeInsets.symmetric(
                           horizontal: 24.w, vertical: 12.h),
+                      margin: EdgeInsets.only(top: 36.h),
+                      width: 280.w,
+                      height: 320.h,
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(
-                            height: 84.h,
-                            child: ListView(
+                          SizedBox(height: 22.h),
+                          Text(
+                            '发现新版本',
+                            style: TextStyle(
+                              color: Color(0xff333333),
+                              fontSize: 18.w,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 8.h),
+                          Text(
+                            'V${versionModel.value!.version}',
+                            style: TextStyle(
+                                color: Color(0xff999999), fontSize: 13.w),
+                          ),
+                          SizedBox(height: 15.h),
+                          Text(
+                            '更新内容：',
+                            style: TextStyle(
+                              color: const Color(0xff333333),
+                              fontSize: 14.w,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 10.h),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Color(0xffffffff),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  '更新内容：',
-                                  style: TextStyle(
-                                    color: Color(0xff333333),
-                                    fontWeight: FontWeight.w600,
+                                SizedBox(
+                                  height: 80.h,
+                                  child: ListView(
+                                    children: [
+                                      Text(
+                                        versionModel.value?.content ?? '',
+                                        style: TextStyle(
+                                          color: Color(0xff333333),
+                                          fontSize: 12.w,
+                                          height: 1.5.h,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                SizedBox(height: 8.h),
-                                Text(
-                                  versionModel.value?.content ?? '',
-                                  style: TextStyle(
-                                    color: Color(0xff333333),
-                                    fontSize: 12.w,
-                                    height: 1.8,
-                                  ),
-                                ),
+                                SizedBox(height: 20.h),
+                                isDownloading.value
+                                    ? Column(
+                                        children: [
+                                          SizedBox(height: 40.h),
+                                          Container(
+                                            height: 2.h, // 设置进度条的高度
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(1.h),
+                                            ),
+                                            child: LinearProgressIndicator(
+                                              value: downloadProgress
+                                                  .value, // 绑定下载进度
+                                              backgroundColor:
+                                                  Color(0xfff5f5f5),
+                                              color: Color(0xff1576FF), // 进度条颜色
+                                            ),
+                                          ),
+                                          SizedBox(height: 6.h),
+                                          Text(
+                                            downloadProgress.value < 1
+                                                ? '请勿退出，正在下载 ${(downloadProgress.value * 100).toStringAsFixed(0)}%'
+                                                : '下载完成 100%', // 下载完成后显示“下载完毕”
+                                            style: TextStyle(
+                                                color: Color(0xff333333),
+                                                fontSize: 12),
+                                          ),
+                                        ],
+                                      )
+                                    : Column(
+                                        children: [
+                                          Row(
+                                            children: [
+                                              if (versionModel.value!.isForce ==
+                                                  0)
+                                                Expanded(
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      Get.back();
+                                                      if (isDownloading.value ==
+                                                          true) {
+                                                        cancelDownload();
+                                                      }
+                                                    },
+                                                    behavior: HitTestBehavior
+                                                        .translucent,
+                                                    child: Container(
+                                                      decoration: BoxDecoration(
+                                                        color:
+                                                            Color(0x101E242E),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8.r),
+                                                      ),
+                                                      height: 38.h,
+                                                      alignment:
+                                                          Alignment.center,
+                                                      child: Text(
+                                                        '以后再说',
+                                                        style: TextStyle(
+                                                          color:
+                                                              Color(0xff999999),
+                                                          fontSize: 14.w,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              if (versionModel.value!.isForce ==
+                                                  0)
+                                                SizedBox(width: 16.w),
+                                              Expanded(
+                                                child: AuthButton(
+                                                  height: 38.h,
+                                                  fontSize: 14.w,
+                                                  text: '立即更新',
+                                                  onPressed: () async {
+                                                    if (Platform.isAndroid) {
+                                                      await startDownload(
+                                                          versionModel
+                                                              .value!.url);
+                                                    } else if (Platform.isIOS) {
+                                                      await launchUrl(Uri.parse(
+                                                          'https://itunes.apple.com/us/app/apple-store/id6739243009'));
+                                                    }
+                                                  },
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(height: 12.w),
+                                          GestureDetector(
+                                            onTap: () async {
+                                              await launchUrl(Uri.parse(
+                                                  'https://app.bosshome.cn/'));
+                                            },
+                                            child: Text(
+                                              '若更新失败，前往官网下载安装 >',
+                                              style: TextStyle(
+                                                  color: Color(0xff3c7df8)),
+                                            ),
+                                          )
+                                        ],
+                                      )
                               ],
                             ),
                           ),
-                          SizedBox(height: 20.h),
-                          isDownloading.value
-                              ? Column(
-                                  children: [
-                                    Container(
-                                      height: 2.h, // 设置进度条的高度
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(1.h),
-                                      ),
-                                      child: LinearProgressIndicator(
-                                        value: downloadProgress.value, // 绑定下载进度
-                                        backgroundColor: Color(0xfff5f5f5),
-                                        color: Color(0xff1576FF), // 进度条颜色
-                                      ),
-                                    ),
-                                    SizedBox(height: 6.h),
-                                    Text(
-                                      downloadProgress.value < 1
-                                          ? '正在下载 ${(downloadProgress.value * 100).toStringAsFixed(0)}%'
-                                          : '下载完成 100%', // 下载完成后显示“下载完毕”
-                                      style: TextStyle(
-                                          color: Color(0xff333333),
-                                          fontSize: 12),
-                                    ),
-                                  ],
-                                )
-                              : Column(
-                                  children: [
-                                    AuthButton(
-                                      text: '立即升级',
-                                      onPressed: () async {
-                                        if (Platform.isAndroid) {
-                                          await startDownload(
-                                              versionModel.value!.url);
-                                        } else if (Platform.isIOS) {
-                                          await launchUrl(Uri.parse(
-                                              'https://itunes.apple.com/us/app/apple-store/id6748372892'));
-                                        }
-                                      },
-                                    ),
-                                    if (versionModel.value!.isForce == 0)
-                                      GestureDetector(
-                                        onTap: () {
-                                          Get.back();
-                                          if (isDownloading.value == true) {
-                                            cancelDownload();
-                                          }
-                                        },
-                                        behavior: HitTestBehavior.translucent,
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          padding: EdgeInsets.only(top: 12.h),
-                                          width: double.infinity,
-                                          child: Text(
-                                            '以后再说',
-                                            style: TextStyle(
-                                              color: Color(0xff999999),
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                )
                         ],
-                      ),
-                    ),
-                  ],
-                ),
+                      )),
+                  Positioned(
+                    top: 0,
+                    right: 12.w,
+                    child: Image.asset('assets/images/version_update.png',
+                        width: 116.w),
+                  )
+                ],
               ),
             ),
           ),

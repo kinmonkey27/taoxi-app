@@ -46,7 +46,8 @@ class PointsTypeEnum {
     'areaLeaderShare': '社区团队长分红',
     'aliveAdd': 'BTB成长计划发放权益',
     'aliveIn': 'BTB成长计划存入',
-    'aliveOut': 'BTB成长计划取出',
+    'aliveOut': 'BTB成长计划转出',
+    'aliveOutDo': 'BTB成长计划转出—转出中',
   };
 
   static String getLabel(String type) {

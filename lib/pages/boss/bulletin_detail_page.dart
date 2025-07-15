@@ -2,6 +2,7 @@ import 'package:boss_im/pages/boss/boss_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BulletinDetailPage extends StatelessWidget {
   final user = Get.find<BossLogic>();
@@ -38,7 +39,7 @@ class BulletinDetailPage extends StatelessWidget {
               subtitle: Text('发布于${user.partnerModel.value!.updatedAt}'),
             ),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: HtmlWidget(user.partnerModel.value?.content! ?? ''),
             ),
           ],

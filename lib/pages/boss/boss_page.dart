@@ -56,6 +56,12 @@ class BossPage extends StatelessWidget {
                           style: const TextStyle(
                               fontSize: 13, color: Color(0xff999999)),
                         ),
+                        trailing: item.isRead == 0
+                            ? Badge.count(
+                                backgroundColor: Color(0xffe94830),
+                                count: 1,
+                              )
+                            : SizedBox(),
                         onTap: () async {
                           await user.getDetail(item.uuid);
                         },

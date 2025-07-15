@@ -67,6 +67,13 @@ Future getPayCode(Map<String, dynamic> data) async {
   return response!.data;
 }
 
+///安全密码手机验证码
+Future verifyPayCode(Map<String, dynamic> data) async {
+  final response =
+      await apiService.post('setting/password/checkCode', data: data);
+  return response!.data;
+}
+
 ///修改安全密码
 Future updatePayPassword(Map<String, dynamic> data) async {
   final response =

@@ -8,6 +8,8 @@ class BossLogic extends GetxController {
   final partnerModel = Rx<PartnerModel?>(null);
   int page = 1;
   int size = 10;
+  final unreadTotal = 0.obs;
+
   var isLoading = true.obs;
 
   @override
@@ -19,26 +21,23 @@ class BossLogic extends GetxController {
   Future<void> getList({bool isRefresh = false}) async {
     if (isRefresh) page = 1;
     try {
-      isLoading(true);
       final Map<String, dynamic> params = {
         'page': page,
         'size': size,
       };
-      final List<dynamic> response = await getNoticeList(params);
-      // print(response);
+      var response = await getNoticeList(params);
+      final List<dynamic> data = response['list'];
+      unreadTotal.value = response['no_read_num'];
       final List<PartnerModel> newData =
-          response.map((item) => PartnerModel.fromJson(item)).toList();
+          data.map((item) => PartnerModel.fromJson(item)).toList();
       if (isRefresh) {
         list.value = newData;
       } else {
         list.addAll(newData);
       }
-
       page++;
     } catch (e) {
       print("Error loading data: $e");
-    } finally {
-      isLoading(false);
     }
   }
 
@@ -51,6 +50,7 @@ class BossLogic extends GetxController {
       final data = await getNoticeDetail({'notice_uuid': uuid});
       partnerModel.value = PartnerModel.fromJson(data);
       await Get.toNamed(AppRoutes.bulletinDetailPage);
+      await refreshData();
     } catch (e) {
       print(e);
     }

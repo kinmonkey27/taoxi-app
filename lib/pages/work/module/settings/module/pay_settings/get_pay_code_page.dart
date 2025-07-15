@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:boss_im/api/auth.dart';
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/divider.dart';
-import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -45,6 +44,18 @@ class _GetPayCodePageState extends State<GetPayCodePage> {
     }
   }
 
+  void verifyCode() async {
+    try {
+      await verifyPayCode({
+        'mobile': user.userModel.value!.mobile,
+        'mobile_code': code.text,
+      });
+      Get.toNamed(AppRoutes.payPasswordPage, arguments: {'code': code.text});
+    } catch (e) {
+      print('Error parsing JSON: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,7 +67,7 @@ class _GetPayCodePageState extends State<GetPayCodePage> {
           ListTile(
             tileColor: const Color(0xffffffff),
             leading: Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 border: Border(right: BorderSide(width: .1)),
               ),
               width: 40,
@@ -129,14 +140,7 @@ class _GetPayCodePageState extends State<GetPayCodePage> {
         child: SafeArea(
           child: AuthButton(
             text: '下一步',
-            onPressed: () {
-              if (code.text.length == 6) {
-                Get.toNamed(AppRoutes.payPasswordPage,
-                    arguments: {'code': code.text});
-              } else {
-                ToastTitle.showToast('请输入6位验证码');
-              }
-            },
+            onPressed: verifyCode,
           ),
         ),
       ),

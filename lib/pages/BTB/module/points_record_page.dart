@@ -63,9 +63,31 @@ class PointsRecordPage extends StatelessWidget {
                       itemBuilder: (context, index) {
                         final item = points.list[index];
                         return ListTile(
-                          title: Text(
-                            PointsTypeEnum.getLabel(item.changeType),
-                            style: TextStyle(fontSize: 14.w),
+                          title: Row(
+                            children: [
+                              Text(
+                                PointsTypeEnum.getLabel(item.changeType),
+                                style: TextStyle(fontSize: 14.w),
+                              ),
+                              if (item.changeType == 'aliveOutDo')
+                                Tooltip(
+                                  message:
+                                      '转出申请提交后，当天晚上0点起转出积分将恢复为可用状态，您的贡献值将同步更新',
+                                  child: Icon(
+                                    Icons.info,
+                                    color: Color(0xff000000),
+                                    size: 15.w,
+                                  ),
+                                  padding: EdgeInsets.all(12.w),
+                                  margin:
+                                      EdgeInsets.symmetric(horizontal: 80.w),
+                                  decoration: BoxDecoration(
+                                    color: Color(0x99000000),
+                                    borderRadius: BorderRadius.circular(6.w),
+                                  ),
+                                  triggerMode: TooltipTriggerMode.tap,
+                                ),
+                            ],
                           ),
                           subtitle: Text(
                             item.createdAt,

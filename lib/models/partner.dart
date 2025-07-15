@@ -10,6 +10,7 @@ class PartnerModel {
   final int? viewNum;
   final String createdAt;
   final String updatedAt;
+  final int? isRead;
 
   PartnerModel({
     required this.uuid,
@@ -21,9 +22,9 @@ class PartnerModel {
     this.viewNum,
     required this.createdAt,
     required this.updatedAt,
+    this.isRead,
   });
 
-  // 从 JSON 反序列化
   factory PartnerModel.fromJson(Map<String, dynamic> json) {
     return PartnerModel(
       uuid: json['uuid'],
@@ -35,6 +36,7 @@ class PartnerModel {
       viewNum: json['view_num'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
+      isRead: json['is_read'],
     );
   }
 }

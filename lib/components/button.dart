@@ -12,20 +12,20 @@ class SaveButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(right: 16),
+      padding: EdgeInsets.only(right: 16.w),
       child: FilledButton(
         style: FilledButton.styleFrom(
-          minimumSize: Size(40, 20),
-          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          minimumSize: Size(40.w, 20.h),
+          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(4)),
+            borderRadius: BorderRadius.all(Radius.circular(4.r)),
           ),
           backgroundColor: const Color(0xff3F6DE9),
         ),
         onPressed: onPressed,
         child: Text(
           text,
-          style: TextStyle(fontSize: 12),
+          style: TextStyle(fontSize: 12.w),
         ),
       ),
     );
@@ -73,7 +73,7 @@ class AuthButton extends StatelessWidget {
                       Color(0xff1081FF),
                       Color(0xff1F61FF),
                     ]),
-          borderRadius: BorderRadius.circular(borderRadius ?? 8),
+          borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -85,7 +85,7 @@ class AuthButton extends StatelessWidget {
             Text(
               text,
               style: TextStyle(
-                fontSize: fontSize ?? 16,
+                fontSize: fontSize ?? 16.w,
                 color: Color(0xffffffff),
               ),
             ),
