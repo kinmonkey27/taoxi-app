@@ -1,11 +1,9 @@
-import 'package:boss_im/getX/download_logic.dart';
-import 'package:boss_im/getX/user_logic.dart';
+import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:sp_util/sp_util.dart';
 import 'routes/app_pages.dart';
 
 class ChatApp extends StatelessWidget {
@@ -28,6 +26,8 @@ class ChatApp extends StatelessWidget {
             initialRoute: AppRoutes.splash,
             theme: _themeData,
             title: 'BOSS喜信',
+            builder: BotToastInit(), //toast
+            // navigatorObservers: [BotToastNavigatorObserver()],
           );
         },
       ),
@@ -115,12 +115,5 @@ class ChatApp extends StatelessWidget {
 
 class InitBinding extends Bindings {
   @override
-  void dependencies() {
-    // var loginState = SpUtil.getBool('loginState');
-    // print(loginState);
-    // if (loginState == true) {
-    //   Get.put<UserLogic>(UserLogic());
-    //   Get.put<DownloadLogic>(DownloadLogic());
-    // }
-  }
+  void dependencies() {}
 }

@@ -1,5 +1,4 @@
 import 'package:boss_im/components/divider.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -24,12 +23,12 @@ class ProtocolPage extends StatelessWidget {
           children: [
             settingsTile('隐私协议', '', onTap: () {
               Get.toNamed(AppRoutes.protocolDetailPage,
-                  arguments: Protocol(code: 'policy'));
+                  arguments: {'code': 'policy'});
             }),
             const DividerLine(),
             settingsTile('用户协议', '', onTap: () {
               Get.toNamed(AppRoutes.protocolDetailPage,
-                  arguments: Protocol(code: 'user_agreet'));
+                  arguments: {'code': 'user_agreet'});
             }),
           ],
         ),

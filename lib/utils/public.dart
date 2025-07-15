@@ -1,12 +1,48 @@
 import 'dart:async';
 import 'package:boss_im/components/toast.dart';
+import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'dart:typed_data'; // 提供 ByteData 和 Uint8List
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
+import 'package:get/get.dart';
+
+class Public {
+  static InputDecoration inputDeco({String? hintText}) {
+    return InputDecoration(
+      hintText: hintText,
+      hintStyle: const TextStyle(
+        color: Color(0xffcccccc),
+        fontWeight: FontWeight.normal,
+      ),
+      enabledBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0xffe8e8e8),
+        ),
+      ),
+      focusedBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0xff2455FF),
+        ),
+      ),
+    );
+  }
+}
+
+TextSpan buildProtocolLink(String text, String code) {
+  return TextSpan(
+    text: text,
+    style: const TextStyle(color: Color(0xff2455FF)),
+    recognizer: TapGestureRecognizer()
+      ..onTap = () {
+        Get.toNamed(AppRoutes.protocolDetailPage, arguments: {'code': code});
+      },
+  );
+}
 
 ///去掉数字后面多余的0
 formatNumber(String number) {

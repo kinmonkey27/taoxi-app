@@ -15,7 +15,7 @@ class ProductsPage extends StatefulWidget {
 
 class _ProductsPageState extends State<ProductsPage> {
   final user = Get.find<UserLogic>();
-  final products = Get.put(ProductsLogic());
+  final products = Get.find<ProductsLogic>();
   static List<Widget> data = <Widget>[
     MarketPage(),
     const ProductsAuthPage(),
@@ -26,9 +26,7 @@ class _ProductsPageState extends State<ProductsPage> {
     return Obx(() => Scaffold(
           body: data[user.index.value],
           bottomNavigationBar: BottomNavigationBar(
-            onTap: (index) {
-              user.index.value = index;
-            },
+            onTap: (index) => user.index.value = index,
             backgroundColor: const Color(0xffffffff),
             currentIndex: user.index.value,
             selectedItemColor: Color(0xff333333),

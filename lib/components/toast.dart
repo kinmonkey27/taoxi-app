@@ -1,52 +1,14 @@
+import 'package:bot_toast/bot_toast.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 class ToastTitle {
   static void showToast(String? message) {
     if (message == null || message.isEmpty) return;
-
-    Fluttertoast.showToast(
-      msg: message,
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.CENTER,
-      timeInSecForIosWeb: 2,
-      backgroundColor: Colors.black87,
-      textColor: Colors.white,
-      fontSize: 14.0,
-    );
-  }
-
-  // 可选：提供不同类型的快捷提示
-  static void showSuccess(String? message) {
-    Fluttertoast.showToast(
-      msg: message ?? '成功',
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-      backgroundColor: Colors.green,
-      textColor: Colors.white,
-      fontSize: 14.0,
-    );
-  }
-
-  static void showError(String? message) {
-    Fluttertoast.showToast(
-      msg: message ?? '发生错误',
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-      backgroundColor: Colors.red,
-      textColor: Colors.white,
-      fontSize: 14.0,
-    );
-  }
-
-  static void showInfo(String? message) {
-    Fluttertoast.showToast(
-      msg: message ?? '提示信息',
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-      backgroundColor: Colors.blue,
-      textColor: Colors.white,
-      fontSize: 14.0,
+    BotToast.showText(
+      text: message,
+      textStyle: const TextStyle(fontSize: 14, color: Colors.white),
+      align: Alignment.center,
     );
   }
 }

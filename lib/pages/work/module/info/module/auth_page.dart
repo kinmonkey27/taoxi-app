@@ -4,7 +4,6 @@ import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/divider.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -224,7 +223,7 @@ class _AuthPageState extends State<AuthPage> {
                       GestureDetector(
                         onTap: () {
                           Get.toNamed(AppRoutes.protocolDetailPage,
-                              arguments: Protocol(code: 'auth'));
+                              arguments: {'code': 'auth'});
                         },
                         child: Text(
                           '《实名认证服务协议》',

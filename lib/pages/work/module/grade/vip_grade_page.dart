@@ -1,5 +1,4 @@
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +20,7 @@ class VipGradePage extends StatelessWidget {
           TextButton(
             onPressed: () {
               Get.toNamed(AppRoutes.protocolDetailPage,
-                  arguments: Protocol(code: 'rule'));
+                  arguments: {'code': 'rule'});
             },
             child: Text(
               '规则',
@@ -330,7 +329,7 @@ class VipGradePage extends StatelessWidget {
                             'assets/images/grade_toView.png',
                             onTap: () {
                               Get.toNamed(AppRoutes.protocolDetailPage,
-                                  arguments: Protocol(code: 'expend_bt_intro'));
+                                  arguments: {'code': 'expend_bt_intro'});
                             },
                           ),
                         ],

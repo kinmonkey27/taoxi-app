@@ -5,10 +5,12 @@ import 'package:boss_im/pages/BTB/module/points_payment_page.dart';
 import 'package:boss_im/pages/BTB/module/points_record_page.dart';
 import 'package:boss_im/pages/BTB/module/points_bao/points_rights_page.dart';
 import 'package:boss_im/pages/BTB/module/points_trade/points_trade_binding.dart';
+import 'package:boss_im/pages/auth/login/login_binding.dart';
+import 'package:boss_im/pages/auth/register/register_binding.dart';
 import 'package:boss_im/pages/boss/bulletin_detail_page.dart';
 import 'package:boss_im/pages/boss/boss_page.dart';
-import 'package:boss_im/pages/auth/register_page.dart';
-import 'package:boss_im/pages/auth/login_page.dart';
+import 'package:boss_im/pages/auth/register/register_page.dart';
+import 'package:boss_im/pages/auth/login/login_page.dart';
 import 'package:boss_im/pages/BTB/points_page.dart';
 import 'package:boss_im/pages/BTB/module/points_trade/points_trade_page.dart';
 import 'package:boss_im/pages/discovery/partner/partner_page.dart';
@@ -56,6 +58,7 @@ import 'package:boss_im/pages/work/module/settings/module/account_login/logoff_a
 import 'package:boss_im/pages/work/module/settings/module/language_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/pay_settings/pay_password_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/pay_settings_page.dart';
+import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_binding.dart';
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/web_view_page.dart';
@@ -89,11 +92,13 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.loginPage,
-      page: () => const EmailLoginPage(),
+      page: () => LoginPage(),
+      binding: LoginBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.registerPage,
-      page: () => const EmailRegisterPage(),
+      page: () => RegisterPage(),
+      binding: RegisterBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.home,
@@ -172,7 +177,8 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.protocolDetailPage,
-      page: () => const ProtocolDetailPage(),
+      page: () => ProtocolDetailPage(),
+      binding: ProtocolBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.webViewPage,

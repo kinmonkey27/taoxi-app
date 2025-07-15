@@ -1,10 +1,8 @@
 import 'dart:io';
-
 import 'package:boss_im/api/common.dart';
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/divider.dart';
 import 'package:boss_im/components/toast.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'partner_logic.dart';
 import 'package:flutter/material.dart';
@@ -212,7 +210,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                             GestureDetector(
                               onTap: () {
                                 Get.toNamed(AppRoutes.protocolDetailPage,
-                                    arguments: Protocol(code: 'circlerules'));
+                                    arguments: {'code': 'circlerules'});
                               },
                               child: Container(
                                 decoration: BoxDecoration(

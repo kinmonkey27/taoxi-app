@@ -35,7 +35,7 @@ class BossPage extends StatelessWidget {
                       final item = user.list[index];
                       return ListTile(
                         leading: ClipRRect(
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: BorderRadius.circular(6.r),
                           child: Image.network(item.thumb!, width: 48.w),
                         ),
                         title: Container(
@@ -61,10 +61,8 @@ class BossPage extends StatelessWidget {
                                 backgroundColor: Color(0xffe94830),
                                 count: 1,
                               )
-                            : SizedBox(),
-                        onTap: () async {
-                          await user.getDetail(item.uuid);
-                        },
+                            : null,
+                        onTap: () => user.getDetail(item.uuid),
                       );
                     },
                   ),
@@ -76,13 +74,16 @@ class BossPage extends StatelessWidget {
 
   Widget _buildSkeletonItem(BuildContext context, double height) {
     return Shimmer.fromColors(
-      baseColor: Colors.grey[300]!,
-      highlightColor: Colors.grey[100]!,
+      baseColor: Color(0xfff5f5f5),
+      highlightColor: Color(0xfff5f5f5),
       child: ListTile(
         leading: Container(
           width: 48.w,
           height: 48.h,
-          color: Colors.white,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(6.r),
+          ),
         ),
         title: Container(
           height: 16.h,
@@ -100,7 +101,7 @@ class BossPage extends StatelessWidget {
 
   Widget _buildSkeletonList() {
     return ListView.builder(
-      itemCount: 10, // 显示5个骨架项
+      itemCount: 10, // 显示10个骨架项
       itemExtent: 64.h,
       padding: EdgeInsets.symmetric(vertical: 8.h),
       itemBuilder: (context, index) {

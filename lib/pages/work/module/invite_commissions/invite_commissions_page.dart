@@ -1,6 +1,5 @@
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +22,7 @@ class InviteCommissionsPage extends StatelessWidget {
           GestureDetector(
             onTap: () {
               Get.toNamed(AppRoutes.protocolDetailPage,
-                  arguments: Protocol(code: 'Invite'));
+                  arguments: {'code': 'Invite'});
             },
             child: Text(
               '查看规则',

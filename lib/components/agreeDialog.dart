@@ -1,7 +1,5 @@
 import 'dart:io';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
-import 'package:boss_im/routes/app_pages.dart';
-import 'package:flutter/gestures.dart';
+import 'package:boss_im/utils/public.dart';
 import 'package:flutter/material.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:flutter/services.dart';
@@ -79,18 +77,6 @@ class AgreementDialog {
           ),
         ],
       ),
-    );
-  }
-
-  static TextSpan buildProtocolLink(String text, String code) {
-    return TextSpan(
-      text: text,
-      style: const TextStyle(color: Color(0xff2455FF)),
-      recognizer: TapGestureRecognizer()
-        ..onTap = () {
-          Get.toNamed(AppRoutes.productsDetailPage,
-              arguments: Protocol(code: code));
-        },
     );
   }
 }
