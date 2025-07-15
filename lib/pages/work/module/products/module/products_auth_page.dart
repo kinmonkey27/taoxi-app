@@ -2,7 +2,6 @@ import 'package:boss_im/components/divider.dart';
 import 'package:boss_im/components/null_page.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/services.dart';
-import 'package:visibility_detector/visibility_detector.dart';
 import '../products_logic.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:easy_refresh/easy_refresh.dart';
@@ -36,118 +35,109 @@ class _ProductsAuthPageState extends State<ProductsAuthPage>
 
   @override
   Widget build(BuildContext context) {
-    return VisibilityDetector(
-      key: const Key('key'), // 固定 key
-      onVisibilityChanged: (info) {
-        if (info.visibleFraction > 0.5) {
-          products.refreshAuthData();
-        }
-      },
-      child: Obx(
-        () => Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/images/products_bg.png'),
-              fit: BoxFit.fitWidth,
-              alignment: Alignment.topCenter,
-            ),
+    return Obx(
+      () => Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/products_bg.png'),
+            fit: BoxFit.fitWidth,
+            alignment: Alignment.topCenter,
           ),
-          child: Column(
-            children: [
-              AppBar(
-                backgroundColor: Color(0x00000000),
-                foregroundColor: Colors.white,
-                title: Text(
-                  '算力中心',
-                  style: TextStyle(
-                    color: Color(0xffffffff),
-                  ),
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.fromLTRB(0, 16, 0, 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Column(
-                      children: [
-                        Text(
-                          formatNumber(products.unlocked.value),
-                          style:
-                              TextStyle(fontSize: 24, color: Color(0xffffffff)),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          '已解锁奖励',
-                          style:
-                              TextStyle(fontSize: 12, color: Color(0xffffffff)),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        Text(
-                          formatNumber(products.notUnlocked.value),
-                          style:
-                              TextStyle(fontSize: 24, color: Color(0xffffffff)),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          '待解锁奖励',
-                          style:
-                              TextStyle(fontSize: 12, color: Color(0xffffffff)),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-              Container(
-                decoration: BoxDecoration(
+        ),
+        child: Column(
+          children: [
+            AppBar(
+              backgroundColor: Color(0x00000000),
+              foregroundColor: Colors.white,
+              title: Text(
+                '算力中心',
+                style: TextStyle(
                   color: Color(0xffffffff),
-                  borderRadius:
-                      BorderRadius.vertical(top: Radius.circular(10.r)),
-                ),
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                margin: EdgeInsets.symmetric(horizontal: 16.w),
-                width: double.infinity,
-                child: TabBar(
-                  dividerHeight: 0.4,
-                  dividerColor: Color(0xffF4F4F4),
-                  labelStyle: const TextStyle(
-                    fontSize: 15,
-                    color: Color(0xff205DFF),
-                  ),
-                  unselectedLabelStyle: const TextStyle(
-                    color: Color(0xff999999),
-                  ),
-                  indicatorColor: const Color(0xff205DFF),
-                  controller: _tabController,
-                  onTap: (index) {
-                    if (index == 0) products.type.value = '';
-                    if (index == 1) products.type.value = '0';
-                    if (index == 2) products.type.value = '1';
-                    products.refreshAuthData();
-                  },
-                  tabs: const <Widget>[
-                    Tab(text: '全部'),
-                    Tab(text: '未到期'),
-                    Tab(text: '已到期'),
-                  ],
                 ),
               ),
-              Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  children: <Widget>[
-                    Content(),
-                    Content(),
-                    Content(),
-                  ],
-                ),
+            ),
+            Container(
+              padding: EdgeInsets.fromLTRB(0, 16, 0, 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Column(
+                    children: [
+                      Text(
+                        formatNumber(products.unlocked.value),
+                        style:
+                            TextStyle(fontSize: 24, color: Color(0xffffffff)),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        '已解锁奖励',
+                        style:
+                            TextStyle(fontSize: 12, color: Color(0xffffffff)),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Text(
+                        formatNumber(products.notUnlocked.value),
+                        style:
+                            TextStyle(fontSize: 24, color: Color(0xffffffff)),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        '待解锁奖励',
+                        style:
+                            TextStyle(fontSize: 12, color: Color(0xffffffff)),
+                      ),
+                    ],
+                  )
+                ],
               ),
-            ],
-          ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: Color(0xffffffff),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(10.r)),
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              margin: EdgeInsets.symmetric(horizontal: 16.w),
+              width: double.infinity,
+              child: TabBar(
+                dividerHeight: 0.4,
+                dividerColor: Color(0xffF4F4F4),
+                labelStyle: const TextStyle(
+                  fontSize: 15,
+                  color: Color(0xff205DFF),
+                ),
+                unselectedLabelStyle: const TextStyle(
+                  color: Color(0xff999999),
+                ),
+                indicatorColor: const Color(0xff205DFF),
+                controller: _tabController,
+                onTap: (index) {
+                  if (index == 0) products.type.value = '';
+                  if (index == 1) products.type.value = '0';
+                  if (index == 2) products.type.value = '1';
+                  products.refreshAuthData();
+                },
+                tabs: const <Widget>[
+                  Tab(text: '全部'),
+                  Tab(text: '未到期'),
+                  Tab(text: '已到期'),
+                ],
+              ),
+            ),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: <Widget>[
+                  Content(),
+                  Content(),
+                  Content(),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
