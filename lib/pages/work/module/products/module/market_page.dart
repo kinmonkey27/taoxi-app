@@ -132,24 +132,25 @@ class MarketPage extends StatelessWidget {
                           ),
                         ),
                         Positioned(
-                            right: 0,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Color(0xfffceedf),
-                                borderRadius: BorderRadius.only(
-                                  bottomLeft: Radius.circular(8),
-                                  topRight: Radius.circular(8),
-                                ),
+                          right: 0,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Color(0xfffceedf),
+                              borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
                               ),
-                              padding: EdgeInsets.fromLTRB(10, 2, 10, 2),
-                              child: Text(
-                                '已持有：${item.haveNum}',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: Color(0xffFF8718),
-                                ),
+                            ),
+                            padding: EdgeInsets.fromLTRB(10, 2, 10, 2),
+                            child: Text(
+                              '已持有：${item.haveNum}',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: Color(0xffFF8718),
                               ),
-                            ))
+                            ),
+                          ),
+                        )
                       ],
                     );
                   },

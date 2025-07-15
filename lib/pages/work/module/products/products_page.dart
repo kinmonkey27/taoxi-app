@@ -18,14 +18,8 @@ class _ProductsPageState extends State<ProductsPage> {
   final products = Get.put(ProductsLogic());
   static List<Widget> data = <Widget>[
     MarketPage(),
-    ProductsAuthPage(),
+    const ProductsAuthPage(),
   ];
-
-  // @override
-  // void initState() {
-  //   products.getList();
-  //   super.initState();
-  // }
 
   @override
   Widget build(BuildContext context) {

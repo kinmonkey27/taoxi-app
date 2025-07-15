@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 
 class ProductsLogic extends GetxController {
   final user = Get.find<UserLogic>();
-
   var data = <ProductsModel>[].obs;
   var authData = <ProductsAuthModel>[].obs;
   var page = 1;
@@ -29,28 +28,12 @@ class ProductsLogic extends GetxController {
     getData();
   }
 
-  Future<void> createProduct(String password) async {
-    await createProducts({
-      'uuid': uuid.value,
-      'org_uuid': user.userModel.value!.orgUuid,
-      'secure_password': password,
-      'use_value': double.parse(productsModel.value!.freezeNum),
-      'currency': 'CNY',
-      'use_currency': 0,
-      'pay_type': 'ali',
-    });
-    user.index.value = 1;
-    ToastTitle.showToast('购买成功');
-    await refreshData();
-    await refreshAuthData();
-    Get.back();
-  }
-
   Future<void> getList({bool isRefresh = false}) async {
     if (isRefresh) page = 1;
     try {
       final List<dynamic> response =
           await getProductsList({'page': page, 'size': size});
+      print(response);
       final List<ProductsModel> newData =
           response.map((item) => ProductsModel.fromJson(item)).toList();
       if (isRefresh) {
@@ -73,6 +56,7 @@ class ProductsLogic extends GetxController {
         'is_finish': type.value,
       });
       final List<dynamic> list = response['list'];
+      print(response);
       unlocked.value = response['total_add_num'] ?? '0';
       notUnlocked.value = response['total_remaining_num'] ?? '0';
       final List<ProductsAuthModel> newData =
@@ -96,6 +80,23 @@ class ProductsLogic extends GetxController {
     } catch (e) {
       print(e);
     }
+  }
+
+  Future<void> createProduct(String password) async {
+    await createProducts({
+      'uuid': uuid.value,
+      'org_uuid': user.userModel.value!.orgUuid,
+      'secure_password': password,
+      'use_value': double.parse(productsModel.value!.freezeNum),
+      'currency': 'CNY',
+      'use_currency': 0,
+      'pay_type': 'ali',
+    });
+    user.index.value = 1;
+    ToastTitle.showToast('购买成功');
+    await refreshData();
+    await refreshAuthData();
+    Get.back();
   }
 
   Future<void> getInfo() async {
