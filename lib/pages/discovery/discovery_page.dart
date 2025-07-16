@@ -1,3 +1,4 @@
+import 'package:boss_im/models/data.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,16 @@ class DiscoveryPage extends StatelessWidget {
         "trailing": "BOSS风采",
         "page": AppRoutes.eventsPage
       },
+      {
+        "icon": "assets/images/icons/discovery_events.png",
+        "title": "商城",
+        "trailing": "",
+        "page": AppRoutes.webViewPage,
+        "argument": {
+          'title': '商城',
+          'url': 'http://test-shop.bosshome.cn/h5/',
+        }
+      },
     ];
     final list = [
       'assets/images/discovery_sign_bg.png',
@@ -72,9 +83,7 @@ class DiscoveryPage extends StatelessWidget {
                 scale: 1,
                 itemCount: 2,
                 loop: true,
-                onIndexChanged: (index) async {
-                  indexCard = index;
-                },
+                onIndexChanged: (index) => indexCard = index,
               ),
             ),
           ),
@@ -94,7 +103,10 @@ class DiscoveryPage extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final item = pageList[index];
                   return GestureDetector(
-                    onTap: () => Get.toNamed(item['page']),
+                    onTap: () => Get.toNamed(
+                      item['page'],
+                      arguments: item['argument'],
+                    ),
                     behavior: HitTestBehavior.translucent,
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -112,8 +124,7 @@ class DiscoveryPage extends StatelessWidget {
                             ),
                           ),
                           SizedBox(width: 4.w),
-                          Image.asset(
-                              'assets/images/icons/navigate.png',
+                          Image.asset('assets/images/icons/navigate.png',
                               width: 12.w),
                         ],
                       ),

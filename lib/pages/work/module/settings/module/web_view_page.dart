@@ -1,4 +1,3 @@
-import 'package:boss_im/models/data.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -17,26 +16,14 @@ class _WebViewPageState extends State<WebViewPage> {
   String? url;
   bool isLoading = true;
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final receivedValue = ModalRoute.of(context)!.settings.arguments as Item;
-    title = receivedValue.title;
-    url = receivedValue.url;
+  void initState() {
+    final args = Get.arguments;
+    title = args['title'];
+    url = args['url'];
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(NavigationDelegate(
-        onPageStarted: (String url) {
-          setState(() {
-            isLoading = true; // 开始加载页面时设置为true
-          });
-        },
-        onPageFinished: (String url) {
-          setState(() {
-            isLoading = false; // 页面加载完成时设置为false
-          });
-        },
-      ))
       ..loadRequest(Uri.parse(url!));
+    super.initState();
   }
 
   @override
@@ -61,14 +48,12 @@ class _WebViewPageState extends State<WebViewPage> {
             )
           ],
         ),
-        body: isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : Container(
-                color: Color(0xffffffff),
-                child: SafeArea(
-                  child: WebViewWidget(controller: _controller),
-                ),
-              ),
+        body: Container(
+          color: Color(0xffffffff),
+          child: SafeArea(
+            child: WebViewWidget(controller: _controller),
+          ),
+        ),
       ),
     );
   }
