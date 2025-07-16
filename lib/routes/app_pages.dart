@@ -64,6 +64,7 @@ import 'package:boss_im/pages/work/module/settings/module/pay_settings_page.dart
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_binding.dart';
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_page.dart';
+import 'package:boss_im/pages/work/module/settings/module/web/web_view_binding.dart';
 import 'package:boss_im/pages/work/module/settings/module/web_view_page.dart';
 import 'package:boss_im/pages/work/module/settings/settings_page.dart';
 import 'package:boss_im/pages/work/work_page.dart';
@@ -118,7 +119,7 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.discoveryPage,
-      page: () => const DiscoveryPage(),
+      page: () => DiscoveryPage(),
     ),
     _pageBuilder(
       name: AppRoutes.workPage,
@@ -187,6 +188,7 @@ class AppPages {
     _pageBuilder(
       name: AppRoutes.webViewPage,
       page: () => const WebViewPage(),
+      binding: WebViewBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.paySettingsPage,

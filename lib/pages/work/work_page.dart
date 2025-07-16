@@ -41,7 +41,7 @@ class WorkPage extends StatelessWidget {
                 await user.getInfo();
               },
               child: ListView(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 15.w),
                 children: [
                   Obx(
                     () => GestureDetector(
@@ -271,11 +271,11 @@ class WorkPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: 12),
+                  SizedBox(height: 12.w),
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                      borderRadius: BorderRadius.all(Radius.circular(8.r)),
                     ),
                     child: Column(
                       children: [

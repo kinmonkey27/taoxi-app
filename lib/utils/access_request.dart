@@ -22,7 +22,7 @@ class AccessRequest {
     // print("🚀 初始化 Dio 开始");
     try {
       _dio = Dio(BaseOptions(
-        baseUrl: 'https://main.bosshome.cn/api/',
+        baseUrl: 'http://47.116.195.57:8000/api/',
         connectTimeout: const Duration(milliseconds: 5000),
         receiveTimeout: const Duration(milliseconds: 5000),
       ));

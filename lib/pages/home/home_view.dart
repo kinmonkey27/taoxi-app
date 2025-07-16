@@ -36,7 +36,7 @@ class HomePage extends StatelessWidget {
           'icon': 'assets/images/icons/tabBar_discovery.png',
           'activeIcon': 'assets/images/icons/tabBar_discovery_change.png',
           'label': '发现',
-          'page': const DiscoveryPage(),
+          'page': DiscoveryPage(),
           'badgeCount': 0,
         },
         {

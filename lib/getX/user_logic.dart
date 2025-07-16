@@ -1,4 +1,5 @@
 import 'package:boss_im/api/commission.dart';
+import 'package:boss_im/api/shop.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:get/get.dart';
 import 'package:sp_util/sp_util.dart';
@@ -9,20 +10,31 @@ import 'package:boss_im/models/user.dart';
 class UserLogic extends GetxController {
   final userModel = Rx<UserModel?>(null);
   final infoModel = Rx<OrgInfoModel?>(null);
-  final gradeInfoModel = Rx<GradeInfoModel?>(null); //等级模型
+  final gradeInfoModel = Rx<GradeInfoModel?>(null);
   var swiperData = <GradeModel>[].obs;
   var index = 0.obs; //选项
   var payType = 0.obs;
   var gradeIndex = 0.obs;
+  var shopToken = '14114114wdqwqeq'.obs;
 
   @override
   void onInit() {
     getInfo();
     getGrade();
+    getShopInfo();
     super.onInit();
   }
 
-  void login(String name) {}
+  Future<void> getShopInfo() async {
+    String? token = SpUtil.getString('token');
+    print(token);
+    try {
+      final data = await shopInfo({'remoteToken': token});
+      print(data);
+    } catch (e) {
+      print(e);
+    }
+  }
 
   ///用户详情
   Future<void> getInfo() async {

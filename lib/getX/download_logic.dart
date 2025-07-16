@@ -36,21 +36,20 @@ class DownloadLogic extends GetxController {
 
   Future<void> versionDialog() async {
     await getPackageInfo();
-    if (versionModel.value != null) {
-      // 版本不同时弹出更新提示
-      if (versionModel.value!.version != version.value) {
-        await Get.dialog(
-          AlertDialog(
-            // contentPadding: EdgeInsets.zero,
-            insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12), // 设置圆角
-            ),
-            backgroundColor: Colors.transparent,
-            content: Obx(
-              () => Stack(
-                children: [
-                  Container(
+    if (versionModel.value!.version != version.value) {
+      await Get.dialog(
+        AlertDialog(
+          insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          backgroundColor: Colors.transparent,
+          content: Obx(
+            () => Stack(
+              children: [
+                AspectRatio(
+                  aspectRatio: 280 / 340,
+                  child: Container(
                       decoration: BoxDecoration(
                         image: const DecorationImage(
                           image: AssetImage('assets/images/version_bg.png'),
@@ -62,7 +61,6 @@ class DownloadLogic extends GetxController {
                           horizontal: 24.w, vertical: 12.h),
                       margin: EdgeInsets.only(top: 36.h),
                       width: 280.w,
-                      height: 320.h,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,21 +223,21 @@ class DownloadLogic extends GetxController {
                           ),
                         ],
                       )),
-                  Positioned(
-                    top: 0,
-                    right: 12.w,
-                    child: Image.asset('assets/images/version_update.png',
-                        width: 116.w),
-                  )
-                ],
-              ),
+                ),
+                Positioned(
+                  top: 0,
+                  right: 12.w,
+                  child: Image.asset('assets/images/version_update.png',
+                      width: 116.w),
+                )
+              ],
             ),
           ),
-          barrierDismissible: false, // 禁止点击外部关闭
-        );
-      }
+        ),
+        barrierDismissible: false, // 禁止点击外部关闭
+      );
     } else {
-      print("版本信息未正确加载");
+      print("当前已是最新版本");
     }
   }
 

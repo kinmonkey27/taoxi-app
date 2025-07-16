@@ -1,4 +1,4 @@
-import 'package:boss_im/models/data.dart';
+import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +6,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class DiscoveryPage extends StatelessWidget {
-  const DiscoveryPage({super.key});
+  final user = Get.find<UserLogic>();
+
+  DiscoveryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,10 @@ class DiscoveryPage extends StatelessWidget {
         "page": AppRoutes.webViewPage,
         "argument": {
           'title': '商城',
-          'url': 'http://test-shop.bosshome.cn/h5/',
+          'url':
+              'http://test-shop.bosshome.cn/h5/?shopToken=${user.shopToken.value}',
+          // 'url':
+          //     'http://192.168.2.106:8080/h5/shopToken=${user.shopToken.value}',
         }
       },
     ];
@@ -57,6 +62,7 @@ class DiscoveryPage extends StatelessWidget {
       'assets/images/discovery_invite_bg.png'
     ];
     var indexCard = 0;
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(),
@@ -64,12 +70,9 @@ class DiscoveryPage extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: () {
-              if (indexCard == 0) {
-                Get.toNamed(AppRoutes.btTaskPage);
-              }
-              if (indexCard == 1) {
-                Get.toNamed(AppRoutes.inviteFriendPage);
-              }
+              Get.toNamed(indexCard == 0
+                  ? AppRoutes.btTaskPage
+                  : AppRoutes.inviteFriendPage);
             },
             child: AspectRatio(
               aspectRatio: 375 / 245,
