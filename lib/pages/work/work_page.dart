@@ -1,6 +1,7 @@
 import 'package:boss_im/components/authDialog.dart';
 import 'package:boss_im/components/divider.dart';
 import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/models/data.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:easy_refresh/easy_refresh.dart';
@@ -321,15 +322,22 @@ class WorkPage extends StatelessWidget {
                           onTap: () async {
                             await launchUrl(
                                 Uri.parse('https://app.bosshome.cn/'));
-                            // Get.toNamed(
-                            //   AppRoutes.webViewPage,
-                            //   arguments: Item(
-                            //     url: 'https://app.bosshome.cn/',
-                            //     title: '官网',
-                            //   ),
-                            // );
                           },
                         ),
+                        // settingsColumn(
+                        //   'assets/images/icons/mine_web.png',
+                        //   '商城',
+                        //   '',
+                        //   onTap: () async {
+                        //     Get.toNamed(
+                        //       AppRoutes.webViewPage,
+                        //       arguments: Item(
+                        //         url: 'http://test-shop.bosshome.cn/h5/',
+                        //         title: '商城',
+                        //       ),
+                        //     );
+                        //   },
+                        // ),
                         const DividerLine(),
                         settingsColumn(
                           'assets/images/icons/mine_feedback.png',

@@ -7,7 +7,7 @@ import 'package:chewie/chewie.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EventsDetailPage extends StatelessWidget {
-  final events = Get.put(EventsLogic());
+  final events = Get.find<EventsLogic>();
 
   EventsDetailPage({super.key});
 

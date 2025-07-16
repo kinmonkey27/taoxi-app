@@ -36,8 +36,6 @@ class LoginLogic extends GetxController {
           "client_type": Platform.isAndroid ? 'ANDROID' : 'IOS',
         });
         await SpUtil.putString('token', data['access_token']);
-        print(phone.value);
-        print(data['access_token']);
         SpUtil.putBool('loginState', true);
         AppNavigator.startMain();
         Get.put(HomeLogic());

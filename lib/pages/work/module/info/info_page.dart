@@ -18,6 +18,7 @@ class InfoPage extends StatelessWidget {
       key: const Key('key'), // 固定 key
       onVisibilityChanged: (info) {
         if (info.visibleFraction > 0.5) {
+          user.getGrade();
           user.getInfo();
         }
       },
@@ -92,6 +93,7 @@ class InfoPage extends StatelessWidget {
                             user.userModel.value!.avatar,
                             width: 36.w,
                             height: 36.h,
+                            fit: BoxFit.cover,
                           ),
                         ),
                       if (item.title == '我的二维码')

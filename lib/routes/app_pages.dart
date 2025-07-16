@@ -38,6 +38,7 @@ import 'package:boss_im/pages/work/module/BT_task/BT_task_page.dart';
 import 'package:boss_im/pages/work/module/customer/customer_page.dart';
 import 'package:boss_im/pages/work/module/feedback/feedback_page.dart';
 import 'package:boss_im/pages/work/module/grade/contribution_page.dart';
+import 'package:boss_im/pages/work/module/info/info_binding.dart';
 import 'package:boss_im/pages/work/module/invite_commissions/invite_commissions_page.dart';
 import 'package:boss_im/pages/work/module/invite_commissions/invite_commissions_binding.dart';
 import 'package:boss_im/pages/work/module/grade/vip_grade_page.dart';
@@ -52,11 +53,13 @@ import 'package:boss_im/pages/work/module/products/module/market_detail_page.dar
 import 'package:boss_im/pages/work/module/products/module/products_detail_page.dart';
 import 'package:boss_im/pages/work/module/products/products_binding.dart';
 import 'package:boss_im/pages/work/module/products/products_page.dart';
+import 'package:boss_im/pages/work/module/settings/module/logoff/logoff_binding.dart';
 import 'package:boss_im/pages/work/module/settings/module/pay_settings/get_pay_code_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/account_login/logoff_detail_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/account_login/logoff_account_page.dart';
+import 'package:boss_im/pages/work/module/settings/module/logoff/logoff_detail_page.dart';
+import 'package:boss_im/pages/work/module/settings/module/logoff/logoff_account_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/language_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/pay_settings/pay_password_page.dart';
+import 'package:boss_im/pages/work/module/settings/module/pay_settings/pay_settings_binding.dart';
 import 'package:boss_im/pages/work/module/settings/module/pay_settings_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_binding.dart';
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
@@ -149,7 +152,7 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.authPage,
-      page: () => const AuthPage(),
+      page: () => AuthPage(),
     ),
     _pageBuilder(
       name: AppRoutes.myCodePage,
@@ -158,14 +161,15 @@ class AppPages {
     _pageBuilder(
       name: AppRoutes.infoPage,
       page: () => InfoPage(),
+      binding: InfoBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.avatarPage,
-      page: () => const AvatarPage(),
+      page: () => AvatarPage(),
     ),
     _pageBuilder(
       name: AppRoutes.nicknamePage,
-      page: () => const NicknamePage(),
+      page: () => NicknamePage(),
     ),
     _pageBuilder(
       name: AppRoutes.languagePage,
@@ -190,15 +194,17 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.getPayCodePage,
-      page: () => const GetPayCodePage(),
+      page: () => GetPayCodePage(),
+      binding: PaySettingsBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.payPasswordPage,
-      page: () => const PayPasswordPage(),
+      page: () => PayPasswordPage(),
     ),
     _pageBuilder(
       name: AppRoutes.logoffAccountPage,
       page: () => LogoffAccountPage(),
+      binding: LogoffBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.logoffDetailPage,

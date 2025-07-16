@@ -1,70 +1,16 @@
-import 'package:boss_im/api/common.dart';
-import 'package:boss_im/api/settings.dart';
 import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/pages/work/module/info/info_logic.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:get/get.dart';
-import 'dart:io';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 
-class AvatarPage extends StatefulWidget {
-  const AvatarPage({super.key});
-
-  @override
-  State<AvatarPage> createState() => _AvatarPageState();
-}
-
-class _AvatarPageState extends State<AvatarPage> {
+class AvatarPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
-  bool isLoading = false;
-  final ImagePicker picker = ImagePicker();
-  Future<void> _pickImage(ImageSource source) async {
-    try {
-      final pickedFile = await picker.pickImage(source: source);
-      if (pickedFile != null) {
-        File imageFile = File(pickedFile.path);
-        int fileSize = await imageFile.length();
-        setState(() {
-          isLoading = true;
-        });
-        if (fileSize > 5 * 1024 * 1024) {
-          var compressedFile = await testCompressAndGetFile(imageFile,
-              '${imageFile.path.replaceAll('.jpg', '')}_compressed.jpg');
-          await updateImg(compressedFile); // 使用压缩后的文件上传
-          setState(() {
-            Get.back();
-            isLoading = false;
-          });
-        } else {
-          await updateAvatar(imageFile);
-          setState(() {
-            Get.back();
-            isLoading = false;
-          });
-        }
-      }
-    } catch (e) {
-      setState(() {
-        isLoading = false; // 出现错误时也结束加载
-      });
-      print(e);
-    }
-  }
+  final logic = Get.find<InfoLogic>();
 
-// 假设返回的是XFile的情况下的处理方式
-  Future<File> testCompressAndGetFile(File file, String targetPath) async {
-    var xResult = await FlutterImageCompress.compressAndGetFile(
-      file.absolute.path,
-      targetPath,
-      quality: 60, // 根据需要调整质量
-    );
-    if (xResult == null) throw Exception("压缩失败");
-    // 转换XFile到File
-    File resultFile = File(xResult.path);
-    return resultFile;
-  }
+  AvatarPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +38,7 @@ class _AvatarPageState extends State<AvatarPage> {
                             title: const Center(child: Text('拍照')),
                             onTap: () {
                               Navigator.pop(context);
-                              _pickImage(ImageSource.camera);
+                              logic.pickImage(ImageSource.camera);
                             },
                           ),
                           const Divider(
@@ -104,7 +50,7 @@ class _AvatarPageState extends State<AvatarPage> {
                             title: const Center(child: Text('从手机相册选择')),
                             onTap: () {
                               Navigator.pop(context);
-                              _pickImage(ImageSource.gallery);
+                              logic.pickImage(ImageSource.gallery);
                             },
                           ),
                           Container(color: Color(0xfff2f3f7), height: 8.h),
@@ -142,7 +88,7 @@ class _AvatarPageState extends State<AvatarPage> {
                 ),
               );
             }),
-            if (isLoading) CircularProgressIndicator()
+            if (logic.isLoading.value) CircularProgressIndicator()
           ],
         ),
       ),

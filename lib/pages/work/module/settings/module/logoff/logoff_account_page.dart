@@ -1,7 +1,7 @@
-import 'package:boss_im/api/auth.dart';
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/pages/work/module/settings/module/logoff/logoff_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,17 +9,8 @@ import 'package:get/get.dart';
 
 class LogoffAccountPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
-  final logic = Get.find<UserLogic>();
+  final logic = Get.find<LogoffLogic>();
   LogoffAccountPage({super.key});
-
-  update() async {
-    try {
-      await loginOut({'mobile': '', 'sms_code': ''});
-      logic.logout();
-    } catch (e) {
-      print(e);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +83,7 @@ class LogoffAccountPage extends StatelessWidget {
                     Get.back();
                     Get.toNamed(AppRoutes.logoffDetailPage);
                   } else {
-                    update();
+                    logic.update();
                   }
                 }
               },

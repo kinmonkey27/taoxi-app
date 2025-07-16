@@ -77,8 +77,6 @@ class UserLogic extends GetxController {
 
   void logout() {
     SpUtil.putBool('loginState', false);
-    print('out');
-    print(SpUtil.getBool('loginState'));
     SpUtil.remove('token');
     AppNavigator.startLogin();
   }

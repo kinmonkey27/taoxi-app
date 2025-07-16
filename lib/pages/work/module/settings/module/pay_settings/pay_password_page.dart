@@ -1,14 +1,14 @@
 import 'package:boss_im/api/auth.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/boss/boss_logic.dart';
+import 'package:boss_im/pages/work/module/settings/module/pay_settings/pay_settings_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PayPasswordPage extends StatelessWidget {
-  const PayPasswordPage({super.key});
+  PayPasswordPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,35 +49,7 @@ class PinCodeExample extends StatefulWidget {
 
 class PinCodeExampleState extends State<PinCodeExample> {
   final user = Get.find<UserLogic>();
-
-  TextEditingController textEditingController = TextEditingController();
-  final FocusNode pinCodeFocusNode = FocusNode(); // 创建 FocusNode
-  String? code;
-  update(String password) async {
-    try {
-      await updatePayPassword({
-        'mobile': user.userModel.value?.mobile,
-        'mobile_code': code,
-        'password': password,
-      });
-      user.getInfo();
-      Get.back();
-      Get.back();
-      ToastTitle.showToast('密码设置成功');
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    final args = Get.arguments;
-    code = args['code'];
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      pinCodeFocusNode.requestFocus(); // 页面加载完成后请求焦点
-    });
-  }
+  final logic = Get.find<PaySettingsLogic>();
 
   @override
   Widget build(BuildContext context) {
@@ -103,15 +75,10 @@ class PinCodeExampleState extends State<PinCodeExample> {
       cursorColor: Colors.black,
       animationDuration: const Duration(milliseconds: 300),
       enableActiveFill: true,
-      controller: textEditingController,
       keyboardType: TextInputType.number,
-      focusNode: pinCodeFocusNode,
-      onCompleted: (v) async {
-        update(v);
-      },
-      onChanged: (value) {
-        setState(() {});
-      },
+      focusNode: FocusNode(),
+      onCompleted: (v) async => logic.updatePassword(v),
+      onChanged: (value) => logic.password.value = value,
       beforeTextPaste: (text) {
         return true;
       },

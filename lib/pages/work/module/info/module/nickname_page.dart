@@ -1,41 +1,13 @@
-import 'package:boss_im/api/settings.dart';
 import 'package:boss_im/components/button.dart';
-import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/pages/work/module/info/info_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class NicknamePage extends StatefulWidget {
-  const NicknamePage({super.key});
+class NicknamePage extends StatelessWidget {
+  final logic = Get.find<InfoLogic>();
 
-  @override
-  State<NicknamePage> createState() => _NicknamePageState();
-}
-
-class _NicknamePageState extends State<NicknamePage> {
-  final user = Get.find<UserLogic>();
-
-  final TextEditingController nickName = TextEditingController();
-  Future<void> update() async {
-    try {
-      await updateNickname({"nickname": nickName.text});
-      Get.back();
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    nickName.text = user.userModel.value!.nickname;
-  }
-
-  @override
-  void dispose() {
-    nickName.dispose();
-    super.dispose();
-  }
+  NicknamePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +18,7 @@ class _NicknamePageState extends State<NicknamePage> {
         actions: <Widget>[
           SaveButton(
             text: '保存',
-            onPressed: update,
+            onPressed: logic.updateInfo,
           ),
         ],
       ),
@@ -56,9 +28,10 @@ class _NicknamePageState extends State<NicknamePage> {
         decoration: BoxDecoration(
             color: const Color(0xffffffff),
             borderRadius: BorderRadius.circular(8.r)),
-        child: TextField(
-          controller: nickName,
+        child: TextFormField(
           decoration: const InputDecoration(border: InputBorder.none),
+          onChanged: (value) => logic.nickName.value = value,
+          initialValue: logic.nickName.value,
         ),
       ),
     );

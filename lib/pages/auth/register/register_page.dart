@@ -58,7 +58,17 @@ class RegisterPage extends StatelessWidget {
                   SizedBox(height: 16.h),
                   TextFormField(
                     obscureText: logic.isObscure.value,
-                    decoration: Public.inputDeco(hintText: '请输入密码'),
+                    decoration: Public.inputDeco(
+                      hintText: '请输入密码',
+                      suffixIcon: IconButton(
+                        icon: Icon(logic.isObscure.value
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined),
+                        onPressed: () {
+                          logic.isObscure.value = !logic.isObscure.value;
+                        },
+                      ),
+                    ),
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: (value) {
                       if (value == null || value.isEmpty) return '密码不能为空';
@@ -71,22 +81,8 @@ class RegisterPage extends StatelessWidget {
                   ),
                   SizedBox(height: 16.h),
                   TextFormField(
-                    decoration: InputDecoration(
+                    decoration: Public.inputDeco(
                       hintText: '请输入验证码',
-                      hintStyle: const TextStyle(
-                        color: Color(0xffcccccc),
-                        fontWeight: FontWeight.normal,
-                      ),
-                      enabledBorder: const UnderlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Color(0xffF0F1F2),
-                        ),
-                      ),
-                      focusedBorder: const UnderlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Color(0xff2455FF),
-                        ),
-                      ),
                       suffixIcon: TextButton(
                         onPressed: logic.isEnabled.value ? logic.getCode : null,
                         child: Text(

@@ -12,7 +12,11 @@ import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:get/get.dart';
 
 class Public {
-  static InputDecoration inputDeco({String? hintText}) {
+  static InputDecoration inputDeco({
+    String? hintText,
+    Widget? prefixIcon,
+    Widget? suffixIcon,
+  }) {
     return InputDecoration(
       hintText: hintText,
       hintStyle: const TextStyle(
@@ -29,6 +33,18 @@ class Public {
           color: Color(0xff2455FF),
         ),
       ),
+      errorBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0xffac453c),
+        ),
+      ),
+      focusedErrorBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0xffac453c),
+        ),
+      ),
+      prefixIcon: prefixIcon,
+      suffixIcon: suffixIcon,
     );
   }
 }
