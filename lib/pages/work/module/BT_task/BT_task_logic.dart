@@ -45,9 +45,9 @@ class BtTaskLogic extends GetxController {
   ///当日签到
   Future<void> finishSign() async {
     try {
-      await updateSign();
-      await getSignInfo();
-      await user.getGrade();
+      updateSign();
+      getSignInfo();
+      user.getGrade();
       ToastTitle.showToast('签到成功,领取BTB +${count.value}');
     } catch (e) {
       print(e);

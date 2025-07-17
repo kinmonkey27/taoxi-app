@@ -20,7 +20,7 @@ class BtTaskPage extends StatelessWidget {
         title: const Text('BTB任务中心'),
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             alignment: Alignment.topCenter,
             image: AssetImage('assets/images/BT_task_bg.png'),

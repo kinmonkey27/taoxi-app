@@ -1,3 +1,4 @@
+import 'package:boss_im/utils/lang/app_translations.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -24,10 +25,12 @@ class ChatApp extends StatelessWidget {
             getPages: AppPages.pages,
             initialBinding: InitBinding(),
             initialRoute: AppRoutes.splash,
+            translations: AppTranslations(), // 多语言支持
+            locale: const Locale('zh_CN'), // 默认语言
+            fallbackLocale: const Locale('en_US'), // 回退语言
             theme: _themeData,
             title: 'BOSS喜信',
             builder: BotToastInit(), //toast
-            // navigatorObservers: [BotToastNavigatorObserver()],
           );
         },
       ),
