@@ -1,5 +1,4 @@
 import 'package:boss_im/api/commission.dart';
-import 'package:boss_im/api/shop.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:get/get.dart';
 import 'package:sp_util/sp_util.dart';
@@ -15,25 +14,12 @@ class UserLogic extends GetxController {
   var index = 0.obs; //选项
   var payType = 0.obs;
   var gradeIndex = 0.obs;
-  var shopToken = '14114114wdqwqeq'.obs;
 
   @override
   void onInit() {
     getInfo();
     getGrade();
-    getShopInfo();
     super.onInit();
-  }
-
-  Future<void> getShopInfo() async {
-    String? token = SpUtil.getString('token');
-    print(token);
-    try {
-      final data = await shopInfo({'remoteToken': token});
-      print(data);
-    } catch (e) {
-      print(e);
-    }
   }
 
   ///用户详情

@@ -4,6 +4,7 @@ import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:sp_util/sp_util.dart';
 
 class DiscoveryPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
@@ -50,10 +51,10 @@ class DiscoveryPage extends StatelessWidget {
         "page": AppRoutes.webViewPage,
         "argument": {
           'title': '商城',
-          'url':
-              'http://test-shop.bosshome.cn/h5/?shopToken=${user.shopToken.value}',
           // 'url':
-          //     'http://192.168.2.106:8080/h5/shopToken=${user.shopToken.value}',
+          //     'http://test-shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
+          'url':
+              'http://192.168.31.171:8080/h5/?token=${SpUtil.getString('token')}',
         }
       },
     ];
