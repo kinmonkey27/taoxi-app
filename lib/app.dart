@@ -27,8 +27,7 @@ class ChatApp extends StatelessWidget {
             initialBinding: InitBinding(),
             initialRoute: AppRoutes.splash,
             translations: AppTranslations(), // 多语言支持
-            locale: Get.put(LanguageLogic()).currentLocale,
-            // locale: const Locale('zh_CN'), // 默认语言
+            locale: Get.put(LanguageLogic()).currentLocale.value,
             fallbackLocale: const Locale('en_US'), // 回退语言
             theme: _themeData,
             title: 'BOSS喜信',

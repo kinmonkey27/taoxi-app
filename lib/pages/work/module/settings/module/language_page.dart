@@ -24,7 +24,7 @@ class LanguagePage extends StatelessWidget {
 
   Widget _buildLanguageItem(
       String title, String langCode, LanguageLogic logic) {
-    bool isSelected = logic.getCurrentLangCode() == langCode;
+    bool isSelected = logic.currentLangCode == langCode;
 
     return GestureDetector(
       onTap: () => logic.changeLanguage(langCode),
