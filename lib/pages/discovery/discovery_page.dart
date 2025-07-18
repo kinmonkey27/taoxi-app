@@ -51,10 +51,10 @@ class DiscoveryPage extends StatelessWidget {
         "page": AppRoutes.webViewPage,
         "argument": {
           'title': '商城',
-          // 'url':
-          //     'http://test-shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
           'url':
-              'http://192.168.31.171:8080/h5/?token=${SpUtil.getString('token')}',
+              'http://test-shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
+          // 'url':
+          //     'http://192.168.31.171:8080/h5/?token=${SpUtil.getString('token')}',
         }
       },
     ];
