@@ -34,7 +34,7 @@ class SettingsPage extends StatelessWidget {
             settingsTile('agreements'.tr, '',
                 onTap: () => Get.toNamed(AppRoutes.protocolPage)),
             const DividerLine(),
-            settingsTile('languageSettings'.tr, 'simplifiedChinese'.tr,
+            settingsTile('languageSettings'.tr, ''.tr,
                 onTap: () => Get.toNamed(AppRoutes.languagePage)),
             const DividerLine(),
             Obx(
