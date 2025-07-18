@@ -15,7 +15,7 @@ class VipGradePage extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text('会员等级'),
+        title: Text('memberLevel'.tr),
         actions: [
           TextButton(
             onPressed: () {
@@ -23,7 +23,7 @@ class VipGradePage extends StatelessWidget {
                   arguments: {'code': 'rule'});
             },
             child: Text(
-              '规则',
+              'rule'.tr,
               style: TextStyle(fontSize: 14, color: Color(0xff333333)),
             ),
           )
@@ -32,18 +32,18 @@ class VipGradePage extends StatelessWidget {
       body: Obx(() {
         final List<Map<String, dynamic>> list = [
           {
-            'title': '直推奖励',
+            'title': 'directInviteReward'.tr,
             'value': user.swiperData[user.gradeIndex.value].directCommissionRate
           },
           {
-            'title': '社区奖励',
+            'title': 'communityReward'.tr,
             'value': user.swiperData[user.gradeIndex.value].commissionRate
           },
           {
-            'title': '消费折扣系数',
+            'title': 'discountCoefficient'.tr,
             'value': user.swiperData[user.gradeIndex.value].discount
           },
-          {'title': '专属客服', 'value': '0'},
+          {'title': 'dedicatedCustomerService'.tr, 'value': '0'},
         ];
         return Container(
           decoration: BoxDecoration(
@@ -133,8 +133,12 @@ class VipGradePage extends StatelessWidget {
                                           Text(
                                             list[index]['title'],
                                             style: TextStyle(
-                                                fontSize: 12,
-                                                color: Color(0xff333333)),
+                                              fontSize: 12,
+                                              color: Color(0xff333333),
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 2,
+                                            textAlign: TextAlign.center,
                                           ),
                                         ],
                                       ),
@@ -146,12 +150,14 @@ class VipGradePage extends StatelessWidget {
                             Positioned.fill(
                               child: Align(
                                 alignment: Alignment(-1, -.85),
-                                child: SizedBox(
+                                child: Container(
                                   width: 56.w,
                                   height: 18.h,
                                   child: Center(
                                     child: Text(
-                                      index == 0 ? '当前等级' : '未达成',
+                                      index == 0
+                                          ? 'currentLevel'.tr
+                                          : 'notAchieved'.tr,
                                       style: TextStyle(
                                           fontSize: 10,
                                           color: index ==
@@ -194,19 +200,23 @@ class VipGradePage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          user.gradeIndex.value == 0
-                              ? '完成以下目标，可升级会员等级'
-                              : user.gradeInfoModel.value!.nextTitle,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: Color(0xff333333),
-                            fontWeight: FontWeight.w600,
+                        Expanded(
+                          child: Text(
+                            user.gradeIndex.value == 0
+                                ? 'upgradeGoal'.tr
+                                : user.gradeInfoModel.value!.nextTitle,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Color(0xff333333),
+                              fontWeight: FontWeight.w600,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
                           ),
                         ),
                         Spacer(),
-                        const Text(
-                          '升级后，收益预估提升150%',
+                        Text(
+                          'estimatedEarningsIncrease'.tr,
                           style: TextStyle(
                             fontSize: 12,
                             color: Color(0xff999999),
@@ -215,8 +225,12 @@ class VipGradePage extends StatelessWidget {
                         ),
                         gradeColumn(
                           'assets/images/grade_contribute.png',
-                          '贡献值',
-                          '目标值需达到${formatNumber(user.gradeInfoModel.value!.nextContribution.nextNum.toString())}',
+                          'contributionValue'.tr,
+                          'targetValue'.trArgs([
+                            formatNumber(user
+                                .gradeInfoModel.value!.nextContribution.nextNum
+                                .toString())
+                          ]),
                           formatNumber(
                               user.infoModel.value!.contribute.toString()),
                           formatNumber(user
@@ -236,8 +250,12 @@ class VipGradePage extends StatelessWidget {
                         ),
                         gradeColumn(
                           'assets/images/grade_freeze.png',
-                          '社区冻结BTB数',
-                          '目标值需达到${formatNumber(user.gradeInfoModel.value!.nextPledge.nextNum.toString())}',
+                          'communityFrozenBtb'.tr,
+                          'targetValue'.trArgs([
+                            formatNumber(user
+                                .gradeInfoModel.value!.nextPledge.nextNum
+                                .toString())
+                          ]),
                           formatNumber(
                               user.infoModel.value!.communityPledge.toString()),
                           formatNumber(user
@@ -269,16 +287,20 @@ class VipGradePage extends StatelessWidget {
                       child: Column(
                         children: [
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                '如何提升贡献分',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Color(0xff333333),
-                                  fontWeight: FontWeight.w600,
+                              Expanded(
+                                child: Text(
+                                  'howToIncreaseContribution'.tr,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Color(0xff333333),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
                                 ),
                               ),
-                              Spacer(),
                               GestureDetector(
                                 onTap: () {
                                   Get.toNamed(AppRoutes.contributionPage);
@@ -286,7 +308,7 @@ class VipGradePage extends StatelessWidget {
                                 child: Row(
                                   children: [
                                     Text(
-                                      '查看贡献值明细',
+                                      'viewContributionDetail'.tr,
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: Color(0xff666666),
@@ -304,8 +326,8 @@ class VipGradePage extends StatelessWidget {
                           SizedBox(height: 12.h),
                           contributeColumn(
                             'assets/images/grade_invite.png',
-                            '邀请新人注册',
-                            '邀请新人注册并完成实名认证，社区每邀请1人完成实名认证，贡献值 +0.01',
+                            'inviteNewUser'.tr,
+                            'inviteAndVerify'.tr,
                             'assets/images/grade_toInvite.png',
                             onTap: () {
                               Get.toNamed(AppRoutes.inviteCommissionsPage);
@@ -314,8 +336,8 @@ class VipGradePage extends StatelessWidget {
                           SizedBox(height: 12.h),
                           contributeColumn(
                             'assets/images/grade_buy.png',
-                            '获取【软件算力包】产品',
-                            '软件算力包中产品冻结的BTB,每冻结100BTB，贡献值 +1',
+                            'getSoftwarePowerPack'.tr,
+                            'frozenBTBInSoftwareHashrateContributes'.tr,
                             'assets/images/grade_toBuy.png',
                             onTap: () {
                               Get.toNamed(AppRoutes.productsPage);
@@ -324,8 +346,8 @@ class VipGradePage extends StatelessWidget {
                           SizedBox(height: 12.h),
                           contributeColumn(
                             'assets/images/grade_consume.png',
-                            '消费BTB',
-                            '购买平台的服务或者产品消费的BTB，每次消费100BTB，贡献值 +1',
+                            'consumeBtb'.tr,
+                            'consumedBTBFromPlatformPurchasesContributes'.tr,
                             'assets/images/grade_toView.png',
                             onTap: () {
                               Get.toNamed(AppRoutes.protocolDetailPage,
@@ -374,16 +396,20 @@ class VipGradePage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: Color(0xffB67E29),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          color: Color(0xffB67E29),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
                       ),
                     ),
-                    Spacer(),
                     if (user.gradeIndex.value == 0)
                       Text(
                         '$getValue/$worthValue',

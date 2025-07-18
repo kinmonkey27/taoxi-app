@@ -52,7 +52,7 @@ class CustomDialog extends StatelessWidget {
                   children: [
                     _button(
                       bgColor: const Color(0xFFFFFFFF),
-                      text: leftText ?? '取消',
+                      text: leftText ?? 'cancel'.tr,
                       textStyle: TextStyle(
                         color: Color(0xFF0C1C33),
                         fontSize: 17.sp,
@@ -69,7 +69,7 @@ class CustomDialog extends StatelessWidget {
                     ),
                     _button(
                       bgColor: const Color(0xFFFFFFFF),
-                      text: rightText ?? '确定',
+                      text: rightText ?? 'confirm'.tr,
                       textStyle: TextStyle(
                         color: const Color(0xFF1576FF),
                         fontSize: 17.sp,

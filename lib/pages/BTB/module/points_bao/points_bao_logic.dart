@@ -60,7 +60,9 @@ class PointsBaoLogic extends GetxController {
   Future<void> getAliveTrade(password) async {
     var params = {'num': amount.value.text, 'secure_password': password};
     type.value == 0 ? await getRemove(params) : await getDeposit(params);
-    ToastTitle.showToast('${type.value == 0 ? '转出' : '存入'}成功');
+    ToastTitle.showToast(
+      'success'.trArgs([type.value == 0 ? 'transferOut'.tr : 'deposit'.tr]),
+    );
     Get.back();
   }
 

@@ -24,7 +24,7 @@ Future<void> authDialog() async {
             ),
             SizedBox(height: 16.h),
             Text(
-              '为了保障您的账户安全和享受更全面的服务，我们建议您完成实名认证',
+              'ToEnsureAccountSecurity'.tr,
               style: TextStyle(fontSize: 15),
               textAlign: TextAlign.center,
             ),
@@ -43,13 +43,13 @@ Future<void> authDialog() async {
                           color: Color(0xffe8e9ea),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Text('取消'),
+                        child: Text('cancel'.tr),
                       )),
                 ),
                 SizedBox(width: 12.w),
                 Expanded(
                   child: AuthButton(
-                    text: '立即认证',
+                    text: 'VerifyNow'.tr,
                     onPressed: () {
                       Get.toNamed(AppRoutes.authPage);
                     },

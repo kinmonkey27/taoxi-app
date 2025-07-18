@@ -37,7 +37,7 @@ class _CustomerPageState extends State<CustomerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: const Text('联系客服'),
+          title: Text('contactSupport'.tr),
         ),
         body: Obx(() {
           if (avatar.value.isEmpty) {
@@ -77,7 +77,7 @@ class _CustomerPageState extends State<CustomerPage> {
               ),
               SizedBox(height: 8.h),
               Text(
-                '打开BOSS喜信扫一扫，添加BOSS好友',
+                'addBossFriend'.tr,
                 style: TextStyle(color: Color(0x501E242E)),
               )
             ],

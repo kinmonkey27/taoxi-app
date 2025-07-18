@@ -19,7 +19,7 @@ class PostPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('帖子'),
+        title: Text('post'.tr),
       ),
       body: Obx(
         () => EasyRefresh(

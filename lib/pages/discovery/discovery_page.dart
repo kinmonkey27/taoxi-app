@@ -16,37 +16,37 @@ class DiscoveryPage extends StatelessWidget {
     final List<Map<String, dynamic>> pageList = [
       {
         "icon": "assets/images/icons/discovery_friend.png",
-        "title": "伙伴圈",
-        "trailing": "宣传BOSS得BTB奖励",
+        "title": "partnerCircle".tr,
+        "trailing": "promoteBossGetBtbReward".tr,
         "page": AppRoutes.partnerPage
       },
       {
         "icon": "assets/images/icons/discovery_post.png",
-        "title": "帖子",
+        "title": "post".tr,
         "trailing": "",
         "page": AppRoutes.postPage
       },
       {
         "icon": "assets/images/icons/discovery_news.png",
-        "title": "资讯",
+        "title": "news".tr,
         "trailing": "",
         "page": AppRoutes.newsPage
       },
       {
         "icon": "assets/images/icons/discovery_materials.png",
-        "title": "资料",
+        "title": "materials".tr,
         "trailing": "",
         "page": AppRoutes.materialsPage
       },
       {
         "icon": "assets/images/icons/discovery_events.png",
-        "title": "活动",
-        "trailing": "BOSS风采",
+        "title": "event".tr,
+        "trailing": "bossProfile".tr,
         "page": AppRoutes.eventsPage
       },
       {
         "icon": "assets/images/icons/discovery_events.png",
-        "title": "商城",
+        "title": 'mall'.tr,
         "trailing": "",
         "page": AppRoutes.webViewPage,
         "argument": {

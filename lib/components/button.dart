@@ -58,40 +58,32 @@ class AuthButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: height ?? 44.h,
-        padding: EdgeInsets.symmetric(horizontal: padding ?? 0),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-              colors: read == false
-                  ? [
-                      Color(0x501081FF),
-                      Color(0x501F61FF),
-                    ]
-                  : [
-                      Color(0xff1081FF),
-                      Color(0xff1F61FF),
-                    ]),
-          borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (img != null) ...[
-              img!,
-              SizedBox(width: 8.w),
-            ],
-            Text(
+          height: height ?? 44.h,
+          padding: EdgeInsets.symmetric(horizontal: padding ?? 0),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: read == false
+                    ? [
+                        Color(0x501081FF),
+                        Color(0x501F61FF),
+                      ]
+                    : [
+                        Color(0xff1081FF),
+                        Color(0xff1F61FF),
+                      ]),
+            borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+          ),
+          child: Center(
+            child: Text(
               text,
               style: TextStyle(
                 fontSize: fontSize ?? 16.w,
                 color: Color(0xffffffff),
               ),
             ),
-          ],
-        ),
-      ),
+          )),
     );
   }
 }

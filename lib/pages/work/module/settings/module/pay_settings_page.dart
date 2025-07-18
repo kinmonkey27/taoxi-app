@@ -14,7 +14,7 @@ class PaySettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('支付设置'),
+        title: Text('paymentSettings'.tr),
       ),
       body: Obx(
         () => ListView(
@@ -24,14 +24,16 @@ class PaySettingsPage extends StatelessWidget {
               title: Row(
                 children: [
                   Text(
-                    '实名认证',
+                    'realNameVerification'.tr,
                     style: TextStyle(
                       fontSize: 14,
                     ),
                   ),
                   Spacer(),
                   Text(
-                    user.userModel.value?.idAuthStatus == 1 ? '已认证' : '未认证',
+                    user.userModel.value?.idAuthStatus == 1
+                        ? 'verified'.tr
+                        : 'notVerified'.tr,
                     style:
                         const TextStyle(fontSize: 14, color: Color(0xff514f57)),
                   ),
@@ -49,7 +51,7 @@ class PaySettingsPage extends StatelessWidget {
               title: Row(
                 children: [
                   Text(
-                    '手机号',
+                    'mobile'.tr,
                     style: TextStyle(
                       fontSize: 14,
                     ),
@@ -68,15 +70,17 @@ class PaySettingsPage extends StatelessWidget {
               tileColor: Color(0xffffffff),
               title: Row(
                 children: [
-                  const Text(
-                    '支付密码',
+                  Text(
+                    'paymentPassword'.tr,
                     style: TextStyle(
                       fontSize: 14,
                     ),
                   ),
                   Spacer(),
                   Text(
-                    user.userModel.value?.securePwdIsSeted == 1 ? '已设置' : '未设置',
+                    user.userModel.value?.securePwdIsSeted == 1
+                        ? 'configured'.tr
+                        : 'notConfigured'.tr,
                     style:
                         const TextStyle(fontSize: 14, color: Color(0xff514f57)),
                   ),

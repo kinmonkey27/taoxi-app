@@ -174,7 +174,7 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.languagePage,
-      page: () => const LanguagePage(),
+      page: () => LanguagePage(),
     ),
     _pageBuilder(
       name: AppRoutes.protocolPage,

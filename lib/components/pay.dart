@@ -19,10 +19,10 @@ void showPayDialog() {
             leading: CloseButton(
               onPressed: () {
                 Get.back();
-                ToastTitle.showToast('取消支付');
+                ToastTitle.showToast('cancelPayment'.tr);
               },
             ),
-            title: const Text('请输入安全密码'),
+            title: Text('pleaseEnterSecurityPassword'.tr),
           ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w),

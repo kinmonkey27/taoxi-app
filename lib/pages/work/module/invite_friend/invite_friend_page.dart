@@ -40,7 +40,7 @@ class InviteFriendPage extends StatelessWidget {
                 children: [
                   SizedBox(height: 84.h),
                   Text(
-                    '我的邀请链接',
+                    'myInviteLink'.tr,
                     style: TextStyle(
                         fontSize: 16,
                         color: Color(0xff333333),
@@ -78,7 +78,7 @@ class InviteFriendPage extends StatelessWidget {
                             padding: EdgeInsets.only(left: 8.w),
                             margin: EdgeInsets.only(left: 8.w),
                             child: Text(
-                              '复制',
+                              'copy'.tr,
                               style: TextStyle(color: Color(0xff2455FF)),
                             ),
                           ),
@@ -99,7 +99,8 @@ class InviteFriendPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '邀请码:${user.userModel.value!.referralCode}',
+                    'invitationCode'
+                        .trArgs([user.userModel.value!.referralCode]),
                     style: TextStyle(
                       color: Color(0xffffffff),
                     ),
@@ -119,7 +120,8 @@ class InviteFriendPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: steps('invite_step_01', '发送链接', '复制链接并发送给好友'),
+                    child: steps(
+                        'invite_step_01', 'sendLink'.tr, 'copyAndSendLink'.tr),
                   ),
                   Container(
                     padding: EdgeInsets.only(top: 10.h),
@@ -129,7 +131,8 @@ class InviteFriendPage extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    child: steps('invite_step_02', '下载APP', '下载APP并实名认证'),
+                    child: steps('invite_step_02', 'downloadApp'.tr,
+                        'downloadAndVerify'.tr),
                   ),
                   Container(
                     padding: EdgeInsets.only(top: 10.h),
@@ -138,7 +141,9 @@ class InviteFriendPage extends StatelessWidget {
                       width: 30.w,
                     ),
                   ),
-                  Expanded(child: steps('invite_step_03', '领取奖励', '和好友一起领BTB')),
+                  Expanded(
+                      child: steps('invite_step_03', 'claimReward'.tr,
+                          'claimWithFriend'.tr)),
                 ],
               ),
             )
@@ -228,7 +233,7 @@ class InviteFriendPage extends StatelessWidget {
                                       ],
                                     ),
                                     Text(
-                                      '打开浏览器扫一扫，注册并下载BOSS喜信APP，一起获得BTB，创造无限机遇',
+                                      'scanToRegister'.tr,
                                       style: TextStyle(
                                         color: Color(0xff666666),
                                         fontSize: 12.h,
@@ -258,7 +263,8 @@ class InviteFriendPage extends StatelessWidget {
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
-                                        '邀请人：${user.infoModel.value?.org.title}',
+                                        'inviter'.trArgs(
+                                            [user.infoModel.value!.org.title]),
                                         style: TextStyle(
                                           color: Color(0xff0066FF),
                                           fontSize: 11.w,
@@ -274,7 +280,7 @@ class InviteFriendPage extends StatelessWidget {
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 56.w),
                             child: AuthButton(
-                                text: '保存到相册',
+                                text: 'saveToAlbum'.tr,
                                 onPressed: () {
                                   savePoster();
                                   Get.back();
@@ -293,7 +299,7 @@ class InviteFriendPage extends StatelessWidget {
                       width: 44.w,
                     ),
                     SizedBox(height: 8.h),
-                    Text('二维码'),
+                    Text('qrCode'.tr),
                   ],
                 ),
               ),
@@ -301,11 +307,14 @@ class InviteFriendPage extends StatelessWidget {
             Expanded(
               child: GestureDetector(
                 onTap: () {
+                  final String code = user.userModel.value!.referralCode;
+                  final String link =
+                      'https://app.bosshome.cn/qrcode/?code=$code';
                   final String text = '''
-邀请码【${user.userModel.value!.referralCode}】
-第1步:https://app.bosshome.cn/qrcode/?code=${user.userModel.value!.referralCode} 
-第2步: 下载BOSS APP，注册时填写邀请码
-第3步: 完成实名认证，BTB奖励自动到账
+${"referralCode".trArgs([code])}
+${"step1".trArgs([link])}
+${"step2".tr}
+${"step3".tr}
 ''';
                   copy(text);
                 },
@@ -317,7 +326,7 @@ class InviteFriendPage extends StatelessWidget {
                       width: 44.w,
                     ),
                     SizedBox(height: 8.h),
-                    Text('邀请口令'),
+                    Text('inviteCommand'.tr),
                   ],
                 ),
               ),
@@ -335,7 +344,7 @@ class InviteFriendPage extends StatelessWidget {
                       width: 44.w,
                     ),
                     SizedBox(height: 8.h),
-                    Text('邀请码'),
+                    Text('invitationCode'.trArgs([''])),
                   ],
                 ),
               ),

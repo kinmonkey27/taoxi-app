@@ -11,7 +11,7 @@ class ProductsDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('产品详情'),
+        title: Text('productDetails'.tr),
       ),
       body: Content(),
     );
@@ -52,19 +52,23 @@ class Content extends StatelessWidget {
                                 formatNumber(products
                                     .productsAuthDetailModel.value!.totalNum
                                     .toString()),
-                                '总解锁',
+                                'totalUnlocked'.tr,
                               ),
                               Spacer(),
                               settingsColumn(
-                                '${products.productsAuthDetailModel.value!.freezeDays}天',
-                                '有效期',
+                                'days'.trArgs([
+                                  products
+                                      .productsAuthDetailModel.value!.freezeDays
+                                      .toString()
+                                ]),
+                                'validPeriod'.tr,
                               ),
                               Spacer(),
                               settingsColumn(
                                 formatNumber(products.productsAuthDetailModel
                                     .value!.freezeOrgLimit
                                     .toString()),
-                                '持有上限',
+                                'holdingLimit'.tr,
                               ),
                               Spacer(),
                             ],
@@ -82,7 +86,7 @@ class Content extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '数据统计',
+                  'dataStatistics'.tr,
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
@@ -96,24 +100,24 @@ class Content extends StatelessWidget {
                       title: formatNumber(products
                           .productsAuthDetailModel.value!.addNum
                           .toString()),
-                      subtitle: '已解锁BTB',
+                      subtitle: 'unlockedBtb'.tr,
                     ),
                     GridTile(
                       title:
                           '${products.productsAuthDetailModel.value!.addDay}',
-                      subtitle: '已解锁天数',
+                      subtitle: 'unlockedDays'.tr,
                     ),
                     GridTile(
                       title: formatNumber(products
                           .productsAuthDetailModel.value!.remainingNum
                           .toString()),
-                      subtitle: '待解锁BTB',
+                      subtitle: 'pendingUnlockBtb'.tr,
                     ),
                     GridTile(
                       title: formatNumber(products
                           .productsAuthDetailModel.value!.remainingDay
                           .toString()),
-                      subtitle: '剩余天数',
+                      subtitle: 'remainingDays'.tr,
                     ),
                   ],
                 ),
@@ -125,7 +129,7 @@ class Content extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '解锁奖励',
+                  'unlockReward'.tr,
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
@@ -183,13 +187,13 @@ class List extends StatelessWidget {
                     Expanded(
                         child: Center(
                             child: Text(
-                      '赠送时间',
+                      'grantTime'.tr,
                       style: TextStyle(color: Color(0xff666666)),
                     ))),
                     Expanded(
                         child: Center(
                             child: Text(
-                      '赠送BT',
+                      'grantBtb'.tr,
                       style: TextStyle(color: Color(0xff666666)),
                     ))),
                   ],
@@ -227,52 +231,40 @@ class List extends StatelessWidget {
                   },
                 ),
               ),
-              products.infoData.length > 0
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconButton(
-                          onPressed: () {
-                            if (products.infoPage.value > 1) {
-                              products.infoPage.value--;
-                              products.getInfoData();
-                            }
-                          },
-                          icon: Icon(
-                            Icons.chevron_left,
-                            color: products.infoPage.value > 1
-                                ? Color(0xff48454e)
-                                : Color(0xffcccccc),
-                          ),
-                        ),
-                        Text(products.infoPage.value.toString()),
-                        IconButton(
-                          onPressed: () {
-                            if (products.infoData.length >=
-                                products.infoSize.value) {
-                              products.infoPage.value++;
-                              products.getInfoData();
-                            }
-                          },
-                          icon: Icon(
-                            Icons.chevron_right,
-                            color: products.infoData.length <
-                                    products.infoSize.value
-                                ? Color(0xffcccccc)
-                                : Color(0xff48454e),
-                          ),
-                        ),
-                      ],
-                    )
-                  : Container(
-                      padding: EdgeInsets.symmetric(vertical: 16),
-                      child: Center(
-                        child: Text(
-                          '暂无数据',
-                          style: TextStyle(color: Color(0xff999999)),
-                        ),
-                      ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      if (products.infoPage.value > 1) {
+                        products.infoPage.value--;
+                        products.getInfoData();
+                      }
+                    },
+                    icon: Icon(
+                      Icons.chevron_left,
+                      color: products.infoPage.value > 1
+                          ? Color(0xff48454e)
+                          : Color(0xffcccccc),
                     ),
+                  ),
+                  Text(products.infoPage.value.toString()),
+                  IconButton(
+                    onPressed: () {
+                      if (products.infoData.length >= products.infoSize.value) {
+                        products.infoPage.value++;
+                        products.getInfoData();
+                      }
+                    },
+                    icon: Icon(
+                      Icons.chevron_right,
+                      color: products.infoData.length < products.infoSize.value
+                          ? Color(0xffcccccc)
+                          : Color(0xff48454e),
+                    ),
+                  ),
+                ],
+              )
             ],
           ),
         ),

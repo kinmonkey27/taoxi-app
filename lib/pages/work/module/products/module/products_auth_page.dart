@@ -50,7 +50,7 @@ class _ProductsAuthPageState extends State<ProductsAuthPage>
               backgroundColor: Color(0x00000000),
               foregroundColor: Colors.white,
               title: Text(
-                '算力中心',
+                'computingCenter'.tr,
                 style: TextStyle(
                   color: Color(0xffffffff),
                 ),
@@ -70,7 +70,7 @@ class _ProductsAuthPageState extends State<ProductsAuthPage>
                       ),
                       SizedBox(height: 4),
                       Text(
-                        '已解锁奖励',
+                        'unlockedRewards'.tr,
                         style:
                             TextStyle(fontSize: 12, color: Color(0xffffffff)),
                       ),
@@ -85,7 +85,7 @@ class _ProductsAuthPageState extends State<ProductsAuthPage>
                       ),
                       SizedBox(height: 4),
                       Text(
-                        '待解锁奖励',
+                        'pendingUnlockRewards'.tr,
                         style:
                             TextStyle(fontSize: 12, color: Color(0xffffffff)),
                       ),
@@ -120,10 +120,10 @@ class _ProductsAuthPageState extends State<ProductsAuthPage>
                   if (index == 2) products.type.value = '1';
                   products.refreshAuthData();
                 },
-                tabs: const <Widget>[
-                  Tab(text: '全部'),
-                  Tab(text: '未到期'),
-                  Tab(text: '已到期'),
+                tabs: <Widget>[
+                  Tab(text: 'all'.tr),
+                  Tab(text: 'notExpired'.tr),
+                  Tab(text: 'expired'.tr),
                 ],
               ),
             ),
@@ -213,17 +213,18 @@ class Content extends StatelessWidget {
                                           settingsColumn(
                                             formatNumber(
                                                 item.totalNum.toString()),
-                                            '总解锁',
+                                            'totalUnlocked'.tr,
                                           ),
                                           Spacer(),
                                           settingsColumn(
-                                            '${item.freezeDays}天',
-                                            '有效期',
+                                            'days'.trArgs(
+                                                [item.freezeDays.toString()]),
+                                            'validPeriod'.tr,
                                           ),
                                           Spacer(),
                                           settingsColumn(
                                             item.freezeOrgLimit.toString(),
-                                            '持有上限',
+                                            'holdingLimit'.tr,
                                           ),
                                           Spacer(),
                                         ],
@@ -255,7 +256,7 @@ class Content extends StatelessWidget {
                                               fontSize: 16),
                                         ),
                                         Text(
-                                          '已解锁BTB',
+                                          'unlockedBtb'.tr,
                                           style: TextStyle(
                                               color: Color(0xff999999),
                                               fontSize: 12),
@@ -274,7 +275,7 @@ class Content extends StatelessWidget {
                                               fontSize: 16),
                                         ),
                                         Text(
-                                          '待解锁BTB',
+                                          'pendingUnlockBtb'.tr,
                                           style: TextStyle(
                                               color: Color(0xff999999),
                                               fontSize: 12),
@@ -294,7 +295,7 @@ class Content extends StatelessWidget {
                                               fontSize: 16),
                                         ),
                                         Text(
-                                          '剩余天数',
+                                          'remainingDays'.tr,
                                           style: TextStyle(
                                               color: Color(0xff999999),
                                               fontSize: 12),

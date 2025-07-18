@@ -17,7 +17,7 @@ class AvatarPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Color(0xffffffff),
-        title: const Text('个人头像'),
+        title: Text('personalAvatar'.tr),
         actions: <Widget>[
           IconButton(
             onPressed: () {
@@ -35,7 +35,7 @@ class AvatarPage extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           ListTile(
-                            title: const Center(child: Text('拍照')),
+                            title: Center(child: Text('takePhoto'.tr)),
                             onTap: () {
                               Navigator.pop(context);
                               logic.pickImage(ImageSource.camera);
@@ -47,7 +47,7 @@ class AvatarPage extends StatelessWidget {
                             color: Color(0xffcccccc),
                           ),
                           ListTile(
-                            title: const Center(child: Text('从手机相册选择')),
+                            title: Center(child: Text('selectFromGallery'.tr)),
                             onTap: () {
                               Navigator.pop(context);
                               logic.pickImage(ImageSource.gallery);
@@ -56,8 +56,8 @@ class AvatarPage extends StatelessWidget {
                           Container(color: Color(0xfff2f3f7), height: 8.h),
                           Expanded(
                             child: ListTile(
-                              title:
-                                  const Text('取消', textAlign: TextAlign.center),
+                              title: Text('cancel'.tr,
+                                  textAlign: TextAlign.center),
                               onTap: () {
                                 Navigator.pop(context);
                               },

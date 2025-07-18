@@ -25,7 +25,7 @@ class PointsRightsPage extends StatelessWidget {
       child: Scaffold(
         extendBodyBehindAppBar: true,
         appBar: AppBar(
-          title: Text('积分灵活收益'),
+          title: Text('flexibleEarnings'.tr),
         ),
         body: Stack(
           children: [
@@ -60,7 +60,7 @@ class PointsRightsPage extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                '已存入积分',
+                                'pointsDeposited'.tr,
                                 style: TextStyle(
                                   color: Color(0xff1E242E),
                                   fontSize: 12.w,
@@ -85,7 +85,7 @@ class PointsRightsPage extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '已发出权益',
+                                          'benefitsIssued'.tr,
                                           style: TextStyle(
                                             color: Color(0x601E242E),
                                             fontSize: 12.w,
@@ -112,7 +112,7 @@ class PointsRightsPage extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '每年权益参考',
+                                          'annualBenefitsReference'.tr,
                                           style: TextStyle(
                                             color: Color(0x601E242E),
                                             fontSize: 12.w,
@@ -143,15 +143,16 @@ class PointsRightsPage extends StatelessWidget {
                                       Get.toNamed(AppRoutes.pointsBaoTradePage);
                                     },
                                     child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 56.w, vertical: 12.h),
+                                      alignment: Alignment.center,
+                                      width: 145.w,
+                                      height: 43.h,
                                       decoration: BoxDecoration(
                                         color: Color(0x1000A6FF),
                                         borderRadius:
                                             BorderRadius.circular(10.r),
                                       ),
                                       child: Text(
-                                        '转出',
+                                        'transferOut'.tr,
                                         style: TextStyle(
                                           color: Color(0xff2455FF),
                                           fontSize: 16.w,
@@ -167,8 +168,9 @@ class PointsRightsPage extends StatelessWidget {
                                       Get.toNamed(AppRoutes.pointsBaoTradePage);
                                     },
                                     child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 56.w, vertical: 11.h),
+                                      alignment: Alignment.center,
+                                      width: 145.w,
+                                      height: 43.h,
                                       decoration: BoxDecoration(
                                         gradient: const LinearGradient(
                                             begin: Alignment.centerLeft,
@@ -181,7 +183,7 @@ class PointsRightsPage extends StatelessWidget {
                                             BorderRadius.circular(10.r),
                                       ),
                                       child: Text(
-                                        '存入',
+                                        'deposit'.tr,
                                         style: TextStyle(
                                           color: Color(0xffffffff),
                                           fontSize: 16.w,
@@ -199,7 +201,7 @@ class PointsRightsPage extends StatelessWidget {
                         ListTile(
                           tileColor: Color(0xffffffff),
                           title: Text(
-                            '收益发放记录',
+                            'earningsRecord'.tr,
                             style: TextStyle(
                               fontSize: 16.w,
                               fontWeight: FontWeight.w600,

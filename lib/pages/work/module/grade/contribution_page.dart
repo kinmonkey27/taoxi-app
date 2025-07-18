@@ -16,8 +16,7 @@ class ContributionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xfff2f2f2),
-        title: Text('贡献值明细'),
+        title: Text('contributionDetail'.tr),
       ),
       body: SafeArea(
         child: Column(
@@ -48,7 +47,7 @@ class ContributionPage extends StatelessWidget {
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    '当前贡献值',
+                    'currentContribution'.tr,
                     style: TextStyle(
                         fontWeight: FontWeight.w600, color: Color(0xffffffff)),
                   ),
@@ -122,7 +121,7 @@ class _ContentState extends State<Content> {
           Row(
             children: [
               Text(
-                '贡献值明细',
+                'contributionDetail'.tr,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               Spacer(),
@@ -131,7 +130,7 @@ class _ContentState extends State<Content> {
                   Navigator.pop(context);
                 },
                 child: Text(
-                  '如何提升贡献值',
+                  'howToImproveContribution'.tr,
                   style: TextStyle(fontSize: 12, color: Color(0xff205DFF)),
                 ),
               ),
@@ -169,7 +168,7 @@ class _ContentState extends State<Content> {
                               Row(
                                 children: [
                                   Text(
-                                    '当日统计',
+                                    'todayStats'.tr,
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
@@ -205,19 +204,19 @@ class _ContentState extends State<Content> {
                                 child: Column(
                                   children: [
                                     buildRow(
-                                      '社区有效邀请人',
+                                      'communityEffectiveInviter'.tr,
                                       '+${item.invite}',
                                       TextStyle(color: Color(0xff21D111)),
                                     ),
                                     SizedBox(height: 4.h),
                                     buildRow(
-                                      '冻结BTB',
+                                      'frozenBtb'.tr,
                                       '+${item.pledge}',
                                       TextStyle(color: Color(0xff21D111)),
                                     ),
                                     SizedBox(height: 4.h),
                                     buildRow(
-                                      '消费BTB',
+                                      'consumeBtb'.tr,
                                       '-${item.pay}',
                                       TextStyle(color: Color(0xffFF2323)),
                                     ),

@@ -26,7 +26,9 @@ class LoginLogic extends GetxController {
 
   Future<void> login() async {
     if (loginKey.currentState!.validate()) {
-      if (!isChecked.value) return ToastTitle.showToast('请先阅读并同意隐私协议');
+      if (!isChecked.value) {
+        return ToastTitle.showToast('pleaseAgreeToTerms'.tr);
+      }
       if (isLoading.value) return;
       isLoading.value = true;
       try {

@@ -16,7 +16,7 @@ class LogoffAccountPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('注销账号'),
+        title: Text('deactivateAccount'.tr),
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -33,7 +33,8 @@ class LogoffAccountPage extends StatelessWidget {
               alignment: Alignment.center,
               padding: EdgeInsets.symmetric(vertical: 12.h),
               child: Text(
-                '注销 ${user.userModel.value?.mobile} 绑定的账号',
+                'boundAccounts'
+                    .trArgs([user.userModel.value?.mobile.toString() ?? '']),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
             ),
@@ -74,10 +75,10 @@ class LogoffAccountPage extends StatelessWidget {
           ),
           child: SafeArea(
             child: AuthButton(
-              text: '确认注销',
+              text: 'confirmDeactivation'.tr,
               onPressed: () async {
                 var confirm = await Get.dialog(
-                    const CustomDialog(title: '注销后账号等信息无法再被恢复，确定要注销？'));
+                    CustomDialog(title: 'deactivationConfirmation'.tr));
                 if (confirm == true) {
                   if (user.userModel.value!.idAuthStatus == 1) {
                     Get.back();

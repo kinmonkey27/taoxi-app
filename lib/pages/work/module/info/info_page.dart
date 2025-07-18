@@ -24,47 +24,48 @@ class InfoPage extends StatelessWidget {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('编辑资料'),
+          title: Text('editProfile'.tr),
         ),
         body: Obx(() {
           List<Item> data = [
             Item(
-              title: '头像',
+              title: 'avatar'.tr,
               page: AppRoutes.avatarPage,
             ),
             Item(
-              title: '昵称',
+              title: 'nickname'.tr,
               trailing: user.userModel.value?.nickname,
               page: AppRoutes.nicknamePage,
             ),
             if (user.userModel.value!.mobile.isNotEmpty)
               Item(
-                title: '手机号',
+                title: 'mobile'.tr,
                 trailing:
                     user.userModel.value!.mobile.replaceRange(3, 7, '****'),
               ),
             if (user.userModel.value!.email.isNotEmpty)
               Item(
-                title: '邮箱',
+                title: 'email'.tr,
                 trailing: user.userModel.value!.email,
               ),
             Item(
-              title: '个人BOSS号',
+              title: 'bossId'.tr,
               trailing: user.userModel.value?.numberId.toString(),
             ),
             if (user.userModel.value!.idAuthStatus == 1)
               Item(
-                title: '邀请码',
+                title: 'invitationCode'.trArgs(['']),
                 trailing: user.userModel.value?.referralCode ?? '',
               ),
             Item(
-              title: '我的二维码',
+              title: 'myQrCode'.tr,
               page: AppRoutes.myCodePage,
             ),
             Item(
-              title: '实名认证',
-              trailing:
-                  user.userModel.value?.idAuthStatus == 1 ? ' 已认证' : '未认证',
+              title: 'realNameVerification'.tr,
+              trailing: user.userModel.value?.idAuthStatus == 1
+                  ? ' verified'.tr
+                  : 'notVerified'.tr,
               page: AppRoutes.authPage,
             ),
           ];
@@ -87,7 +88,7 @@ class InfoPage extends StatelessWidget {
                   title: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      if (item.title == '头像')
+                      if (item.title == 'avatar'.tr)
                         ClipOval(
                           child: Image.network(
                             user.userModel.value!.avatar,
@@ -96,12 +97,12 @@ class InfoPage extends StatelessWidget {
                             fit: BoxFit.cover,
                           ),
                         ),
-                      if (item.title == '我的二维码')
+                      if (item.title == 'myQrCode'.tr)
                         Image.asset(
                           'assets/images/icons/qrcode.png',
                           width: 20,
                         ),
-                      if (item.title == '实名认证' &&
+                      if (item.title == 'realNameVerification'.tr &&
                           user.userModel.value?.idAuthStatus == 1)
                         Image.asset(
                           'assets/images/icons/info_auth.png',

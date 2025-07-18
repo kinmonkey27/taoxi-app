@@ -1,7 +1,6 @@
 import 'package:boss_im/components/authDialog.dart';
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/pay.dart';
-import 'package:boss_im/components/scan_page.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/pages/BTB/module/points_trade/points_trade_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
@@ -43,7 +42,7 @@ class _PointsTradePageState extends State<PointsTradePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('互转'),
+        title: Text('transferBetween'.tr),
       ),
       body: Obx(
         () => Form(
@@ -66,8 +65,8 @@ class _PointsTradePageState extends State<PointsTradePage> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                '接收地址',
+                              Text(
+                                'receiveAddress'.tr,
                                 style: TextStyle(
                                     fontSize: 16, fontWeight: FontWeight.w600),
                               ),
@@ -84,7 +83,7 @@ class _PointsTradePageState extends State<PointsTradePage> {
                           controller: trade.id.value,
                           decoration: InputDecoration(
                             border: InputBorder.none, // 去掉边框
-                            hintText: '输入boss号',
+                            hintText: 'enterBossId'.tr,
                             suffixIcon: IconButton(
                               onPressed: () async {
                                 final result =
@@ -107,7 +106,7 @@ class _PointsTradePageState extends State<PointsTradePage> {
                           // autovalidateMode: AutovalidateMode.onUserInteraction,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return '接收地址不能为空';
+                              return 'receiveAddressCannotBeEmpty'.tr;
                             }
                             return null;
                           },
@@ -132,7 +131,7 @@ class _PointsTradePageState extends State<PointsTradePage> {
                                     ),
                                   ],
                                 )
-                              : Text('暂未查找到此用户'),
+                              : Text('userNotFound'.tr),
                         )
                       ],
                     )),
@@ -149,17 +148,17 @@ class _PointsTradePageState extends State<PointsTradePage> {
                       Container(
                         alignment: Alignment.centerLeft,
                         padding: EdgeInsets.symmetric(vertical: 12.h),
-                        child: const Text(
-                          '数量',
+                        child: Text(
+                          'amount'.tr,
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w600),
                         ),
                       ),
                       TextFormField(
                         controller: trade.amount.value,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           border: InputBorder.none,
-                          hintText: '请输入数量',
+                          hintText: 'enterAmount'.tr,
                         ),
                         onChanged: (value) {
                           if (_debounce?.isActive ?? false) _debounce!.cancel();
@@ -186,21 +185,23 @@ class _PointsTradePageState extends State<PointsTradePage> {
                         // autovalidateMode: AutovalidateMode.onUserInteraction,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return '数量不能为空';
+                            return 'quantityCannotBeEmpty'.tr;
                           }
                           if (double.parse(value) <
                               trade.tradeModel.value!.minNumber) {
-                            return '数量不能小于${trade.tradeModel.value!.minNumber}BTB';
+                            return 'quantityTooLow'.trArgs(
+                                [trade.tradeModel.value!.minNumber.toString()]);
                           }
                           if (double.parse(value) >
                               trade.tradeModel.value!.maxNumber) {
-                            return '单笔数量不能大于${trade.tradeModel.value!.maxNumber}BTB';
+                            return 'quantityTooHigh'.trArgs(
+                                [trade.tradeModel.value!.maxNumber.toString()]);
                           }
                           if (double.parse(value) >
                               double.parse(
                                   user.infoModel.value?.valueOrg.balance ??
                                       '0')) {
-                            return '数量不能大于所剩余额';
+                            return 'quantityExceedsBalance'.tr;
                           }
                           return null; // 返回 null 表示校验通过
                         },
@@ -213,20 +214,18 @@ class _PointsTradePageState extends State<PointsTradePage> {
                       Container(
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('余额', style: TextStyle(fontSize: 16)),
-                            Obx(
-                              () {
-                                final balance = user
-                                        .infoModel.value?.valueOrg.balance
-                                        .toString() ??
-                                    '0.00';
-                                return Text(
-                                  ' ${double.parse(balance)}BTB',
+                            Text('balance'.tr, style: TextStyle(fontSize: 16)),
+                            Spacer(),
+                            Obx(() => Text(
+                                  user.infoModel.value?.valueOrg.balance
+                                          .toString() ??
+                                      '0.00',
                                   style: const TextStyle(fontSize: 16),
-                                );
-                              },
+                                )),
+                            Text(
+                              'btb'.tr,
+                              style: const TextStyle(fontSize: 16),
                             ),
                           ],
                         ),
@@ -242,66 +241,58 @@ class _PointsTradePageState extends State<PointsTradePage> {
                 ),
                 child: Column(
                   children: [
-                    Container(
-                      alignment: Alignment.centerLeft,
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: const Text(
-                        '手续费',
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w600),
-                      ),
+                    Row(
+                      children: [
+                        Container(
+                          alignment: Alignment.centerLeft,
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: Text(
+                            'fee'.tr,
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        Spacer(),
+                        Text(
+                          '${NumberFormat('0.######').format(trade.premium.value)}',
+                          style: TextStyle(fontSize: 16),
+                        ),
+                        Text(
+                          'btb'.tr,
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ],
                     ),
                     const Divider(
                       height: 0.4,
                       thickness: 0.4,
                       color: Color(0xffEEEEEE),
                     ),
-                    Container(
-                      alignment: Alignment.centerLeft,
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: Text(
-                        '${NumberFormat('0.######').format(trade.premium.value)}BTB',
-                        style: TextStyle(fontSize: 16),
-                      ),
+                    Row(
+                      children: [
+                        Container(
+                          alignment: Alignment.centerLeft,
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: Text(
+                            'amountToPay'.tr,
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        Spacer(),
+                        Text(
+                          '${NumberFormat('0.######').format(trade.total.value)}',
+                          style: TextStyle(fontSize: 16),
+                        ),
+                        Text(
+                          'btb'.tr,
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                margin: EdgeInsets.only(bottom: 12.w),
-                decoration: BoxDecoration(
-                  color: const Color(0xffffffff), // 设置背景颜色
-                  borderRadius: BorderRadius.circular(10), // 设置圆角
-                ),
-                child: Column(
-                  children: [
-                    Container(
-                      alignment: Alignment.centerLeft,
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: const Text(
-                        '需支付',
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                    const Divider(
-                      height: 0.4,
-                      thickness: 0.4,
-                      color: Color(0xffEEEEEE),
-                    ),
-                    Container(
-                      alignment: Alignment.centerLeft,
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: Text(
-                        '${NumberFormat('0.######').format(trade.total.value)}BTB',
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 20.h),
             ],
           ),
         ),
@@ -319,7 +310,7 @@ class _PointsTradePageState extends State<PointsTradePage> {
         ),
         child: SafeArea(
           child: AuthButton(
-            text: '确认支付',
+            text: 'confirmPayment'.tr,
             onPressed: () {
               if (trade.finishKey.currentState!.validate()) {
                 if (user.userModel.value!.securePwdIsSeted == 0) {
@@ -359,7 +350,7 @@ class Friend extends StatelessWidget {
             child: Scaffold(
               appBar: AppBar(
                 automaticallyImplyLeading: false,
-                title: const Text('选择好友'),
+                title: Text('selectFriend'.tr),
                 centerTitle: true,
                 actions: [
                   CloseButton(
@@ -405,7 +396,7 @@ class Friend extends StatelessWidget {
       },
       child: Row(
         children: [
-          const Text('选择好友'),
+          Text('selectFriend'.tr),
           Image.asset(
             'assets/images/icons/navigate.png',
             width: 12.w,

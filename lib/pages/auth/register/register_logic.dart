@@ -74,72 +74,78 @@ class RegisterLogic extends GetxController {
   Future<void> getImgCode() async {
     try {
       await getImg();
-      await Get.dialog(
-        ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 400),
-          child: AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        decoration: const InputDecoration(
-                          border: OutlineInputBorder(),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Color(0xffDFDFDF)),
+      try {
+        await Get.dialog(
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 400),
+            child: AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          decoration: const InputDecoration(
+                            border: OutlineInputBorder(),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Color(0xffDFDFDF)),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Color(0xff999999)),
+                            ),
+                            contentPadding:
+                                EdgeInsets.symmetric(horizontal: 16),
+                            hintText: 'pleaseEnterImageVerificationCode',
+                            hintStyle: TextStyle(fontSize: 12),
                           ),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Color(0xff999999)),
-                          ),
-                          contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                          hintText: '请输入图片验证码',
-                          hintStyle: TextStyle(fontSize: 12),
-                        ),
-                        onChanged: (value) => img.value = value,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Obx(
-                      () => GestureDetector(
-                        onTap: () {
-                          debouncer(() => getImg());
-                        },
-                        child: Image.memory(
-                          bytes.value,
-                          width: 100.w,
-                          height: 40.h,
+                          onChanged: (value) => img.value = value,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 12.h),
-                AuthButton(
-                    text: '确认',
-                    onPressed: () async {
-                      if (img.value.isNotEmpty) {
-                        Get.back();
-                        try {
-                          await sendRegisterPhoneCode({
-                            "mobile": phone.value,
-                            "captcha": img.value,
-                            "captcha_key": key.value,
-                          });
-                          await countDown();
-                        } catch (e) {
-                          print(e);
+                      SizedBox(width: 8.w),
+                      Obx(
+                        () => GestureDetector(
+                          onTap: () {
+                            debouncer(() => getImg());
+                          },
+                          child: Image.memory(
+                            bytes.value,
+                            width: 100.w,
+                            height: 40.h,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+                  AuthButton(
+                      text: 'confirm'.tr,
+                      onPressed: () async {
+                        if (img.value.isNotEmpty) {
+                          Get.back();
+                          try {
+                            await sendRegisterPhoneCode({
+                              "mobile": phone.value,
+                              "captcha": img.value,
+                              "captcha_key": key.value,
+                            });
+                            await countDown();
+                          } catch (e) {
+                            print(e);
+                          }
+                        } else {
+                          ToastTitle.showToast(
+                              'pleaseEnterImageVerificationCode'.tr);
                         }
-                      } else {
-                        ToastTitle.showToast('请输入图片验证码');
-                      }
-                    })
-              ],
+                      })
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
+      } catch (e, s) {
+        print(s);
+      }
     } catch (e) {
       print(e);
     }
@@ -163,7 +169,9 @@ class RegisterLogic extends GetxController {
   Future<void> confirm() async {
     if (registerKey.currentState!.validate()) {
       try {
-        if (!isChecked.value) return ToastTitle.showToast('请先阅读并同意隐私协议');
+        if (!isChecked.value) {
+          return ToastTitle.showToast('pleaseAgreeToTerms'.tr);
+        }
         if (type.value == 1) {
           await registerPhone({
             'mobile': phone.value,
@@ -173,14 +181,14 @@ class RegisterLogic extends GetxController {
             'platform_uuid': '9999',
             'client_type': Platform.isAndroid ? 'ANDROID' : 'IOS',
           });
-          ToastTitle.showToast('注册成功');
+          ToastTitle.showToast('registerSuccess'.tr);
         } else {
           await forgotPhonePassword({
             'mobile': phone.value,
             'code': code.value,
             'password': password.value,
           });
-          ToastTitle.showToast('密码修改成功');
+          ToastTitle.showToast('passwordUpdatedSuccessfully'.tr);
         }
         AppNavigator.startLogin();
       } catch (e) {

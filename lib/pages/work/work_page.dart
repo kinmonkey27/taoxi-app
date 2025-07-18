@@ -109,7 +109,11 @@ class WorkPage extends StatelessWidget {
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
                                                 Text(
-                                                  '邀请码：${user.userModel.value?.referralCode ?? ""}',
+                                                  'invitationCode'.trArgs([
+                                                    user.userModel.value
+                                                            ?.referralCode ??
+                                                        ""
+                                                  ]),
                                                   style: TextStyle(
                                                     color: Color(0xff666666),
                                                     fontSize: 12,
@@ -144,7 +148,7 @@ class WorkPage extends StatelessWidget {
                                               BorderRadius.circular(12),
                                         ),
                                         child: Text(
-                                          '未认证',
+                                          'notVerified'.tr,
                                           style: TextStyle(
                                             color: Color(0xff666666),
                                             fontSize: 12,
@@ -202,7 +206,7 @@ class WorkPage extends StatelessWidget {
                                                 .infoModel.value?.contribute
                                                 .toString() ??
                                             '0'),
-                                        '贡献值',
+                                        'contributionValue'.tr,
                                         user.infoModel.value?.gradeInfo.grade ??
                                             'V0',
                                       ),
@@ -211,7 +215,7 @@ class WorkPage extends StatelessWidget {
                                                 ?.communityPledge
                                                 .toString() ??
                                             '0'),
-                                        '社区冻结BTB',
+                                        'communityFrozenBtb'.tr,
                                         user.infoModel.value?.gradeInfo.grade ??
                                             'V0',
                                       ),
@@ -228,7 +232,7 @@ class WorkPage extends StatelessWidget {
                                 contributeColumn(
                                   user.infoModel.value?.invite.toString() ??
                                       '0',
-                                  '我的分享',
+                                  'myShares'.tr,
                                   onTap: () {
                                     if (user.userModel.value?.idAuthStatus ==
                                         0) {
@@ -243,7 +247,7 @@ class WorkPage extends StatelessWidget {
                                   formatNumber(
                                       user.infoModel.value?.pledge.toString() ??
                                           '0'),
-                                  '冻结积分',
+                                  'frozenPoints'.tr,
                                   onTap: () {
                                     if (user.userModel.value?.idAuthStatus ==
                                         0) {
@@ -258,7 +262,7 @@ class WorkPage extends StatelessWidget {
                                   formatNumber(
                                       user.infoModel.value?.expend.toString() ??
                                           '0'),
-                                  '消费积分',
+                                  'consumptionPoints'.tr,
                                   onTap: () {
                                     user.index.value = 1;
                                     Get.toNamed(AppRoutes.pointsRecordPage);
@@ -281,8 +285,8 @@ class WorkPage extends StatelessWidget {
                       children: [
                         settingsColumn(
                           'assets/images/icons/mine_invite.png',
-                          '邀请好友',
-                          '邀请越多，赚得越多',
+                          'inviteFriends'.tr,
+                          'inviteMoreEarnMore'.tr,
                           onTap: () {
                             if (user.userModel.value?.idAuthStatus == 0) {
                               authDialog();
@@ -294,8 +298,8 @@ class WorkPage extends StatelessWidget {
                         const DividerLine(),
                         settingsColumn(
                           'assets/images/icons/mine_task.png',
-                          'BTB任务',
-                          '免费领BTB',
+                          'btbTask'.tr,
+                          'freeBtb'.tr,
                           onTap: () {
                             if (user.userModel.value?.idAuthStatus == 0) {
                               authDialog();
@@ -307,7 +311,7 @@ class WorkPage extends StatelessWidget {
                         const DividerLine(),
                         settingsColumn(
                           'assets/images/icons/mine_setting.png',
-                          '设置',
+                          'settings'.tr,
                           '',
                           onTap: () {
                             Get.toNamed(AppRoutes.settingsPage);
@@ -316,7 +320,7 @@ class WorkPage extends StatelessWidget {
                         const DividerLine(),
                         settingsColumn(
                           'assets/images/icons/mine_web.png',
-                          '官网',
+                          'officialWebsite'.tr,
                           '',
                           onTap: () async {
                             await launchUrl(
@@ -326,7 +330,7 @@ class WorkPage extends StatelessWidget {
                         const DividerLine(),
                         settingsColumn(
                           'assets/images/icons/mine_feedback.png',
-                          '意见反馈',
+                          'feedback'.tr,
                           '',
                           onTap: () {
                             Get.toNamed(AppRoutes.feedbackPage);
@@ -335,7 +339,7 @@ class WorkPage extends StatelessWidget {
                         const DividerLine(),
                         settingsColumn(
                           'assets/images/icons/mine_customer.png',
-                          '联系客服',
+                          'contactCustomerService'.tr,
                           '',
                           onTap: () {
                             Get.toNamed(AppRoutes.customerPage);

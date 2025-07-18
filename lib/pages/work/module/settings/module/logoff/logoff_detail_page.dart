@@ -20,7 +20,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('注销身份验证'),
+        title: Text('deactivationVerification'.tr),
       ),
       body: Column(
         children: [
@@ -29,8 +29,8 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
             width: 84.w,
           ),
           SizedBox(height: 8.h),
-          const Text(
-            '为了您的账号安全，请进行手机号验证',
+          Text(
+            'phoneVerificationRequired'.tr,
             style: TextStyle(fontSize: 14, color: Color(0xff333333)),
             textAlign: TextAlign.center,
           ),
@@ -65,7 +65,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
                   const DividerLine(),
                   TextFormField(
                     decoration: InputDecoration(
-                      hintText: '请输入验证码',
+                      hintText: 'enterVerificationCode'.tr,
                       hintStyle: const TextStyle(
                         color: Color(0xffcccccc),
                         fontWeight: FontWeight.normal,
@@ -91,7 +91,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
                           width: 100,
                           child: Text(
                             logic.isEnabled.value
-                                ? '获取验证码'
+                                ? 'getVerificationCode'.tr
                                 : '${logic.countdown.value} s',
                             style: TextStyle(color: Color(0xff2455FF)),
                           ),
@@ -124,7 +124,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
         ),
         child: SafeArea(
           child: AuthButton(
-            text: '确认注销',
+            text: 'confirmDeactivation'.tr,
             onPressed: logic.logoff,
           ),
         ),

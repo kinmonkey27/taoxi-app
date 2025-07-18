@@ -32,7 +32,9 @@ class RegisterPage extends StatelessWidget {
                 children: [
                   SizedBox(height: 24.h),
                   Text(
-                    logic.type.value == 0 ? '找回密码' : '手机号注册',
+                    logic.type.value == 0
+                        ? 'forgotPassword'.tr
+                        : 'registerWithPhoneNumber'.tr,
                     style: const TextStyle(
                       color: Color(0xff333333),
                       fontSize: 30,
@@ -42,14 +44,15 @@ class RegisterPage extends StatelessWidget {
                   SizedBox(height: 36.h),
                   TextFormField(
                     key: logic.phoneFieldKey,
-                    decoration: Public.inputDeco(hintText: '请输入手机号'),
+                    decoration:
+                        Public.inputDeco(hintText: 'enterPhoneNumber'.tr),
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: (value) {
                       RegExp reg = RegExp(r'^\d{11}$');
                       if (value == null || value.isEmpty) {
-                        return '手机号不能为空';
+                        return 'mobileCannotBeEmpty'.tr;
                       } else if (!reg.hasMatch(value)) {
-                        return '手机号码不合法';
+                        return 'phoneNumberIsInvalid'.tr;
                       }
                       return null;
                     },
@@ -59,7 +62,7 @@ class RegisterPage extends StatelessWidget {
                   TextFormField(
                     obscureText: logic.isObscure.value,
                     decoration: Public.inputDeco(
-                      hintText: '请输入密码',
+                      hintText: 'enterPassword'.tr,
                       suffixIcon: IconButton(
                         icon: Icon(logic.isObscure.value
                             ? Icons.visibility_off_outlined
@@ -71,9 +74,11 @@ class RegisterPage extends StatelessWidget {
                     ),
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: (value) {
-                      if (value == null || value.isEmpty) return '密码不能为空';
+                      if (value == null || value.isEmpty) {
+                        return 'passwordCannotBeEmpty'.tr;
+                      }
                       if (value.length < 8 || value.length > 20) {
-                        return '密码长度8-20位';
+                        return 'passwordLengthInvalid'.tr;
                       }
                       return null;
                     },
@@ -82,12 +87,12 @@ class RegisterPage extends StatelessWidget {
                   SizedBox(height: 16.h),
                   TextFormField(
                     decoration: Public.inputDeco(
-                      hintText: '请输入验证码',
+                      hintText: 'enterVerificationCode'.tr,
                       suffixIcon: TextButton(
                         onPressed: logic.isEnabled.value ? logic.getCode : null,
                         child: Text(
                           logic.isEnabled.value
-                              ? '发送验证码'
+                              ? 'getVerificationCode'.tr
                               : '${logic.countdown.value} s',
                           style: const TextStyle(
                             color: Color(0xff2455FF),
@@ -97,8 +102,12 @@ class RegisterPage extends StatelessWidget {
                     ),
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: (value) {
-                      if (value == null || value.isEmpty) return '验证码不能为空';
-                      if (value.length != 6) return '验证码为6位字符';
+                      if (value == null || value.isEmpty) {
+                        return 'verificationCodeCannotBeEmpty'.tr;
+                      }
+                      if (value.length != 6) {
+                        return 'verificationCodeInvalidLength'.tr;
+                      }
                       return null; // 返回 null 表示校验通过
                     },
                     onChanged: (value) => logic.code.value = value,
@@ -106,17 +115,20 @@ class RegisterPage extends StatelessWidget {
                   SizedBox(height: 16.h),
                   if (logic.type.value == 1)
                     TextFormField(
-                      decoration: Public.inputDeco(hintText: '请输入邀请码'),
+                      decoration:
+                          Public.inputDeco(hintText: 'enterInvitationCode'.tr),
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       validator: (value) {
-                        if (value == null || value.isEmpty) return '邀请码不能为空';
+                        if (value == null || value.isEmpty) {
+                          return 'inviteCodeCannotBeEmpty'.tr;
+                        }
                         return null;
                       },
                       onChanged: (value) => logic.invitationCode.value = value,
                     ),
                   SizedBox(height: 32.h),
                   AuthButton(
-                    text: '提交',
+                    text: 'submit'.tr,
                     height: 48,
                     onPressed: logic.confirm,
                   ),
@@ -134,16 +146,21 @@ class RegisterPage extends StatelessWidget {
                           width: 16.w,
                         ),
                         SizedBox(width: 4.w),
-                        RichText(
-                          text: TextSpan(
-                            style: TextStyle(
-                                fontSize: 12.w, color: const Color(0xff999999)),
-                            children: [
-                              const TextSpan(text: '我已阅读并同意'),
-                              buildProtocolLink('《用户协议》', 'user_agreet'),
-                              const TextSpan(text: '和'),
-                              buildProtocolLink('《隐私协议》', 'policy'),
-                            ],
+                        Expanded(
+                          child: RichText(
+                            text: TextSpan(
+                              style: TextStyle(
+                                fontSize: 12.w,
+                                color: const Color(0xff999999),
+                              ),
+                              children: [
+                                TextSpan(text: 'iHaveReadAndAgree'.tr),
+                                buildProtocolLink(
+                                    'userAgreement'.tr, 'user_agreet'),
+                                TextSpan(text: 'and'.tr),
+                                buildProtocolLink('privacyPolicy'.tr, 'policy'),
+                              ],
+                            ),
                           ),
                         ),
                       ],

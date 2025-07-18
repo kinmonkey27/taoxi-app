@@ -43,7 +43,7 @@ class _ProductsPageState extends State<ProductsPage> {
                     'assets/images/icons/products_market_true.png',
                     width: 32.w,
                     height: 32.h),
-                label: '市场',
+                label: 'market'.tr,
               ),
               BottomNavigationBarItem(
                 icon: Image.asset(
@@ -55,7 +55,7 @@ class _ProductsPageState extends State<ProductsPage> {
                     'assets/images/icons/products_auth_true.png',
                     width: 32.w,
                     height: 32.h),
-                label: '授权',
+                label: 'authorize'.tr,
               ),
             ],
           ),

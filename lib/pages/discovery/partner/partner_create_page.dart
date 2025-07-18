@@ -30,13 +30,13 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
   bool isLoading = false;
 
   List<Map<String, dynamic>> platformList = [
-    {'label': '抖音', 'value': 'dy'},
-    {'label': '微信朋友圈', 'value': 'wechat'},
-    {'label': '快手', 'value': 'ks'},
-    {'label': '小红书', 'value': 'redBook'},
-    {'label': '公众号', 'value': 'wechatOpen'},
-    {'label': '视频号', 'value': 'wechatVideo'},
-    {'label': '微博', 'value': 'weibo'},
+    {'label': 'douyin'.tr, 'value': 'dy'},
+    {'label': 'wechatMoments'.tr, 'value': 'wechat'},
+    {'label': 'kuaishou'.tr, 'value': 'ks'},
+    {'label': 'xiaohongshu'.tr, 'value': 'redBook'},
+    {'label': 'weixinOfficialAccount'.tr, 'value': 'wechatOpen'},
+    {'label': 'videoAccount'.tr, 'value': 'wechatVideo'},
+    {'label': 'weibo'.tr, 'value': 'weibo'},
   ];
 
   List<String> filterLabelsByValue(
@@ -102,7 +102,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
       targetPath,
       quality: 80,
     );
-    if (xResult == null) throw Exception("压缩失败");
+    if (xResult == null) throw Exception("compressionFailed".tr);
     File resultFile = File(xResult.path);
     return resultFile;
   }
@@ -123,7 +123,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text('发布伙伴圈'),
+        title: Text('publishPartnerCircle'.tr),
       ),
       body: Stack(
         children: [
@@ -137,7 +137,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                   color: Color(0xffCCE6FF),
                   height: 38.h,
                   child: Marquee(
-                    text: '发布伙伴圈之前，确保已完成公众宣传，或先看发圈教程。',
+                    text: 'postPartnerCircleTip'.tr,
                     style: TextStyle(color: Color(0xff007FFF)),
                   ),
                 ),
@@ -159,23 +159,23 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                       SizedBox(height: 8.h),
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 2.w),
-                        child: const Row(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '下载资料',
+                              'downloadMaterials'.tr,
                               style: TextStyle(color: Color(0xff333333)),
                             ),
                             Text(
-                              '公众宣传',
+                              'publicPromotion'.tr,
                               style: TextStyle(color: Color(0xff333333)),
                             ),
                             Text(
-                              '发伙伴圈',
+                              'publishPartnerCircle'.tr,
                               style: TextStyle(color: Color(0xff333333)),
                             ),
                             Text(
-                              '审核奖励',
+                              'reviewReward'.tr,
                               style: TextStyle(color: Color(0xff333333)),
                             ),
                           ],
@@ -200,7 +200,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                           children: [
                             SizedBox(width: 16.w),
                             Text(
-                              '填写信息',
+                              'fillInInformation'.tr,
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
                                 color: Color(0xff333333),
@@ -223,7 +223,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 8.w, vertical: 2.h),
                                 child: Text(
-                                  '发圈教程',
+                                  'circleTutorial'.tr,
                                   style: TextStyle(
                                     color: Color(0xffffffff),
                                   ),
@@ -277,7 +277,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                           child: Row(
                             children: [
                               Text(
-                                '宣传平台',
+                                'promotionPlatform'.tr,
                                 style: TextStyle(
                                   color: Color(0xff666666),
                                 ),
@@ -285,7 +285,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                               Spacer(),
                               platformValue == ''
                                   ? Text(
-                                      '请选择平台',
+                                      'pleaseSelectPlatform'.tr,
                                       style: TextStyle(
                                         color: Color(0xffcccccc),
                                       ),
@@ -314,7 +314,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '宣传内容',
+                              'promotionalContent'.tr,
                               style: TextStyle(
                                 color: Color(0xff666666),
                               ),
@@ -325,7 +325,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                               minLines: 3,
                               decoration: InputDecoration(
                                 border: InputBorder.none,
-                                hintText: '请填写内容链接，以便审核时查看内容，例如抖音视频链接、小红书内容链接',
+                                hintText: 'pasteContentLink'.tr,
                                 hintStyle: TextStyle(
                                   fontSize: 14,
                                   color: Color(0xffcccccc),
@@ -343,7 +343,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '发圈描述',
+                              'postDescription'.tr,
                               style: TextStyle(
                                 color: Color(0xff666666),
                               ),
@@ -354,7 +354,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                               minLines: 2,
                               decoration: InputDecoration(
                                   border: InputBorder.none,
-                                  hintText: '这一刻的想法',
+                                  hintText: 'currentThoughts'.tr,
                                   hintStyle: TextStyle(
                                     fontSize: 14,
                                     color: Color(0xffcccccc),
@@ -371,7 +371,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '公众号宣传截图',
+                              'wechatMomentsScreenshot'.tr,
                               style: TextStyle(
                                 color: Color(0xff666666),
                               ),
@@ -478,13 +478,13 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
         color: Color(0xffffffff),
         child: SafeArea(
           child: AuthButton(
-            text: '提交',
+            text: 'submit'.tr,
             onPressed: () async {
               if (platformValue == '') {
-                return ToastTitle.showToast('请选择平台');
+                return ToastTitle.showToast('pleaseSelectPlatform'.tr);
               }
               if (imageList.isEmpty) {
-                return ToastTitle.showToast('请上传截图');
+                return ToastTitle.showToast('pleaseUploadScreenshot'.tr);
               }
               partner.circle(
                   platformValue, content.text, description.text, imageList);

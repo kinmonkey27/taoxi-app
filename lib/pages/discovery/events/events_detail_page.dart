@@ -15,7 +15,7 @@ class EventsDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('详情'),
+        title: Text('event'.tr),
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -49,7 +49,8 @@ class EventsDetailPage extends StatelessWidget {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    '发布于${events.partnerModel.value!.updatedAt}',
+                    'publishedAt'
+                        .trArgs([events.partnerModel.value!.updatedAt]),
                     style: TextStyle(
                       color: Color(0xff999999),
                     ),

@@ -33,8 +33,8 @@ class LoginPage extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 36.w),
                 children: [
                   SizedBox(height: 24.h),
-                  const Text(
-                    '账号密码登录',
+                  Text(
+                    'loginWithAccountPassword'.tr,
                     style: TextStyle(
                       color: Color(0xff333333),
                       fontSize: 30,
@@ -43,11 +43,12 @@ class LoginPage extends StatelessWidget {
                   ),
                   SizedBox(height: 36.h),
                   TextFormField(
-                    decoration: Public.inputDeco(hintText: '请输入手机号/邮箱'),
+                    decoration:
+                        Public.inputDeco(hintText: 'enterUsernameOrEmail'.tr),
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return '手机号不能为空';
+                        return 'cannotBeEmpty'.trArgs(['mobile'.tr]);
                       }
                       return null;
                     },
@@ -58,7 +59,7 @@ class LoginPage extends StatelessWidget {
                   TextFormField(
                     obscureText: logic.isObscure.value,
                     decoration: Public.inputDeco(
-                      hintText: '请输入密码',
+                      hintText: 'enterPassword'.tr,
                       suffixIcon: IconButton(
                         icon: Icon(logic.isObscure.value
                             ? Icons.visibility_off_outlined
@@ -71,10 +72,10 @@ class LoginPage extends StatelessWidget {
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return '密码不能为空';
+                        return 'cannotBeEmpty'.trArgs(['password'.tr]);
                       }
                       if (value.length < 8 || value.length > 20) {
-                        return '密码长度8-20位';
+                        return 'passwordLengthInvalid'.tr;
                       }
                       return null;
                     },
@@ -95,7 +96,7 @@ class LoginPage extends StatelessWidget {
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          '记住账户',
+                          'rememberAccount'.tr,
                           style: TextStyle(
                               fontSize: 14.w, color: Color(0xff666666)),
                         ),
@@ -104,7 +105,7 @@ class LoginPage extends StatelessWidget {
                   ),
                   SizedBox(height: 32.h),
                   AuthButton(
-                    text: '登录',
+                    text: 'loginButton'.tr,
                     height: 50,
                     onPressed: logic.login,
                   ),
@@ -117,7 +118,7 @@ class LoginPage extends StatelessWidget {
                     },
                     behavior: HitTestBehavior.translucent,
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Image.asset(
                           logic.isChecked.value
@@ -126,16 +127,21 @@ class LoginPage extends StatelessWidget {
                           width: 16.w,
                         ),
                         SizedBox(width: 4.w),
-                        RichText(
-                          text: TextSpan(
-                            style: TextStyle(
-                                fontSize: 12.w, color: const Color(0xff999999)),
-                            children: [
-                              const TextSpan(text: '我已阅读并同意'),
-                              buildProtocolLink('《用户协议》', 'user_agreet'),
-                              const TextSpan(text: '和'),
-                              buildProtocolLink('《隐私协议》', 'policy'),
-                            ],
+                        Expanded(
+                          child: RichText(
+                            text: TextSpan(
+                              style: TextStyle(
+                                fontSize: 12.w,
+                                color: const Color(0xff999999),
+                              ),
+                              children: [
+                                TextSpan(text: 'iHaveReadAndAgree'.tr),
+                                buildProtocolLink(
+                                    'userAgreement'.tr, 'user_agreet'),
+                                TextSpan(text: 'and'.tr),
+                                buildProtocolLink('privacyPolicy'.tr, 'policy'),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -156,7 +162,7 @@ class LoginPage extends StatelessWidget {
                   Get.toNamed(AppRoutes.registerPage, arguments: {'type': 1});
                 },
                 child: Text(
-                  '立即注册',
+                  'registerNow'.tr,
                   style: TextStyle(color: Color(0xff2455FF), fontSize: 12.w),
                 )),
             Container(width: .5, height: 16.h, color: Color(0xff999999)),
@@ -165,7 +171,7 @@ class LoginPage extends StatelessWidget {
                   Get.toNamed(AppRoutes.registerPage, arguments: {'type': 0});
                 },
                 child: Text(
-                  '忘记密码',
+                  'forgotPasswordTitle'.tr,
                   style: TextStyle(color: Color(0xff2455FF), fontSize: 12.w),
                 )),
           ],

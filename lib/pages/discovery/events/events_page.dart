@@ -12,7 +12,7 @@ class EventsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('活动'),
+        title: Text('event'.tr),
       ),
       body: Obx(
         () => EasyRefresh(

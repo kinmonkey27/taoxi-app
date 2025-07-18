@@ -17,7 +17,7 @@ class BtTaskPage extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('BTB任务中心'),
+        title: Text('btbTaskCenter'.tr),
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -51,7 +51,7 @@ class BtTaskPage extends StatelessWidget {
                           ),
                           SizedBox(width: 8.w),
                           Text(
-                            '我的BTB',
+                            'myBtb'.tr,
                             style: TextStyle(
                                 color: Color(0xff333333), fontSize: 14),
                           ),
@@ -84,7 +84,7 @@ class BtTaskPage extends StatelessWidget {
                       // Image.asset('assets/images/BT_task.png',
                       //     height: 16.h, fit: BoxFit.cover),
                       Text(
-                        '做任务赢积分',
+                        'doTasksForPoints'.tr,
                         style: TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w600),
                       ),
@@ -126,10 +126,15 @@ class Content extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 16, color: Color(0xff000000)), // 默认样式
                   children: <TextSpan>[
-                    const TextSpan(text: '今日签到'),
+                    TextSpan(text: 'todayCheckIn'.tr),
                     TextSpan(
-                      text: '+${sign.count.value}BTB',
+                      text: '+${sign.count.value}',
                       style: const TextStyle(color: Color(0xff21D111)),
+                    ),
+                    TextSpan(
+                      text: 'btb'.tr,
+                      style: const TextStyle(
+                          color: Color(0xff21D111), fontSize: 12),
                     ),
                   ],
                 ),
@@ -141,7 +146,7 @@ class Content extends StatelessWidget {
                   fontSize: 12,
                   borderRadius: 12.h,
                   read: sign.canDoSign.value,
-                  text: sign.canDoSign.value ? '立即签到' : '已签到',
+                  text: sign.canDoSign.value ? 'checkInNow'.tr : 'signedIn'.tr,
                   onPressed: () async {
                     if (sign.canDoSign.value) {
                       if (user.userModel.value?.idAuthStatus == 0) {
@@ -196,7 +201,8 @@ class Content extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          '${index + 1}天',
+                                          'days'
+                                              .trArgs([(index + 1).toString()]),
                                           style: const TextStyle(
                                             fontSize: 12,
                                             color: Color(0xff1576FF),
@@ -238,7 +244,8 @@ class Content extends StatelessWidget {
                                           ),
                                           const SizedBox(height: 4),
                                           Text(
-                                            '${index + 1}天',
+                                            'days'.trArgs(
+                                                [(index + 1).toString()]),
                                             style: const TextStyle(
                                                 fontSize: 12,
                                                 color: Color(0xffffffff)),
@@ -272,7 +279,8 @@ class Content extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          '${index + 1}天',
+                                          'days'
+                                              .trArgs([(index + 1).toString()]),
                                           style: const TextStyle(
                                             fontSize: 12,
                                             color: Color(0xff7F828A),
@@ -312,7 +320,8 @@ class Content extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          '${index + 1}天',
+                                          'days'
+                                              .trArgs([(index + 1).toString()]),
                                           style: const TextStyle(
                                             fontSize: 12,
                                             color: Color(0xff7F828A),
@@ -328,7 +337,9 @@ class Content extends StatelessWidget {
                         SizedBox(height: 8.h),
                         item.isOut == 0
                             ? Text(
-                                sign.canDoSign.value ? '今天' : '已签',
+                                sign.canDoSign.value
+                                    ? 'today'.tr
+                                    : 'signedIn'.tr,
                                 style: const TextStyle(
                                     fontSize: 12, color: Color(0xff1576FF)),
                               )
@@ -391,9 +402,14 @@ class SingInList extends StatelessWidget {
                     children: [
                       Image.asset('assets/images/icons/BTB.png',
                           width: 12, fit: BoxFit.cover),
-                      const SizedBox(width: 2),
+                      SizedBox(width: 2.w),
                       Text(
-                        '${item.num}BTB',
+                        '${item.num}',
+                        style:
+                            TextStyle(fontSize: 10, color: Color(0xfff4891c)),
+                      ),
+                      Text(
+                        'btb'.tr,
                         style:
                             TextStyle(fontSize: 10, color: Color(0xfff4891c)),
                       ),
@@ -410,7 +426,7 @@ class SingInList extends StatelessWidget {
                 fontSize: 12,
                 borderRadius: 12.h,
                 read: item.canDo == 1,
-                text: item.canDo == 1 ? item.buttonText : '已完成',
+                text: item.canDo == 1 ? item.buttonText : 'completed'.tr,
                 onPressed: () async {
                   if (item.canDo == 1) {
                     final result = await Navigator.pushNamed(context, item.url);

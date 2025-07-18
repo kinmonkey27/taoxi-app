@@ -20,7 +20,7 @@ class PointsRecordPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Color(0xffffffff),
-          title: Text('余额变动明细'),
+          title: Text('balanceDetail'.tr),
           bottom: TabBar(
             splashFactory: NoSplash.splashFactory,
             indicatorColor: Color(0xff3F6DE9),
@@ -31,12 +31,12 @@ class PointsRecordPage extends StatelessWidget {
             unselectedLabelStyle:
                 TextStyle(fontSize: 16.w, color: Color(0xff999999)),
             dividerHeight: 0,
-            tabs: const <Widget>[
-              Tab(text: '全部'),
-              Tab(text: '支出'),
-              Tab(text: '收入'),
-              Tab(text: '冻结'),
-              Tab(text: '解冻'),
+            tabs: <Widget>[
+              Tab(text: 'all'.tr),
+              Tab(text: 'expense'.tr),
+              Tab(text: 'income'.tr),
+              Tab(text: 'frozen'.tr),
+              Tab(text: 'unfrozen'.tr),
             ],
             onTap: (int index) async {
               if (index == 0) points.type.value = 'all';
@@ -65,14 +65,17 @@ class PointsRecordPage extends StatelessWidget {
                         return ListTile(
                           title: Row(
                             children: [
-                              Text(
-                                PointsTypeEnum.getLabel(item.changeType),
-                                style: TextStyle(fontSize: 14.w),
+                              Expanded(
+                                child: Text(
+                                  PointsTypeEnum.getLabel(item.changeType).tr,
+                                  style: TextStyle(fontSize: 14.w),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                ),
                               ),
                               if (item.changeType == 'aliveOutDo')
                                 Tooltip(
-                                  message:
-                                      '转出申请提交后，当天晚上0点起转出积分将恢复为可用状态，您的贡献值将同步更新',
+                                  message: "transferSubmittedInfo".tr,
                                   child: Icon(
                                     Icons.info,
                                     color: Color(0xff000000),
@@ -82,7 +85,7 @@ class PointsRecordPage extends StatelessWidget {
                                   margin:
                                       EdgeInsets.symmetric(horizontal: 80.w),
                                   decoration: BoxDecoration(
-                                    color: Color(0x99000000),
+                                    color: Colors.black87,
                                     borderRadius: BorderRadius.circular(6.w),
                                   ),
                                   triggerMode: TooltipTriggerMode.tap,

@@ -34,7 +34,9 @@ class PartnerPageState extends State<PartnerPage> {
     return Obx(
       () => Scaffold(
         appBar: AppBar(
-          title: Text(partner.circleType.value == '' ? '伙伴圈' : '我的发布'),
+          title: Text(partner.circleType.value == ''
+              ? 'partnerCircle'.tr
+              : 'myPost'.tr),
           actions: [
             if (partner.circleType.value == '')
               GestureDetector(
@@ -122,7 +124,8 @@ class PartnerPageState extends State<PartnerPage> {
                                             fit: BoxFit.cover),
                                         SizedBox(width: 2.w),
                                         Text(
-                                          '奖励${item.giveBt}BTB',
+                                          'rewardBtb'
+                                              .trArgs([item.giveBt.toString()]),
                                           style: TextStyle(
                                               fontSize: 10,
                                               color: Color(0xff7F4E20)),
@@ -230,7 +233,7 @@ class PartnerPageState extends State<PartnerPage> {
                             child: Row(
                               children: [
                                 Text(
-                                  '拒绝理由：',
+                                  'reasonForRejection'.tr,
                                   style: TextStyle(
                                       color: Color(0xffF93940), fontSize: 12),
                                 ),
@@ -294,7 +297,7 @@ class PartnerPageState extends State<PartnerPage> {
         color: bgColor,
       ),
       child: Text(
-        PartnerTypeEnum.getLabel(status),
+        PartnerTypeEnum.getLabel(status).tr,
         style: TextStyle(fontSize: 10, color: textColor),
       ),
     );

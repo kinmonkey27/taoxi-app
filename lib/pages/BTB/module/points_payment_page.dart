@@ -13,7 +13,7 @@ class PointsPaymentPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('收款码'),
+        title: Text('btbQrCode'.tr),
       ),
       body: Container(
         height: 460.h,
@@ -29,8 +29,8 @@ class PointsPaymentPage extends StatelessWidget {
           children: [
             Container(
               padding: EdgeInsetsDirectional.symmetric(vertical: 12.h),
-              child: const Text(
-                'BTB收款码',
+              child: Text(
+                'btbQrCode'.tr,
                 style: TextStyle(color: Color(0xff999999)),
               ),
             ),
@@ -47,8 +47,8 @@ class PointsPaymentPage extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
               child: Row(
                 children: [
-                  const Text(
-                    '收款账号',
+                  Text(
+                    'paymentAccount'.tr,
                     style: TextStyle(fontSize: 14, color: Color(0xff999999)),
                   ),
                   SizedBox(width: 8.h),
@@ -65,7 +65,7 @@ class PointsPaymentPage extends StatelessWidget {
                     child: AuthButton(
                         height: 24,
                         fontSize: 12,
-                        text: '复制',
+                        text: 'copy'.tr,
                         onPressed: () {
                           copy(user.userModel.value!.numberId.toString());
                         }),

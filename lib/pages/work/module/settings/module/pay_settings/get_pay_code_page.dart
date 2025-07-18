@@ -15,7 +15,7 @@ class GetPayCodePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('设置支付密码'),
+        title: Text('setPaymentPassword'.tr),
       ),
       body: Obx(
         () => ListView(
@@ -45,7 +45,9 @@ class GetPayCodePage extends StatelessWidget {
             const DividerLine(),
             TextFormField(
               decoration: InputDecoration(
-                hintText: '请输入验证码',
+                hintText: 'input'.trArgs([
+                  'invitationCode'.trArgs(['']),
+                ]),
                 hintStyle: const TextStyle(
                   color: Color(0xffcccccc),
                   fontWeight: FontWeight.normal,
@@ -71,7 +73,7 @@ class GetPayCodePage extends StatelessWidget {
                     width: 100,
                     child: Text(
                       logic.isEnabled.value
-                          ? '获取验证码'
+                          ? 'getVerificationCode'.tr
                           : '${logic.countdown.value} s',
                       style: TextStyle(color: Color(0xff2455FF)),
                     ),
@@ -97,7 +99,7 @@ class GetPayCodePage extends StatelessWidget {
         ),
         child: SafeArea(
           child: AuthButton(
-            text: '下一步',
+            text: 'nextStep'.tr,
             onPressed: logic.verifyCode,
           ),
         ),

@@ -19,7 +19,7 @@ class MarketDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('产品详情'),
+        title: Text('productDetails'.tr),
       ),
       body: Obx(
         () => products.productsModel.value != null
@@ -56,12 +56,17 @@ class MarketDetailPage extends StatelessWidget {
                                                 .productsModel.value?.totalNum
                                                 .toString() ??
                                             '0'),
-                                        '总解锁',
+                                        'totalUnlocked'.tr,
                                       ),
                                       Spacer(),
                                       settingsColumn(
-                                        '${products.productsModel.value?.freezeDays.toString() ?? '0'}天',
-                                        '有效期',
+                                        'days'.trArgs([
+                                          products.productsModel.value
+                                                  ?.freezeDays
+                                                  .toString() ??
+                                              '0'
+                                        ]),
+                                        'validPeriod'.tr,
                                       ),
                                       Spacer(),
                                       settingsColumn(
@@ -69,7 +74,7 @@ class MarketDetailPage extends StatelessWidget {
                                                 .value?.freezeOrgLimit
                                                 .toString() ??
                                             '0'),
-                                        '持有上限',
+                                        'holdingLimit'.tr,
                                       ),
                                       Spacer(),
                                     ],
@@ -109,7 +114,7 @@ class MarketDetailPage extends StatelessWidget {
           ],
         ),
         child: AuthButton(
-          text: '立即授权',
+          text: 'authorizeNow'.tr,
           onPressed: () async {
             if (user.userModel.value!.securePwdIsSeted == 0) {
               paySettingsDialog();

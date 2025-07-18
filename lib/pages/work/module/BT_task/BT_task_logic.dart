@@ -48,7 +48,8 @@ class BtTaskLogic extends GetxController {
       updateSign();
       getSignInfo();
       user.getGrade();
-      ToastTitle.showToast('签到成功,领取BTB +${count.value}');
+      ToastTitle.showToast(
+          'signInSuccessAndReward'.trArgs([count.value.toString()]));
     } catch (e) {
       print(e);
     }

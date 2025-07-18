@@ -12,7 +12,7 @@ class BulletinDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('公告详情'),
+        title: Text('noticeDetail'.tr),
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -36,7 +36,9 @@ class BulletinDetailPage extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              subtitle: Text('发布于${user.partnerModel.value!.updatedAt}'),
+              subtitle: Text(
+                "publishedAt".trArgs([user.partnerModel.value!.updatedAt]),
+              ),
             ),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w),

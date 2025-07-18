@@ -12,7 +12,7 @@ class ProtocolPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('协议'),
+        title: Text('agreements'.tr),
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -21,12 +21,12 @@ class ProtocolPage extends StatelessWidget {
         clipBehavior: Clip.hardEdge,
         child: ListView(
           children: [
-            settingsTile('隐私协议', '', onTap: () {
+            settingsTile('privacyPolicy'.tr, '', onTap: () {
               Get.toNamed(AppRoutes.protocolDetailPage,
                   arguments: {'code': 'policy'});
             }),
             const DividerLine(),
-            settingsTile('用户协议', '', onTap: () {
+            settingsTile('userAgreement'.tr, '', onTap: () {
               Get.toNamed(AppRoutes.protocolDetailPage,
                   arguments: {'code': 'user_agreet'});
             }),
@@ -54,7 +54,7 @@ class ProtocolPage extends StatelessWidget {
             margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             width: double.infinity,
             child: Text(
-              '注销账户',
+              'deactivateAccount'.tr,
               style: TextStyle(
                 fontSize: 16.w,
                 color: Color(0xff999999),

@@ -37,7 +37,8 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: Text(alive.type.value == 0 ? '转出' : '存入'),
+            title:
+                Text(alive.type.value == 0 ? 'transferOut'.tr : 'deposit'.tr),
           ),
           body: ListView(
             padding: EdgeInsets.all(10.w),
@@ -53,7 +54,9 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${alive.type.value == 0 ? '转出' : '存入'}数值',
+                      'transferAmount'.trArgs([
+                        alive.type.value == 0 ? 'transferOut'.tr : 'deposit'.tr
+                      ]),
                       style: TextStyle(
                           color: Color(0xff333333),
                           fontWeight: FontWeight.w600),
@@ -65,7 +68,7 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
                         controller: alive.amount.value,
                         decoration: InputDecoration(
                           border: InputBorder.none,
-                          hintText: '请输入',
+                          hintText: 'input'.tr,
                           hintStyle: TextStyle(
                               color: const Color(0x301E242E), fontSize: 14.w),
                         ),
@@ -77,16 +80,22 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
                         ],
                         // autovalidateMode: AutovalidateMode.onUserInteraction,
                         validator: (value) {
-                          if (value == null || value.isEmpty) return '数值不能为空';
+                          if (value == null || value.isEmpty) {
+                            return 'valueCannotBeEmpty'.tr;
+                          }
                           if (alive.type.value == 0 &&
                               double.parse(value) >
                                   alive.aliveBalanceModel.value!.aliveNum) {
-                            return '转出数量不能大于${alive.aliveBalanceModel.value!.aliveNum}';
+                            return 'transferOutAmountExceedsAvailable'.trArgs([
+                              alive.aliveBalanceModel.value!.aliveNum.toString()
+                            ]);
                           }
                           if (alive.type.value == 1 &&
                               double.parse(value) >
                                   alive.aliveBalanceModel.value!.balance) {
-                            return '转出数量不能大于${alive.aliveBalanceModel.value!.balance}';
+                            return 'depositAmountExceedsAvailable'.trArgs([
+                              alive.aliveBalanceModel.value!.balance.toString()
+                            ]);
                           }
                           return null;
                         },
@@ -98,10 +107,20 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
                       children: [
                         if (alive.type.value == 0)
                           Text(
-                              '账户可转出：${alive.aliveBalanceModel.value?.aliveNum ?? 0} '),
+                            'accountTransferable'.trArgs([
+                              alive.aliveBalanceModel.value?.aliveNum
+                                      .toString() ??
+                                  '0'
+                            ]),
+                          ),
                         if (alive.type.value == 1)
                           Text(
-                              '账户可存入：${alive.aliveBalanceModel.value?.balance ?? 0} '),
+                            'accountDepositable'.trArgs([
+                              alive.aliveBalanceModel.value?.balance
+                                      .toString() ??
+                                  '0'
+                            ]),
+                          ),
                         Spacer(),
                         GestureDetector(
                           onTap: () {
@@ -112,7 +131,7 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
                                     .toString();
                           },
                           child: Text(
-                            '全部',
+                            'all'.tr,
                             style: TextStyle(
                                 color: Color(0xff2455FF),
                                 fontWeight: FontWeight.w600),
@@ -135,8 +154,8 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
                   SizedBox(width: 4.w),
                   Text(
                     alive.type.value == 0
-                        ? '转出部分将不再发放收益'
-                        : '预计开始发放权益时间为${getDay()}',
+                        ? 'transferNoLongerEarnings'.tr
+                        : 'estimatedBenefitsStart'.trArgs([getDay()]),
                     style: TextStyle(color: Color(0xff1E242E), fontSize: 12.w),
                   ),
                 ],
@@ -156,7 +175,7 @@ class _PointsBaoTradePageState extends State<PointsBaoTradePage> {
             ),
             child: SafeArea(
               child: AuthButton(
-                text: alive.type.value == 0 ? '转出' : '存入',
+                text: alive.type.value == 0 ? 'transferOut'.tr : 'deposit'.tr,
                 onPressed: () {
                   if (alive.finishKey.currentState!.validate()) {
                     user.payType.value = 1;

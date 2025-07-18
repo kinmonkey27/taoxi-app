@@ -36,7 +36,7 @@ class MaterialsPageState extends State<MaterialsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('资料'),
+        title: Text('materials'.tr),
       ),
       body: EasyRefresh(
         onRefresh: materials.refreshData,
@@ -75,7 +75,7 @@ class MaterialsPageState extends State<MaterialsPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'BOSS中国',
+                                    'bossChina'.tr,
                                     style: TextStyle(
                                       fontSize: 14.w,
                                       color: Color(0xff333333),
@@ -151,17 +151,17 @@ class MaterialsPageState extends State<MaterialsPage> {
                                     color: Color(0xffF3F3F3),
                                     borderRadius: BorderRadius.circular(18.w),
                                   ),
-                                  child: const Row(
+                                  child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(
+                                      const Icon(
                                         Icons.content_copy,
                                         size: 12,
                                         color: Color(0xff1E242E),
                                       ),
-                                      SizedBox(width: 4),
+                                      SizedBox(width: 4.w),
                                       Text(
-                                        '复制文案+保存视图',
+                                        'copyTextAndSave'.tr,
                                         style: TextStyle(
                                             color: Color(0xff1E242E),
                                             fontSize: 12),

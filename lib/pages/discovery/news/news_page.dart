@@ -14,7 +14,7 @@ class NewsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('资讯'),
+        title: Text('news'.tr),
       ),
       body: EasyRefresh(
         onRefresh: news.refreshData,

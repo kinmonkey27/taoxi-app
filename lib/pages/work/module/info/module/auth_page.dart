@@ -17,7 +17,7 @@ class AuthPage extends StatelessWidget {
     return Obx(
       () => Scaffold(
         appBar: AppBar(
-          title: const Text('实名认证'),
+          title: Text('realNameVerification'.tr),
         ),
         body: Form(
           key: logic.formKey,
@@ -30,12 +30,12 @@ class AuthPage extends StatelessWidget {
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(16),
                     )),
-                child: const Row(
+                child: Row(
                   children: [
-                    Text('证件类型'),
+                    Text('idType'.tr),
                     Spacer(),
                     Text(
-                      '居民身份证',
+                      'idResidentCard'.tr,
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                   ],
@@ -51,9 +51,9 @@ class AuthPage extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 16),
                     alignment: Alignment.centerLeft,
                     width: 100,
-                    child: const Text('真实姓名'),
+                    child: Text('realName'.tr),
                   ),
-                  hintText: '请输入',
+                  hintText: 'input'.trArgs(['']),
                   filled: true,
                   fillColor: const Color(0xffffffff),
                   border: OutlineInputBorder(
@@ -64,7 +64,7 @@ class AuthPage extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return '真实姓名不能为空';
+                    return 'cannotBeEmpty'.trArgs(['realName'.tr]);
                   }
                   return null; // 返回 null 表示校验通过
                 },
@@ -80,9 +80,9 @@ class AuthPage extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 16),
                     alignment: Alignment.centerLeft,
                     width: 100,
-                    child: const Text('身份证号'),
+                    child: Text('idNumber'.tr),
                   ),
-                  hintText: '请输入',
+                  hintText: 'input'.trArgs(['']),
                   filled: true,
                   fillColor: const Color(0xffffffff),
                   border: OutlineInputBorder(
@@ -93,10 +93,10 @@ class AuthPage extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return '身份证号不能为空';
+                    return 'cannotBeEmpty'.trArgs(['idNumber'.tr]);
                   }
                   if (value.length != 18) {
-                    return '请输入18位身份证号';
+                    return 'pleaseEnter18DigitID'.tr;
                   }
                   return null; // 返回 null 表示校验通过
                 },
@@ -108,7 +108,7 @@ class AuthPage extends StatelessWidget {
                 color: Color(0xffffffff),
                 child: Row(
                   children: [
-                    Text('手机号'),
+                    Text('mobile'.tr),
                     Spacer(),
                     Text(
                       user.userModel.value!.mobile,
@@ -139,7 +139,7 @@ class AuthPage extends StatelessWidget {
                         ),
                         SizedBox(width: 8),
                         Text(
-                          '我已阅读并同意',
+                          'iHaveReadAndAgree'.tr,
                           style: TextStyle(fontSize: 12.w),
                         ),
                         GestureDetector(
@@ -148,7 +148,7 @@ class AuthPage extends StatelessWidget {
                                 arguments: {'code': 'auth'});
                           },
                           child: Text(
-                            '《实名认证服务协议》',
+                            'realNameAuthenticationServiceAgreement'.tr,
                             style: TextStyle(
                                 color: Color(0xff2455FF), fontSize: 12.w),
                           ),
@@ -170,7 +170,7 @@ class AuthPage extends StatelessWidget {
                     ),
                     child: SafeArea(
                       child: AuthButton(
-                        text: '提交',
+                        text: 'submit'.tr,
                         onPressed: logic.updateAuth,
                       ),
                     ),

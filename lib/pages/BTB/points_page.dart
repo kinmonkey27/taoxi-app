@@ -29,7 +29,7 @@ class PointsPage extends StatelessWidget {
       child: Scaffold(
         extendBodyBehindAppBar: true,
         appBar: AppBar(
-          title: Text('BTB'),
+          title: Text('btb'.tr),
         ),
         body: Obx(
           () => Container(
@@ -67,7 +67,7 @@ class PointsPage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'BTB账户余额',
+                                  'btbBalance'.tr,
                                   style: TextStyle(
                                       color: Color(0xffffffff), fontSize: 13.w),
                                 ),
@@ -93,7 +93,7 @@ class PointsPage extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '待结算',
+                                        'pendingSettlement'.tr,
                                         style: TextStyle(
                                             color: Color(0xffffffff),
                                             fontSize: 12.w),
@@ -121,7 +121,7 @@ class PointsPage extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '可用',
+                                          'available'.tr,
                                           style: TextStyle(
                                               color: Color(0xffffffff),
                                               fontSize: 12.w),
@@ -151,7 +151,7 @@ class PointsPage extends StatelessWidget {
                                 Expanded(
                                   child: pointsButton(
                                     'assets/images/icons/BTB_trade.png',
-                                    '互转',
+                                    'transferBetween'.tr,
                                     onTap: () {
                                       if (user.userModel.value!.idAuthStatus ==
                                           0) {
@@ -169,7 +169,7 @@ class PointsPage extends StatelessWidget {
                                 Expanded(
                                   child: pointsButton(
                                     'assets/images/icons/BTB_code.png',
-                                    'BTB收取码',
+                                    'btbReceiveCode'.tr,
                                     onTap: () {
                                       Get.toNamed(AppRoutes.pointsPaymentPage);
                                     },
@@ -241,7 +241,7 @@ class PointsPage extends StatelessWidget {
                               Row(
                                 children: [
                                   Text(
-                                    '余额变动记录',
+                                    'balanceChangeRecord'.tr,
                                     style: TextStyle(
                                       fontSize: 16.w,
                                       fontWeight: FontWeight.w600,
@@ -250,7 +250,7 @@ class PointsPage extends StatelessWidget {
                                   ),
                                   Spacer(),
                                   Text(
-                                    '全部',
+                                    'all'.tr,
                                     style: TextStyle(
                                       fontSize: 14.w,
                                       color: Color(0xff999999),
@@ -273,15 +273,19 @@ class PointsPage extends StatelessWidget {
                                     contentPadding: EdgeInsets.zero,
                                     title: Row(
                                       children: [
-                                        Text(
-                                          PointsTypeEnum.getLabel(
-                                              item.changeType),
-                                          style: TextStyle(fontSize: 14.w),
+                                        Expanded(
+                                          child: Text(
+                                            PointsTypeEnum.getLabel(
+                                                    item.changeType)
+                                                .tr,
+                                            style: TextStyle(fontSize: 14.w),
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,
+                                          ),
                                         ),
                                         if (item.changeType == 'aliveOutDo')
                                           Tooltip(
-                                            message:
-                                                '转出申请提交后，当天晚上0点起转出积分将恢复为可用状态，您的贡献值将同步更新',
+                                            message: "transferSubmittedInfo".tr,
                                             child: Icon(
                                               Icons.info,
                                               color: Color(0xff000000),
@@ -291,7 +295,7 @@ class PointsPage extends StatelessWidget {
                                             margin: EdgeInsets.symmetric(
                                                 horizontal: 80.w),
                                             decoration: BoxDecoration(
-                                              color: Color(0x99000000),
+                                              color: Colors.black87,
                                               borderRadius:
                                                   BorderRadius.circular(6.w),
                                             ),
@@ -337,11 +341,15 @@ class PointsPage extends StatelessWidget {
           children: [
             Image.asset(img, width: 20),
             SizedBox(width: 8),
-            Text(
-              title,
-              style: TextStyle(
-                color: Color(0xff3F6DE9),
-                fontSize: 15.w,
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(
+                  color: Color(0xff3F6DE9),
+                  fontSize: 15.w,
+                ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
               ),
             ),
           ],

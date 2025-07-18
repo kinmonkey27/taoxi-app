@@ -16,8 +16,8 @@ class PayPasswordPage extends StatelessWidget {
       appBar: AppBar(),
       body: Column(
         children: [
-          const Text(
-            '支付密码',
+          Text(
+            'paymentPassword'.tr,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w600,
@@ -25,8 +25,8 @@ class PayPasswordPage extends StatelessWidget {
             ),
           ),
           SizedBox(height: 8.h),
-          const Text(
-            '请设置支付密码',
+          Text(
+            'enterPaymentPassword'.tr,
             style: TextStyle(fontSize: 14, color: Color(0xff999999)),
           ),
           SizedBox(height: 24.h),

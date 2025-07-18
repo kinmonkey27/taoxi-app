@@ -1,6 +1,5 @@
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/boss/boss_logic.dart';
 import 'package:boss_im/pages/discovery/news/news_logic.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +24,7 @@ class NewsDetailPage extends StatelessWidget {
     return Obx(
       () => Scaffold(
         appBar: AppBar(
-          title: Text('资讯'),
+          title: Text('news'.tr),
         ),
         body: Container(
           decoration: BoxDecoration(
@@ -58,7 +57,7 @@ class NewsDetailPage extends StatelessWidget {
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      '发布于${news.newsModel.value!.createdAt}',
+                      'publishedAt'.trArgs([news.newsModel.value!.createdAt]),
                       style: TextStyle(
                         color: Color(0xff999999),
                       ),
@@ -122,14 +121,14 @@ class NewsDetailPage extends StatelessWidget {
                                                     ClipRRect(
                                                         borderRadius:
                                                             BorderRadius
-                                                                .circular(18),
+                                                                .circular(18.w),
                                                         child: Image.network(
                                                           news.newsModel.value!
                                                               .org!.avatar,
                                                           width: 36.w,
                                                           height: 36.h,
                                                         )),
-                                                    SizedBox(width: 8),
+                                                    SizedBox(width: 8.w),
                                                     Expanded(
                                                       child: Column(
                                                         crossAxisAlignment:
@@ -145,7 +144,7 @@ class NewsDetailPage extends StatelessWidget {
                                                             style: TextStyle(
                                                               color: Color(
                                                                   0xff333333),
-                                                              fontSize: 14,
+                                                              fontSize: 14.w,
                                                               fontWeight:
                                                                   FontWeight
                                                                       .w600,
@@ -161,7 +160,7 @@ class NewsDetailPage extends StatelessWidget {
                                                                 .createdAt
                                                                 .toString(),
                                                             style: TextStyle(
-                                                                fontSize: 12,
+                                                                fontSize: 12.w,
                                                                 color: Color(
                                                                     0xff999999)),
                                                           ),
@@ -170,7 +169,7 @@ class NewsDetailPage extends StatelessWidget {
                                                     ),
                                                   ],
                                                 ),
-                                                SizedBox(height: 12),
+                                                SizedBox(height: 12.h),
                                                 Container(
                                                   alignment:
                                                       Alignment.centerLeft,
@@ -190,7 +189,7 @@ class NewsDetailPage extends StatelessWidget {
                                                       .content),
                                                   style: const TextStyle(
                                                       color: Color(0xff333333)),
-                                                  maxLines: 11,
+                                                  maxLines: 10,
                                                 ),
                                               ],
                                             ),
@@ -207,10 +206,10 @@ class NewsDetailPage extends StatelessWidget {
                                                       children: [
                                                         Image.asset(
                                                             'assets/images/logo.png',
-                                                            width: 32),
-                                                        SizedBox(width: 4),
+                                                            width: 32.w),
+                                                        SizedBox(width: 4.w),
                                                         Text(
-                                                          'BOSS.喜信',
+                                                          'bossXiXin'.tr,
                                                           style: TextStyle(
                                                             color: Color(
                                                                 0xff333333),
@@ -219,13 +218,13 @@ class NewsDetailPage extends StatelessWidget {
                                                         ),
                                                       ],
                                                     ),
-                                                    SizedBox(height: 4),
+                                                    SizedBox(height: 4.h),
                                                     Text(
-                                                      '扫码识别，查看更多内容',
+                                                      'scanToShowMore'.tr,
                                                       style: TextStyle(
                                                         color:
                                                             Color(0xff999999),
-                                                        fontSize: 12,
+                                                        fontSize: 12.w,
                                                       ),
                                                     ),
                                                   ],
@@ -248,7 +247,7 @@ class NewsDetailPage extends StatelessWidget {
                               Container(
                                 padding: EdgeInsets.symmetric(horizontal: 56.w),
                                 child: AuthButton(
-                                    text: '保存到相册',
+                                    text: 'saveToAlbum'.tr,
                                     onPressed: () {
                                       savePoster();
                                       Get.back();
@@ -268,7 +267,7 @@ class NewsDetailPage extends StatelessWidget {
                           width: 16,
                         ),
                         SizedBox(width: 4),
-                        Text('转发',
+                        Text('forward'.tr,
                             style: TextStyle(
                                 fontSize: 12, color: Color(0xff333333))),
                       ],
@@ -293,7 +292,14 @@ class NewsDetailPage extends StatelessWidget {
                           width: 16,
                         ),
                         Text(
-                          '点赞${news.newsModel.value!.approveNum}',
+                          'like'.tr,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Color(0xff333333),
+                          ),
+                        ),
+                        Text(
+                          news.newsModel.value!.approveNum.toString(),
                           style: TextStyle(
                             fontSize: 12,
                             color: Color(0xff333333),

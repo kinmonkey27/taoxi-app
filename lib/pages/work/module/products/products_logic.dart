@@ -93,7 +93,7 @@ class ProductsLogic extends GetxController {
       'pay_type': 'ali',
     });
     user.index.value = 1;
-    ToastTitle.showToast('购买成功');
+    ToastTitle.showToast('purchaseSuccess'.tr);
     await refreshData();
     await refreshAuthData();
     Get.back();

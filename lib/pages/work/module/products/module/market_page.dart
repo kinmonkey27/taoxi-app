@@ -25,7 +25,7 @@ class MarketPage extends StatelessWidget {
       child: Column(
         children: [
           AppBar(
-            title: Text('算力包'),
+            title: Text('computingPowerPack'.tr),
           ),
           Expanded(
             child: Obx(
@@ -78,17 +78,19 @@ class MarketPage extends StatelessWidget {
                                               settingsColumn(
                                                 formatNumber(
                                                     item.totalFree.toString()),
-                                                '总解锁',
+                                                'totalUnlocked'.tr,
                                               ),
                                               Spacer(),
                                               settingsColumn(
-                                                '${item.freezeDays}天',
-                                                '有效期',
+                                                'days'.trArgs([
+                                                  item.freezeDays.toString()
+                                                ]),
+                                                'validPeriod'.tr,
                                               ),
                                               Spacer(),
                                               settingsColumn(
                                                 item.freezeOrgLimit.toString(),
-                                                '持有上限',
+                                                'holdingLimit'.tr,
                                               ),
                                               Spacer(),
                                             ],
@@ -102,23 +104,28 @@ class MarketPage extends StatelessWidget {
                                 const DividerLine(padding: 0),
                                 SizedBox(height: 12.w),
                                 Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      '${double.parse(item.freezeNum).round()} BTB',
+                                      '${double.parse(item.freezeNum).round()}',
                                       style: TextStyle(
                                         color: Color(0xffFF2717),
                                         fontSize: 17,
                                       ),
                                     ),
+                                    Text(
+                                      'btb'.tr,
+                                      style: TextStyle(
+                                        color: Color(0xffFF2717),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    Spacer(),
                                     AuthButton(
                                       height: 28,
                                       fontSize: 12,
                                       borderRadius: 4,
                                       padding: 10,
-                                      text: ''
-                                          '立即授权',
+                                      text: 'authorizeNow'.tr,
                                       onPressed: () async {
                                         products.uuid.value = item.uuid;
                                         products.getDetail();
@@ -143,7 +150,7 @@ class MarketPage extends StatelessWidget {
                             ),
                             padding: EdgeInsets.fromLTRB(10, 2, 10, 2),
                             child: Text(
-                              '已持有：${item.haveNum}',
+                              'alreadyHeld'.trArgs([item.haveNum.toString()]),
                               style: TextStyle(
                                 fontSize: 11,
                                 color: Color(0xffFF8718),

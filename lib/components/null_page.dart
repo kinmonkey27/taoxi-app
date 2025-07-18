@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class NullPage extends StatelessWidget {
   const NullPage({super.key});
@@ -14,8 +15,8 @@ class NullPage extends StatelessWidget {
             width: 240.w,
             height: 224.h,
           ),
-          const Text(
-            '暂无数据',
+          Text(
+            'noDataAvailable'.tr,
             style: TextStyle(fontSize: 16, color: Color(0xff999999)),
           ),
           // SizedBox(height: 80.h)

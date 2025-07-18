@@ -12,7 +12,7 @@ class MyCodePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('我的二维码'),
+        title: Text('myQrCode'.tr),
       ),
       body: Obx(() {
         return Container(

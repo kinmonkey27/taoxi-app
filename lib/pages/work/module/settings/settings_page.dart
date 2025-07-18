@@ -2,7 +2,6 @@ import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/components/divider.dart';
 import 'package:boss_im/getX/download_logic.dart';
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/boss/boss_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +19,7 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       extendBody: true,
       appBar: AppBar(
-        title: const Text('系统设置'),
+        title: Text('settings'.tr),
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -29,20 +28,22 @@ class SettingsPage extends StatelessWidget {
         clipBehavior: Clip.hardEdge,
         child: ListView(
           children: [
-            settingsTile('支付设置', '',
+            settingsTile('paymentSettings'.tr, '',
                 onTap: () => Get.toNamed(AppRoutes.paySettingsPage)),
             const DividerLine(),
-            settingsTile('协议', '',
+            settingsTile('agreements'.tr, '',
                 onTap: () => Get.toNamed(AppRoutes.protocolPage)),
             const DividerLine(),
-            settingsTile('多语言', '简体中文', onTap: () {}),
+            settingsTile('languageSettings'.tr, 'simplifiedChinese'.tr,
+                onTap: () => Get.toNamed(AppRoutes.languagePage)),
             const DividerLine(),
             Obx(
               () => settingsTile(
-                '版本与更新',
+                'versionUpdate'.tr,
                 download.version.value == download.versionModel.value!.version
-                    ? '已是最新版本 V ${download.version.value}'
-                    : '有新版本 V ${download.versionModel.value!.version}',
+                    ? 'latestVersion'.trArgs([download.version.value])
+                    : 'newVersionAvailable'
+                        .trArgs([download.versionModel.value!.version]),
                 onTap: () => download.versionDialog(),
               ),
             )
@@ -55,7 +56,7 @@ class SettingsPage extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () async {
-                var confirm = await Get.dialog(CustomDialog(title: '确定要退出吗？'));
+                var confirm = await Get.dialog(CustomDialog(title: 'exit'.tr));
                 if (confirm == true) {
                   user.logout();
                 }
@@ -78,7 +79,7 @@ class SettingsPage extends StatelessWidget {
                 margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 width: double.infinity,
                 child: Text(
-                  '退出登录',
+                  'logout'.tr,
                   style: TextStyle(
                     fontSize: 16.w,
                     color: Color(0xff999999),
@@ -87,7 +88,7 @@ class SettingsPage extends StatelessWidget {
               ),
             ),
             Text(
-              '当前版本 V ${download.version.value}',
+              'currentVersion'.trArgs([download.version.value]),
               style: TextStyle(color: Color(0xff999999), fontSize: 13),
             ),
           ],

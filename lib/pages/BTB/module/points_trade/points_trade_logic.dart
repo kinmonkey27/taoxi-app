@@ -76,7 +76,7 @@ class PointsTradeLogic extends GetxController {
       'secure_password': password,
       'org_uuid': user.infoModel.value!.orgUuid,
     });
-    ToastTitle.showToast('转账成功');
+    ToastTitle.showToast('transferSuccess'.tr);
     Get.back();
   }
 }

@@ -31,7 +31,7 @@ class InfoLogic extends GetxController {
 
   Future<void> updateAuth() async {
     if (!isChecked.value) {
-      ToastTitle.showToast('请先阅读并同意实名认证服务协议');
+      ToastTitle.showToast('pleaseAgreeToTerms'.tr);
       return;
     }
     if (formKey.currentState!.validate()) {
@@ -92,7 +92,7 @@ class InfoLogic extends GetxController {
       targetPath,
       quality: 60, // 根据需要调整质量
     );
-    if (xResult == null) throw Exception("压缩失败");
+    if (xResult == null) throw Exception("compressionFailed".tr);
     // 转换XFile到File
     File resultFile = File(xResult.path);
     return resultFile;

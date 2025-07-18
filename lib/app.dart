@@ -1,3 +1,4 @@
+import 'package:boss_im/getX/language_logic.dart';
 import 'package:boss_im/utils/lang/app_translations.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,7 +9,7 @@ import 'package:get/get.dart';
 import 'routes/app_pages.dart';
 
 class ChatApp extends StatelessWidget {
-  const ChatApp({Key? key}) : super(key: key);
+  const ChatApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,8 @@ class ChatApp extends StatelessWidget {
             initialBinding: InitBinding(),
             initialRoute: AppRoutes.splash,
             translations: AppTranslations(), // 多语言支持
-            locale: const Locale('zh_CN'), // 默认语言
+            locale: Get.put(LanguageLogic()).currentLocale,
+            // locale: const Locale('zh_CN'), // 默认语言
             fallbackLocale: const Locale('en_US'), // 回退语言
             theme: _themeData,
             title: 'BOSS喜信',
@@ -118,5 +120,7 @@ class ChatApp extends StatelessWidget {
 
 class InitBinding extends Bindings {
   @override
-  void dependencies() {}
+  void dependencies() {
+    // Get.put(LanguageLogic());
+  }
 }

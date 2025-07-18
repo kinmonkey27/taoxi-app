@@ -17,7 +17,7 @@ class InviteCommissionsPage extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text('邀请奖励'),
+        title: Text('inviteReward'.tr),
         actions: [
           GestureDetector(
             onTap: () {
@@ -25,7 +25,7 @@ class InviteCommissionsPage extends StatelessWidget {
                   arguments: {'code': 'Invite'});
             },
             child: Text(
-              '查看规则',
+              'viewRules'.tr,
               style: TextStyle(color: Color(0xff333333)),
             ),
           ),
@@ -56,7 +56,7 @@ class InviteCommissionsPage extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
         child: SafeArea(
           child: AuthButton(
-            text: '邀请好友赚BTB，多邀多赚',
+            text: 'inviteFriendsToEarnBtb'.tr,
             onPressed: () {
               Get.toNamed(AppRoutes.inviteFriendPage);
             },
@@ -105,12 +105,12 @@ class _ContentState extends State<Content> {
                 children: [
                   inviteTile(
                     user.infoModel.value?.communityInvite ?? '',
-                    '社区人数',
+                    'communityMemberCount'.tr,
                   ),
                   inviteTile(
                     double.parse(user.infoModel.value!.income)
                         .toStringAsFixed(2),
-                    '累计收益（BTB）',
+                    'totalEarningsBtb'.tr,
                   ),
                 ],
               ),
@@ -124,9 +124,9 @@ class _ContentState extends State<Content> {
             margin: EdgeInsets.symmetric(vertical: 12.h),
             child: Column(
               children: [
-                const ListTile(
+                ListTile(
                   title: Text(
-                    '邀请列表',
+                    'inviteList'.tr,
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                   shape: RoundedRectangleBorder(
@@ -222,19 +222,19 @@ class _ContentState extends State<Content> {
                                   child: Column(
                                     children: [
                                       inviteRow(
-                                        '算力包冻结',
+                                        'powerPackFreeze'.tr,
                                         item.userContributionInfo.pledge
                                             .toString(),
                                       ),
                                       SizedBox(height: 4.h),
                                       inviteRow(
-                                        '社区邀请人数',
+                                        'communityEffectiveInviter'.tr,
                                         item.userContributionInfo.invite
                                             .toString(),
                                       ),
                                       SizedBox(height: 4.h),
                                       inviteRow(
-                                        '社区冻结',
+                                        'communityFreeze'.tr,
                                         item.userContributionInfo
                                             .communityPledge
                                             .toString(),

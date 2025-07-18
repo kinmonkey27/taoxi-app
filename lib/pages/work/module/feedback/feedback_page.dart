@@ -64,7 +64,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
       targetPath,
       quality: 80,
     );
-    if (xResult == null) throw Exception("压缩失败");
+    if (xResult == null) throw Exception("compressionFailed".tr);
     File resultFile = File(xResult.path);
     return resultFile;
   }
@@ -84,7 +84,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('意见反馈'),
+        title: Text('feedback'.tr),
       ),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
@@ -99,7 +99,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '问题描述',
+                'problemDescription'.tr,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               SizedBox(height: 4),
@@ -109,7 +109,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 minLines: 3,
                 decoration: InputDecoration(
                   border: InputBorder.none,
-                  hintText: '请填写15字以上描述，以便我们更好地为您提供帮助～',
+                  hintText: 'descriptionInputPrompt'.tr,
                   hintStyle: TextStyle(
                       color: Color(0xffcccccc),
                       fontWeight: FontWeight.normal,
@@ -136,23 +136,23 @@ class _FeedbackPageState extends State<FeedbackPage> {
                           color: Color(0xffF2F3F7),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Column(
+                        child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.photo_camera,
                               size: 28,
                               color: Color(0xffcccccc),
                             ),
                             Text(
-                              '上传图片',
+                              'uploadImage'.tr,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xff999999),
                               ),
                             ),
                             Text(
-                              '最多3张',
+                              'maxThreeImages'.tr,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Color(0xff999999),
@@ -215,17 +215,18 @@ class _FeedbackPageState extends State<FeedbackPage> {
         ),
         child: SafeArea(
           child: AuthButton(
-            text: '提交',
+            text: 'submit'.tr,
             onPressed: () async {
               if (desc.text.isEmpty) {
-                return ToastTitle.showToast('请填写问题描述');
+                return ToastTitle.showToast(
+                    'cannotBeEmpty'.trArgs(['problemDescription'.tr]));
               }
               try {
                 await uploadFeedback({
                   'desc': desc.text,
                   'images': imageList,
                 });
-                ToastTitle.showToast('提交成功');
+                ToastTitle.showToast('success'.trArgs(['submit'.tr]));
                 Get.back();
               } catch (e) {
                 print(e);
