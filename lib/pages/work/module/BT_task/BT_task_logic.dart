@@ -15,7 +15,6 @@ class BtTaskLogic extends GetxController {
   void onInit() {
     getSignInfo();
     getTask();
-    user.getGrade();
     super.onInit();
   }
 
@@ -45,9 +44,9 @@ class BtTaskLogic extends GetxController {
   ///当日签到
   Future<void> finishSign() async {
     try {
-      updateSign();
-      getSignInfo();
-      user.getGrade();
+      await updateSign();
+      await getSignInfo();
+      await user.getGrade();
       ToastTitle.showToast(
           'signInSuccessAndReward'.trArgs([count.value.toString()]));
     } catch (e) {

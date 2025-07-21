@@ -39,7 +39,7 @@ class UserLogic extends GetxController {
     try {
       final data = await getUserGrade();
       infoModel.value = OrgInfoModel.fromJson(data);
-      infoModel.refresh();
+      print('对了');
     } catch (e) {
       print('错了');
       print(e);

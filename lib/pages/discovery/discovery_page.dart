@@ -45,16 +45,16 @@ class DiscoveryPage extends StatelessWidget {
         "page": AppRoutes.eventsPage
       },
       {
-        "icon": "assets/images/icons/discovery_events.png",
+        "icon": "packages/boss_im/assets/images/icons/discovery_shop.png",
         "title": 'mall'.tr,
-        "trailing": "",
+        "trailing": "商家招募中",
         "page": AppRoutes.webViewPage,
         "argument": {
           'title': '商城',
+          // 'url': 'https://shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
           'url':
-              'http://test-shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
-          // 'url':
-          //     'http://192.168.31.171:8080/h5/?token=${SpUtil.getString('token')}',
+              'http://192.168.31.170:8080/h5/?token=${SpUtil.getString('token')}',
+          // 'url': 'http://test-shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
         }
       },
     ];
@@ -124,7 +124,9 @@ class DiscoveryPage extends StatelessWidget {
                             item['trailing'],
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xff999999),
+                              color: pageList.length - 1 == index
+                                  ? Color(0xff427af9)
+                                  : Color(0xff999999),
                             ),
                           ),
                           SizedBox(width: 4.w),
