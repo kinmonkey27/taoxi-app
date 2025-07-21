@@ -45,7 +45,7 @@ class DiscoveryPage extends StatelessWidget {
         "page": AppRoutes.eventsPage
       },
       {
-        "icon": "packages/boss_im/assets/images/icons/discovery_shop.png",
+        "icon": "assets/images/icons/discovery_shop.png",
         "title": 'mall'.tr,
         "trailing": "商家招募中",
         "page": AppRoutes.webViewPage,
