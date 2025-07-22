@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:flutter/material.dart';
 import 'package:boss_im/routes/app_navigator.dart';
@@ -25,7 +26,8 @@ class AgreementDialog {
   static void _navigateBasedOnLoginState() {
     var loginState = SpUtil.getBool('loginState');
     if (loginState == true) {
-      AppNavigator.startMain(); // 已登录 → 主页
+      // AppNavigator.startMain(); // 已登录 → 主页
+      Get.toNamed(AppRoutes.ad);
     } else {
       AppNavigator.startLogin(); // 未登录 → 登录页
     }

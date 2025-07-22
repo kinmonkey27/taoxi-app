@@ -40,6 +40,7 @@ dependencies:
   visibility_detector: ^0.4.0+2
   device_info_plus: ^10.1.2
   shimmer: ^3.0.0  #骨架屏
+  flutter_unionad: ^2.1.12
 dev_dependencies:
   flutter_test:
     sdk: flutter

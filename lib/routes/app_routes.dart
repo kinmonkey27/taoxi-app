@@ -2,6 +2,7 @@ part of 'app_pages.dart';
 
 abstract class AppRoutes {
   static const splash = '/splash';
+  static const ad = '/ad';
   static const loginPage = '/';
   static const registerPage = '/register_page';
 

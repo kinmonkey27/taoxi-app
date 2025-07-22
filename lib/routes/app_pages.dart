@@ -31,6 +31,7 @@ import 'package:boss_im/pages/discovery/post/post_binding.dart';
 import 'package:boss_im/pages/discovery/post/post_detail_page.dart';
 import 'package:boss_im/pages/home/home_binding.dart';
 import 'package:boss_im/pages/home/home_view.dart';
+import 'package:boss_im/pages/splash/ad_view.dart';
 import 'package:boss_im/pages/splash/splash_binding.dart';
 import 'package:boss_im/pages/splash/splash_view.dart';
 import 'package:boss_im/pages/work/module/BT_task/BT_task_binding.dart';
@@ -93,6 +94,10 @@ class AppPages {
       name: AppRoutes.splash,
       page: () => SplashPage(),
       binding: SplashBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.ad,
+      page: () => const AdView(),
     ),
     _pageBuilder(
       name: AppRoutes.loginPage,

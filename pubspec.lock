@@ -371,6 +371,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_unionad:
+    dependency: "direct main"
+    description:
+      name: flutter_unionad
+      sha256: "7dd474716a84468051a4fe8c0e842fa94fb8a47a9a07022f195d36d3928f81cb"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.12"
   flutter_web_plugins:
     dependency: transitive
     description: flutter

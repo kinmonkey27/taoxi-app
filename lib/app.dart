@@ -21,7 +21,7 @@ class ChatApp extends StatelessWidget {
         designSize: const Size(375, 812),
         builder: (context, child) {
           return GetMaterialApp(
-            debugShowCheckedModeBanner: false,
+            debugShowCheckedModeBanner: true,
             enableLog: true,
             getPages: AppPages.pages,
             initialBinding: InitBinding(),
