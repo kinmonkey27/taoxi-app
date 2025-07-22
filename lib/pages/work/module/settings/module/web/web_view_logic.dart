@@ -3,21 +3,17 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewLogic extends GetxController {
   late WebViewController controller;
-  var title = '';
-  var url = '';
+  var title = ''.obs;
+  var url = ''.obs;
 
   @override
   void onInit() {
-    print("onInit 被调用");
-    print("Get.arguments = ${Get.arguments}"); // 看看是否为 null
     final args = Get.arguments;
-    url = args['url'];
-    title = args['title'];
-    print(url);
-
+    url.value = args['url'];
+    title.value = args['title'];
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..loadRequest(Uri.parse(url));
+      ..loadRequest(Uri.parse(url.value));
     super.onInit();
   }
 

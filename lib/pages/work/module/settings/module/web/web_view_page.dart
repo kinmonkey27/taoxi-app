@@ -11,8 +11,6 @@ class WebViewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("✅ WebViewPage.build() 被调用");
-
     return PopScope(
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
@@ -21,9 +19,8 @@ class WebViewPage extends StatelessWidget {
       },
       child: Obx(
         () => Scaffold(
-          backgroundColor: Color(0xffffffff),
           appBar: AppBar(
-            title: Text(logic.title),
+            title: Text(logic.title.value),
             actions: [
               IconButton(
                 onPressed: () =>

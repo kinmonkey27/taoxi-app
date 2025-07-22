@@ -14,158 +14,150 @@ class MarketPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/images/invite_bg.png'),
-          fit: BoxFit.fitWidth,
-          alignment: Alignment.topCenter,
-        ),
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: Text('computingPowerPack'.tr),
       ),
-      child: Column(
-        children: [
-          AppBar(
-            title: Text('computingPowerPack'.tr),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/invite_bg.png'),
+            alignment: Alignment.topCenter,
           ),
-          Expanded(
+        ),
+        child: SafeArea(
+          child: EasyRefresh(
+            onRefresh: products.refreshData,
+            onLoad: products.getList,
             child: Obx(
-              () => EasyRefresh(
-                onRefresh: products.refreshData,
-                onLoad: products.getList,
-                child: ListView.builder(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                  itemCount: products.data.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final item = products.data[index];
-                    return Stack(
-                      children: [
-                        GestureDetector(
-                          onTap: () async {
-                            products.uuid.value = item.uuid;
-                            products.getDetail();
-                            Get.toNamed(AppRoutes.marketDetailPage);
-                          },
-                          behavior: HitTestBehavior.translucent,
-                          child: Container(
-                            padding:
-                                EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
-                            margin: EdgeInsets.only(bottom: 12.h),
-                            decoration: BoxDecoration(
-                              color: Color(0xffffffff),
-                              borderRadius: BorderRadius.circular(10.r),
-                            ),
-                            child: Column(
-                              children: [
-                                Row(
-                                  children: [
-                                    Image.network(
-                                      item.thumb,
-                                      width: 72.w,
+              () => ListView.separated(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                separatorBuilder: (context, index) => SizedBox(height: 10.h),
+                itemCount: products.data.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final item = products.data[index];
+                  return Stack(
+                    children: [
+                      GestureDetector(
+                        onTap: () async {
+                          products.uuid.value = item.uuid;
+                          products.getDetail();
+                          Get.toNamed(AppRoutes.marketDetailPage);
+                        },
+                        behavior: HitTestBehavior.translucent,
+                        child: Container(
+                          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
+                          decoration: BoxDecoration(
+                            color: Color(0xffffffff),
+                            borderRadius: BorderRadius.circular(10.r),
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Image.network(item.thumb, width: 72.w),
+                                  SizedBox(width: 16.w),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(item.title),
+                                        SizedBox(height: 12.w),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                            settingsColumn(
+                                              formatNumber(
+                                                  item.totalFree.toString()),
+                                              'totalUnlocked'.tr,
+                                            ),
+                                            Spacer(),
+                                            settingsColumn(
+                                              'days'.trArgs(
+                                                  [item.freezeDays.toString()]),
+                                              'validPeriod'.tr,
+                                            ),
+                                            Spacer(),
+                                            settingsColumn(
+                                              item.freezeOrgLimit.toString(),
+                                              'holdingLimit'.tr,
+                                            ),
+                                            Spacer(),
+                                          ],
+                                        ),
+                                      ],
                                     ),
-                                    SizedBox(width: 16.w),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(item.title),
-                                          SizedBox(height: 12.w),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: [
-                                              settingsColumn(
-                                                formatNumber(
-                                                    item.totalFree.toString()),
-                                                'totalUnlocked'.tr,
-                                              ),
-                                              Spacer(),
-                                              settingsColumn(
-                                                'days'.trArgs([
-                                                  item.freezeDays.toString()
-                                                ]),
-                                                'validPeriod'.tr,
-                                              ),
-                                              Spacer(),
-                                              settingsColumn(
-                                                item.freezeOrgLimit.toString(),
-                                                'holdingLimit'.tr,
-                                              ),
-                                              Spacer(),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    )
-                                  ],
-                                ),
-                                SizedBox(height: 12.w),
-                                const DividerLine(padding: 0),
-                                SizedBox(height: 12.w),
-                                Row(
-                                  children: [
-                                    Text(
-                                      '${double.parse(item.freezeNum).round()}',
-                                      style: TextStyle(
-                                        color: Color(0xffFF2717),
-                                        fontSize: 17,
-                                      ),
+                                  )
+                                ],
+                              ),
+                              SizedBox(height: 12.w),
+                              const DividerLine(padding: 0),
+                              SizedBox(height: 12.w),
+                              Row(
+                                children: [
+                                  Text(
+                                    '${double.parse(item.freezeNum).round()}',
+                                    style: TextStyle(
+                                      color: Color(0xffFF2717),
+                                      fontSize: 17,
                                     ),
-                                    Text(
-                                      'btb'.tr,
-                                      style: TextStyle(
-                                        color: Color(0xffFF2717),
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                    Spacer(),
-                                    AuthButton(
-                                      height: 28,
+                                  ),
+                                  Text(
+                                    'btb'.tr,
+                                    style: TextStyle(
+                                      color: Color(0xffFF2717),
                                       fontSize: 12,
-                                      borderRadius: 4,
-                                      padding: 10,
-                                      text: 'authorizeNow'.tr,
-                                      onPressed: () async {
-                                        products.uuid.value = item.uuid;
-                                        products.getDetail();
-                                        Get.toNamed(AppRoutes.marketDetailPage);
-                                      },
-                                    )
-                                  ],
-                                )
-                              ],
+                                    ),
+                                  ),
+                                  Spacer(),
+                                  AuthButton(
+                                    height: 28,
+                                    fontSize: 12,
+                                    borderRadius: 4,
+                                    padding: 10,
+                                    text: 'authorizeNow'.tr,
+                                    onPressed: () async {
+                                      products.uuid.value = item.uuid;
+                                      await products.getDetail();
+                                      Get.toNamed(AppRoutes.marketDetailPage);
+                                    },
+                                  )
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: 0,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Color(0xfffceedf),
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(8),
+                              topRight: Radius.circular(8),
+                            ),
+                          ),
+                          padding: EdgeInsets.fromLTRB(10, 2, 10, 2),
+                          child: Text(
+                            'alreadyHeld'.trArgs([item.haveNum.toString()]),
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Color(0xffFF8718),
                             ),
                           ),
                         ),
-                        Positioned(
-                          right: 0,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Color(0xfffceedf),
-                              borderRadius: BorderRadius.only(
-                                bottomLeft: Radius.circular(8),
-                                topRight: Radius.circular(8),
-                              ),
-                            ),
-                            padding: EdgeInsets.fromLTRB(10, 2, 10, 2),
-                            child: Text(
-                              'alreadyHeld'.trArgs([item.haveNum.toString()]),
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: Color(0xffFF8718),
-                              ),
-                            ),
-                          ),
-                        )
-                      ],
-                    );
-                  },
-                ),
+                      )
+                    ],
+                  );
+                },
               ),
             ),
-          )
-        ],
+          ),
+        ),
       ),
     );
   }

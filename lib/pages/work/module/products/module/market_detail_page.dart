@@ -33,56 +33,51 @@ class MarketDetailPage extends StatelessWidget {
                       color: Color(0xffffffff),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
-                    child: Column(
+                    child: Row(
                       children: [
-                        Row(
-                          children: [
-                            Image.network(
-                              products.productsModel.value?.thumb ?? '',
-                              width: 72.w,
-                            ),
-                            SizedBox(width: 12.w),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                        Image.network(
+                          products.productsModel.value?.thumb ?? '',
+                          width: 72.w,
+                        ),
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(products.productsModel.value!.title),
+                              SizedBox(height: 12.h),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  Text(products.productsModel.value!.title),
-                                  SizedBox(height: 12.h),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      settingsColumn(
-                                        formatNumber(products
-                                                .productsModel.value?.totalNum
-                                                .toString() ??
-                                            '0'),
-                                        'totalUnlocked'.tr,
-                                      ),
-                                      Spacer(),
-                                      settingsColumn(
-                                        'days'.trArgs([
-                                          products.productsModel.value
-                                                  ?.freezeDays
-                                                  .toString() ??
-                                              '0'
-                                        ]),
-                                        'validPeriod'.tr,
-                                      ),
-                                      Spacer(),
-                                      settingsColumn(
-                                        formatNumber(products.productsModel
-                                                .value?.freezeOrgLimit
-                                                .toString() ??
-                                            '0'),
-                                        'holdingLimit'.tr,
-                                      ),
-                                      Spacer(),
-                                    ],
+                                  settingsColumn(
+                                    formatNumber(products
+                                            .productsModel.value?.totalNum
+                                            .toString() ??
+                                        '0'),
+                                    'totalUnlocked'.tr,
                                   ),
+                                  Spacer(),
+                                  settingsColumn(
+                                    'days'.trArgs([
+                                      products.productsModel.value?.freezeDays
+                                              .toString() ??
+                                          '0'
+                                    ]),
+                                    'validPeriod'.tr,
+                                  ),
+                                  Spacer(),
+                                  settingsColumn(
+                                    formatNumber(products
+                                            .productsModel.value?.freezeOrgLimit
+                                            .toString() ??
+                                        '0'),
+                                    'holdingLimit'.tr,
+                                  ),
+                                  Spacer(),
                                 ],
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),

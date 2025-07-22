@@ -36,10 +36,15 @@ class ProductsLogic extends GetxController {
       print(response);
       final List<ProductsModel> newData =
           response.map((item) => ProductsModel.fromJson(item)).toList();
+      // if (isRefresh) {
+      //   data.value = newData;
+      // } else {
+      //   data.addAll(newData);
+      // }
       if (isRefresh) {
-        data.value = newData;
+        data.assignAll(newData);
       } else {
-        data.addAll(newData);
+        data.assignAll([...data, ...newData]);
       }
       page++;
     } catch (e) {
@@ -56,7 +61,6 @@ class ProductsLogic extends GetxController {
         'is_finish': type.value,
       });
       final List<dynamic> list = response['list'];
-      print(response);
       unlocked.value = response['total_add_num'] ?? '0';
       notUnlocked.value = response['total_remaining_num'] ?? '0';
       final List<ProductsAuthModel> newData =

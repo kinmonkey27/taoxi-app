@@ -6,17 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ProductsPage extends StatefulWidget {
-  const ProductsPage({super.key});
-
-  @override
-  State<ProductsPage> createState() => _ProductsPageState();
-}
-
-class _ProductsPageState extends State<ProductsPage> {
+class ProductsPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
   final products = Get.find<ProductsLogic>();
-  static List<Widget> data = <Widget>[
+  ProductsPage({super.key});
+
+  static List<Widget> data = [
     MarketPage(),
     const ProductsAuthPage(),
   ];

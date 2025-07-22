@@ -118,13 +118,13 @@ class LoginPage extends StatelessWidget {
                     },
                     behavior: HitTestBehavior.translucent,
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Image.asset(
                           logic.isChecked.value
                               ? 'assets/images/icons/check_true.png'
                               : 'assets/images/icons/check_false.png',
-                          width: 16.w,
+                          width: 14.w,
                         ),
                         SizedBox(width: 4.w),
                         Expanded(

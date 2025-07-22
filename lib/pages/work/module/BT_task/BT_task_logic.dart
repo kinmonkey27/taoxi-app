@@ -26,6 +26,7 @@ class BtTaskLogic extends GetxController {
       signList.value = arr.map((item) => SignModel.fromJson(item)).toList();
       count.value = response['todayBtNum'];
       canDoSign.value = response['canDoSign'];
+      print('getSignInfo');
     } catch (e) {
       print(e);
     }

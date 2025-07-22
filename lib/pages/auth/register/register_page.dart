@@ -92,7 +92,7 @@ class RegisterPage extends StatelessWidget {
                         onPressed: logic.isEnabled.value ? logic.getCode : null,
                         child: Text(
                           logic.isEnabled.value
-                              ? 'getVerificationCode'.tr
+                              ? 'getCode'.tr
                               : '${logic.countdown.value} s',
                           style: const TextStyle(
                             color: Color(0xff2455FF),
@@ -143,7 +143,7 @@ class RegisterPage extends StatelessWidget {
                           logic.isChecked.value
                               ? 'assets/images/icons/check_true.png'
                               : 'assets/images/icons/check_false.png',
-                          width: 16.w,
+                          width: 14.w,
                         ),
                         SizedBox(width: 4.w),
                         Expanded(

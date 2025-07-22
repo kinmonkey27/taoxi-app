@@ -73,7 +73,7 @@ class GetPayCodePage extends StatelessWidget {
                     width: 100,
                     child: Text(
                       logic.isEnabled.value
-                          ? 'getVerificationCode'.tr
+                          ? 'getCode'.tr
                           : '${logic.countdown.value} s',
                       style: TextStyle(color: Color(0xff2455FF)),
                     ),

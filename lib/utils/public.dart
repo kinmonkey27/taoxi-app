@@ -10,6 +10,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:get/get.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Public {
   static InputDecoration inputDeco({
@@ -52,7 +53,7 @@ class Public {
 TextSpan buildProtocolLink(String text, String code) {
   return TextSpan(
     text: text,
-    style: const TextStyle(color: Color(0xff2455FF)),
+    style: TextStyle(color: Color(0xff2455FF)),
     recognizer: TapGestureRecognizer()
       ..onTap = () {
         Get.toNamed(AppRoutes.protocolDetailPage, arguments: {'code': code});

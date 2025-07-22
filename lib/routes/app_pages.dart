@@ -65,7 +65,7 @@ import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_bind
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_page.dart';
 import 'package:boss_im/pages/work/module/settings/module/web/web_view_binding.dart';
-import 'package:boss_im/pages/work/module/settings/module/web_view_page.dart';
+import 'package:boss_im/pages/work/module/settings/module/web/web_view_page.dart';
 import 'package:boss_im/pages/work/module/settings/settings_page.dart';
 import 'package:boss_im/pages/work/work_page.dart';
 import 'package:get/get.dart';
@@ -187,7 +187,7 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.webViewPage,
-      page: () => const WebViewPage(),
+      page: () => WebViewPage(),
       binding: WebViewBinding(),
     ),
     _pageBuilder(
@@ -279,7 +279,7 @@ class AppPages {
     ),
     _pageBuilder(
       name: AppRoutes.productsPage,
-      page: () => const ProductsPage(),
+      page: () => ProductsPage(),
       binding: ProductsBinding(),
     ),
     _pageBuilder(
