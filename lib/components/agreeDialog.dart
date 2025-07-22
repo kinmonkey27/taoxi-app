@@ -26,8 +26,8 @@ class AgreementDialog {
   static void _navigateBasedOnLoginState() {
     var loginState = SpUtil.getBool('loginState');
     if (loginState == true) {
-      // AppNavigator.startMain(); // 已登录 → 主页
-      Get.toNamed(AppRoutes.ad);
+      AppNavigator.startMain(); // 已登录 → 主页
+      // Get.toNamed(AppRoutes.ad);
     } else {
       AppNavigator.startLogin(); // 未登录 → 登录页
     }

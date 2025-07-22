@@ -1,5 +1,5 @@
 import 'package:boss_im/getX/language_logic.dart';
-import 'package:boss_im/utils/lang/app_translations.dart';
+import 'package:boss_im/lang/app_translations.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
