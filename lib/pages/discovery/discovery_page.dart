@@ -128,6 +128,7 @@ class DiscoveryPage extends StatelessWidget {
                                   ? Color(0xff427af9)
                                   : Color(0xff999999),
                             ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(width: 4.w),
                           Image.asset('assets/images/icons/navigate.png',

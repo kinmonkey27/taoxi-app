@@ -213,64 +213,61 @@ class PointsRightsPage extends StatelessWidget {
                             top: Radius.circular(15.r),
                           )),
                         ),
-                        Obx(
-                          () => Expanded(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Color(0xffffffff),
-                                borderRadius: BorderRadius.vertical(
-                                  bottom: Radius.circular(15.r),
-                                ),
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Color(0xffffffff),
+                              borderRadius: BorderRadius.vertical(
+                                bottom: Radius.circular(15.r),
                               ),
-                              child: alive.list.isEmpty
-                                  ? const NullPage()
-                                  : EasyRefresh(
-                                      onRefresh: alive.refreshData,
-                                      onLoad: alive.getList,
-                                      child: ListView.builder(
-                                        itemCount: alive.list.length,
-                                        itemBuilder: (context, index) {
-                                          final item = alive.list[index];
-                                          return Padding(
-                                            padding: EdgeInsets.fromLTRB(
-                                                16.w, 4.h, 16.w, 12.h),
-                                            child: Row(
-                                              children: [
-                                                Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      item.title,
-                                                      style: TextStyle(
-                                                          fontSize: 14.w),
-                                                    ),
-                                                    SizedBox(height: 4.h),
-                                                    Text(
-                                                      item.createdAt,
-                                                      style: TextStyle(
-                                                        fontSize: 12.w,
-                                                        color:
-                                                            Color(0xff999999),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Spacer(),
-                                                Text(
-                                                  item.addNum,
-                                                  style: TextStyle(
-                                                      fontSize: 16.w,
-                                                      fontWeight:
-                                                          FontWeight.w500),
-                                                ),
-                                              ],
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
                             ),
+                            child: alive.list.isEmpty
+                                ? const NullPage()
+                                : EasyRefresh(
+                                    onRefresh: alive.refreshData,
+                                    onLoad: alive.getList,
+                                    child: ListView.builder(
+                                      itemCount: alive.list.length,
+                                      itemBuilder: (context, index) {
+                                        final item = alive.list[index];
+                                        return Padding(
+                                          padding: EdgeInsets.fromLTRB(
+                                              16.w, 4.h, 16.w, 12.h),
+                                          child: Row(
+                                            children: [
+                                              Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    item.title,
+                                                    style: TextStyle(
+                                                        fontSize: 14.w),
+                                                  ),
+                                                  SizedBox(height: 4.h),
+                                                  Text(
+                                                    item.createdAt,
+                                                    style: TextStyle(
+                                                      fontSize: 12.w,
+                                                      color: Color(0xff999999),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Spacer(),
+                                              Text(
+                                                item.addNum,
+                                                style: TextStyle(
+                                                    fontSize: 16.w,
+                                                    fontWeight:
+                                                        FontWeight.w500),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
                           ),
                         ),
                       ],

@@ -127,7 +127,7 @@ const Map<String, String> en_US = {
   "transferNoLongerEarnings":
       "Transferred portion will no longer receive earnings",
   "estimatedBenefitsStart": "Estimated earnings start time: %s",
-  "promoteBossGetBtbReward": "Promote BOSS to earn BTB rewards",
+  "promoteBossGetBtbReward": "Promote BOSS to earn BTB",
   "post": "Post",
   "news": "News",
   "materials": "Materials",
