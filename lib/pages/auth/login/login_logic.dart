@@ -1,4 +1,5 @@
 import 'package:boss_im/routes/app_navigator.dart';
+import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:sp_util/sp_util.dart';
@@ -29,8 +30,7 @@ class LoginLogic extends GetxController {
       if (!isChecked.value) {
         return ToastTitle.showToast('pleaseAgreeToTerms'.tr);
       }
-      if (isLoading.value) return;
-      isLoading.value = true;
+      ToastTitle.showLoadingToast('登录中');
       try {
         final data = await loginPhone({
           "mobile": phone.value,
@@ -39,15 +39,19 @@ class LoginLogic extends GetxController {
         });
         await SpUtil.putString('token', data['access_token']);
         SpUtil.putBool('loginState', true);
+        // 跳转到主页
         AppNavigator.startMain();
         Get.put(HomeLogic());
+        // 保存或清除手机号
         if (isRemember.value) {
           SpUtil.putString('phone', phone.value);
         } else {
           SpUtil.remove('phone');
         }
       } catch (e) {
-        isLoading.value = false;
+        BotToast.showText(text: "登录失败: $e");
+      } finally {
+        BotToast.closeAllLoading();
       }
     }
   }

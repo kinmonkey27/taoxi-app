@@ -40,18 +40,107 @@ class _PointsTradePageState extends State<PointsTradePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('transferBetween'.tr),
-      ),
-      body: Obx(
-        () => Form(
-          key: trade.finishKey,
-          child: ListView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-            children: [
-              Obx(
-                () => Container(
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('transferBetween'.tr),
+        ),
+        body: Obx(
+          () => Form(
+            key: trade.finishKey,
+            child: ListView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              children: [
+                Obx(
+                  () => Container(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      margin: EdgeInsets.only(bottom: 12.w),
+                      decoration: BoxDecoration(
+                        color: const Color(0xffffffff), // 设置背景颜色
+                        borderRadius: BorderRadius.circular(10), // 设置圆角
+                      ),
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'receiveAddress'.tr,
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600),
+                                ),
+                                Friend(),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            height: 0.4,
+                            thickness: 0.4,
+                            color: Color(0xffEEEEEE),
+                          ),
+                          TextFormField(
+                            controller: trade.id.value,
+                            decoration: InputDecoration(
+                              border: InputBorder.none, // 去掉边框
+                              hintText: 'enterBossId'.tr,
+                              suffixIcon: IconButton(
+                                onPressed: () async {
+                                  final result =
+                                      await Get.toNamed(AppRoutes.scan);
+                                  if (result != null) {
+                                    trade.id.value.text = result.toString();
+                                  }
+                                },
+                                icon: Image.asset(
+                                  'assets/images/icons/scan_code.png',
+                                  width: 24.w,
+                                  height: 24.h,
+                                ),
+                              ),
+                            ),
+                            keyboardType: TextInputType.number, // 设置为数字键盘
+                            inputFormatters: [
+                              FilteringTextInputFormatter
+                                  .digitsOnly, // 确保只接受数字输入
+                            ],
+                            // autovalidateMode: AutovalidateMode.onUserInteraction,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'receiveAddressCannotBeEmpty'.tr;
+                              }
+                              return null;
+                            },
+                          ),
+                          // if (trade.id.value.text.isNotEmpty)
+                          Container(
+                            padding: EdgeInsets.only(bottom: 12.h),
+                            child: trade.avatar.value.isNotEmpty
+                                ? Row(
+                                    children: [
+                                      ClipOval(
+                                          child: Image.network(
+                                        trade.avatar.value,
+                                        width: 32.w,
+                                        height: 32.h,
+                                        fit: BoxFit.cover,
+                                      )),
+                                      SizedBox(width: 8.w),
+                                      Text(
+                                        trade.name.value,
+                                        style: TextStyle(fontSize: 16),
+                                      ),
+                                    ],
+                                  )
+                                : Text('userNotFound'.tr),
+                          )
+                        ],
+                      )),
+                ),
+                Container(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     margin: EdgeInsets.only(bottom: 12.w),
                     decoration: BoxDecoration(
@@ -61,82 +150,97 @@ class _PointsTradePageState extends State<PointsTradePage> {
                     child: Column(
                       children: [
                         Container(
+                          alignment: Alignment.centerLeft,
                           padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'receiveAddress'.tr,
-                                style: TextStyle(
-                                    fontSize: 16, fontWeight: FontWeight.w600),
-                              ),
-                              Friend(),
-                            ],
+                          child: Text(
+                            'amount'.tr,
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w600),
                           ),
+                        ),
+                        TextFormField(
+                          controller: trade.amount.value,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: 'enterAmount'.tr,
+                          ),
+                          onChanged: (value) {
+                            if (_debounce?.isActive ?? false)
+                              _debounce!.cancel();
+                            _debounce =
+                                Timer(const Duration(milliseconds: 500), () {
+                              if (value.isNotEmpty) {
+                                trade.premium.value =
+                                    trade.tradeModel.value!.rate *
+                                        double.parse(value);
+                                trade.total.value =
+                                    trade.premium.value + double.parse(value);
+                              } else {
+                                trade.premium.value = 0;
+                                trade.total.value = 0;
+                              }
+                            });
+                          },
+                          keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true),
+                          inputFormatters: <TextInputFormatter>[
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'^\d*\.?\d{0,4}')),
+                          ],
+                          // autovalidateMode: AutovalidateMode.onUserInteraction,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'quantityCannotBeEmpty'.tr;
+                            }
+                            if (double.parse(value) <
+                                trade.tradeModel.value!.minNumber) {
+                              return 'quantityTooLow'.trArgs([
+                                trade.tradeModel.value!.minNumber.toString()
+                              ]);
+                            }
+                            if (double.parse(value) >
+                                trade.tradeModel.value!.maxNumber) {
+                              return 'quantityTooHigh'.trArgs([
+                                trade.tradeModel.value!.maxNumber.toString()
+                              ]);
+                            }
+                            if (double.parse(value) >
+                                double.parse(
+                                    user.infoModel.value?.valueOrg.balance ??
+                                        '0')) {
+                              return 'quantityExceedsBalance'.tr;
+                            }
+                            return null; // 返回 null 表示校验通过
+                          },
                         ),
                         const Divider(
                           height: 0.4,
                           thickness: 0.4,
                           color: Color(0xffEEEEEE),
                         ),
-                        TextFormField(
-                          controller: trade.id.value,
-                          decoration: InputDecoration(
-                            border: InputBorder.none, // 去掉边框
-                            hintText: 'enterBossId'.tr,
-                            suffixIcon: IconButton(
-                              onPressed: () async {
-                                final result =
-                                    await Get.toNamed(AppRoutes.scan);
-                                if (result != null) {
-                                  trade.id.value.text = result.toString();
-                                }
-                              },
-                              icon: Image.asset(
-                                'assets/images/icons/scan_code.png',
-                                width: 24.w,
-                                height: 24.h,
-                              ),
-                            ),
-                          ),
-                          keyboardType: TextInputType.number, // 设置为数字键盘
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly, // 确保只接受数字输入
-                          ],
-                          // autovalidateMode: AutovalidateMode.onUserInteraction,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'receiveAddressCannotBeEmpty'.tr;
-                            }
-                            return null;
-                          },
-                        ),
-                        // if (trade.id.value.text.isNotEmpty)
                         Container(
-                          padding: EdgeInsets.only(bottom: 12.h),
-                          child: trade.avatar.value.isNotEmpty
-                              ? Row(
-                                  children: [
-                                    ClipOval(
-                                        child: Image.network(
-                                      trade.avatar.value,
-                                      width: 32.w,
-                                      height: 32.h,
-                                      fit: BoxFit.cover,
-                                    )),
-                                    SizedBox(width: 8.w),
-                                    Text(
-                                      trade.name.value,
-                                      style: TextStyle(fontSize: 16),
-                                    ),
-                                  ],
-                                )
-                              : Text('userNotFound'.tr),
-                        )
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: Row(
+                            children: [
+                              Text('balance'.tr,
+                                  style: TextStyle(fontSize: 16)),
+                              Spacer(),
+                              Obx(() => Text(
+                                    user.infoModel.value?.valueOrg.balance
+                                            .toString() ??
+                                        '0.00',
+                                    style: const TextStyle(fontSize: 16),
+                                  )),
+                              Text(
+                                'btb'.tr,
+                                style: const TextStyle(fontSize: 16),
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     )),
-              ),
-              Container(
+                Container(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   margin: EdgeInsets.only(bottom: 12.w),
                   decoration: BoxDecoration(
@@ -145,182 +249,87 @@ class _PointsTradePageState extends State<PointsTradePage> {
                   ),
                   child: Column(
                     children: [
-                      Container(
-                        alignment: Alignment.centerLeft,
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
-                        child: Text(
-                          'amount'.tr,
-                          style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                      TextFormField(
-                        controller: trade.amount.value,
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          hintText: 'enterAmount'.tr,
-                        ),
-                        onChanged: (value) {
-                          if (_debounce?.isActive ?? false) _debounce!.cancel();
-                          _debounce =
-                              Timer(const Duration(milliseconds: 500), () {
-                            if (value.isNotEmpty) {
-                              trade.premium.value =
-                                  trade.tradeModel.value!.rate *
-                                      double.parse(value);
-                              trade.total.value =
-                                  trade.premium.value + double.parse(value);
-                            } else {
-                              trade.premium.value = 0;
-                              trade.total.value = 0;
-                            }
-                          });
-                        },
-                        keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true),
-                        inputFormatters: <TextInputFormatter>[
-                          FilteringTextInputFormatter.allow(
-                              RegExp(r'^\d*\.?\d{0,4}')),
+                      Row(
+                        children: [
+                          Container(
+                            alignment: Alignment.centerLeft,
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            child: Text(
+                              'fee'.tr,
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                          Spacer(),
+                          Text(
+                            '${NumberFormat('0.######').format(trade.premium.value)}',
+                            style: TextStyle(fontSize: 16),
+                          ),
+                          Text(
+                            'btb'.tr,
+                            style: const TextStyle(fontSize: 16),
+                          ),
                         ],
-                        // autovalidateMode: AutovalidateMode.onUserInteraction,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'quantityCannotBeEmpty'.tr;
-                          }
-                          if (double.parse(value) <
-                              trade.tradeModel.value!.minNumber) {
-                            return 'quantityTooLow'.trArgs(
-                                [trade.tradeModel.value!.minNumber.toString()]);
-                          }
-                          if (double.parse(value) >
-                              trade.tradeModel.value!.maxNumber) {
-                            return 'quantityTooHigh'.trArgs(
-                                [trade.tradeModel.value!.maxNumber.toString()]);
-                          }
-                          if (double.parse(value) >
-                              double.parse(
-                                  user.infoModel.value?.valueOrg.balance ??
-                                      '0')) {
-                            return 'quantityExceedsBalance'.tr;
-                          }
-                          return null; // 返回 null 表示校验通过
-                        },
                       ),
                       const Divider(
                         height: 0.4,
                         thickness: 0.4,
                         color: Color(0xffEEEEEE),
                       ),
-                      Container(
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
-                        child: Row(
-                          children: [
-                            Text('balance'.tr, style: TextStyle(fontSize: 16)),
-                            Spacer(),
-                            Obx(() => Text(
-                                  user.infoModel.value?.valueOrg.balance
-                                          .toString() ??
-                                      '0.00',
-                                  style: const TextStyle(fontSize: 16),
-                                )),
-                            Text(
-                              'btb'.tr,
-                              style: const TextStyle(fontSize: 16),
+                      Row(
+                        children: [
+                          Container(
+                            alignment: Alignment.centerLeft,
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            child: Text(
+                              'amountToPay'.tr,
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.w600),
                             ),
-                          ],
-                        ),
+                          ),
+                          Spacer(),
+                          Text(
+                            '${NumberFormat('0.######').format(trade.total.value)}',
+                            style: TextStyle(fontSize: 16),
+                          ),
+                          Text(
+                            'btb'.tr,
+                            style: const TextStyle(fontSize: 16),
+                          ),
+                        ],
                       ),
                     ],
-                  )),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                margin: EdgeInsets.only(bottom: 12.w),
-                decoration: BoxDecoration(
-                  color: const Color(0xffffffff), // 设置背景颜色
-                  borderRadius: BorderRadius.circular(10), // 设置圆角
+                  ),
                 ),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          alignment: Alignment.centerLeft,
-                          padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: Text(
-                            'fee'.tr,
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        Spacer(),
-                        Text(
-                          '${NumberFormat('0.######').format(trade.premium.value)}',
-                          style: TextStyle(fontSize: 16),
-                        ),
-                        Text(
-                          'btb'.tr,
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                      ],
-                    ),
-                    const Divider(
-                      height: 0.4,
-                      thickness: 0.4,
-                      color: Color(0xffEEEEEE),
-                    ),
-                    Row(
-                      children: [
-                        Container(
-                          alignment: Alignment.centerLeft,
-                          padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: Text(
-                            'amountToPay'.tr,
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        Spacer(),
-                        Text(
-                          '${NumberFormat('0.######').format(trade.total.value)}',
-                          style: TextStyle(fontSize: 16),
-                        ),
-                        Text(
-                          'btb'.tr,
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: Container(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          decoration: const BoxDecoration(
+            color: Color(0xffffffff),
+            boxShadow: [
+              BoxShadow(
+                color: Color(0xffDFDFDF),
+                spreadRadius: .2,
               ),
             ],
           ),
-        ),
-      ),
-      bottomNavigationBar: Container(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        decoration: const BoxDecoration(
-          color: Color(0xffffffff),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0xffDFDFDF),
-              spreadRadius: .2,
-            ),
-          ],
-        ),
-        child: SafeArea(
-          child: AuthButton(
-            text: 'confirmPayment'.tr,
-            onPressed: () {
-              if (trade.finishKey.currentState!.validate()) {
-                if (user.userModel.value!.securePwdIsSeted == 0) {
-                  paySettingsDialog();
-                } else {
-                  user.payType.value = 0;
-                  showPayDialog();
+          child: SafeArea(
+            child: AuthButton(
+              text: 'confirmPayment'.tr,
+              onPressed: () {
+                if (trade.finishKey.currentState!.validate()) {
+                  if (user.userModel.value!.securePwdIsSeted == 0) {
+                    paySettingsDialog();
+                  } else {
+                    user.payType.value = 0;
+                    showPayDialog();
+                  }
                 }
-              }
-            },
+              },
+            ),
           ),
         ),
       ),

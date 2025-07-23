@@ -32,6 +32,7 @@ class ChatApp extends StatelessWidget {
             theme: _themeData,
             title: 'BOSS喜信',
             builder: BotToastInit(), //toast
+            navigatorObservers: [BotToastNavigatorObserver()],
           );
         },
       ),
