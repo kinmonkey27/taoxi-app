@@ -26,9 +26,9 @@ class UserLogic extends GetxController {
   Future<void> getInfo() async {
     try {
       final data = await getUserInfo();
-      print(data);
+      // print(data);
       userModel.value = UserModel.fromJson(data);
-      print('测试登录');
+      // print('测试登录');
     } catch (e) {
       print(e);
     }
@@ -39,9 +39,9 @@ class UserLogic extends GetxController {
     try {
       final data = await getUserGrade();
       infoModel.value = OrgInfoModel.fromJson(data);
-      print('对了');
+      // print('对了');
     } catch (e) {
-      print('错了');
+      // print('错了');
       print(e);
     }
   }
@@ -66,7 +66,6 @@ class UserLogic extends GetxController {
         'grade_uuid': gradeUuid,
         'org_uuid': orgUuid,
       });
-      print(data);
       gradeInfoModel.value = GradeInfoModel.fromJson(data);
     } catch (e) {
       print(e);
