@@ -1,27 +1,128 @@
 import 'package:boss_im/components/authDialog.dart';
-import 'package:boss_im/components/divider.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
+final List<Map<String, dynamic>> vipList = [
+  {
+    'icon': 'mine_invite',
+    'title': '我的邀请',
+    'page': AppRoutes.inviteCommissionsPage,
+  },
+  {
+    'icon': 'mine_invite_friend',
+    'title': '邀请好友',
+    'page': AppRoutes.inviteFriendPage,
+  },
+  {
+    'icon': 'mine_contribute',
+    'title': '我的贡献值',
+    'page': AppRoutes.contributionPage,
+  },
+  {
+    'icon': 'mine_center',
+    'title': '算力中心',
+    'page': AppRoutes.productsPage,
+  },
+];
+final List<Map<String, dynamic>> systemList = [
+  {
+    'icon': 'mine_task',
+    'title': '任务中心',
+    'page': AppRoutes.btTaskPage,
+  },
+  {
+    'icon': 'mine_web',
+    'title': '官网',
+    'page': '',
+  },
+  {
+    'icon': 'mine_feedback',
+    'title': '意见反馈',
+    'page': AppRoutes.feedbackPage,
+  },
+  {
+    'icon': 'mine_customer',
+    'title': '联系客服',
+    'page': AppRoutes.customerPage,
+  },
+  {
+    'icon': 'mine_question',
+    'title': '常见问题',
+    'page': '',
+  },
+  {
+    'icon': 'mine_qualifications',
+    'title': '营业资质',
+    'page': AppRoutes.licensePage,
+  },
+  {
+    'icon': 'mine_setting',
+    'title': '设置',
+    'page': AppRoutes.settingsPage,
+  },
+  {
+    'icon': 'mine_about_us',
+    'title': '关于我们',
+    'page': AppRoutes.versionPage,
+  },
+];
+var style = TextStyle(
+  fontSize: 16.w,
+  color: Color(0xff1E242E),
+  fontWeight: FontWeight.bold,
+);
+
 class WorkPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
   WorkPage({super.key});
+
+  late final List<Map<String, dynamic>> rightsList = [
+    {
+      'icon': Obx(
+        () => Text(
+          formatNumber(user.infoModel.value?.valueOrg.total.toString() ?? '0'),
+          style: style,
+        ),
+      ),
+      'title': 'BTB',
+      'page': AppRoutes.pointsPage,
+    },
+    {
+      'icon': Obx(() => Text(
+            formatNumber(
+                user.infoModel.value?.valueOrg.shopBalance.toString() ?? '0'),
+            style: style,
+          )),
+      'title': '消费金',
+      'page': AppRoutes.pointsPage,
+    },
+    {
+      'icon': Obx(() => Text(
+            formatNumber(
+                user.infoModel.value?.valueOrg.bttBalance.toString() ?? '0'),
+            style: style,
+          )),
+      'title': 'BTT',
+      'page': AppRoutes.pointsPage,
+    },
+  ];
   @override
   Widget build(BuildContext context) {
+    final nextGrade = user.infoModel.value!.nextGrade;
+    final rate = double.parse(nextGrade.rate.replaceAll('%', '')) / 100;
+    final currentProgress = rate * nextGrade.nextNum;
     return VisibilityDetector(
-      key: const Key('key'), // 固定 key
-      onVisibilityChanged: (info) {
+      key: const Key('Key'), // 固定 key
+      onVisibilityChanged: (info) async {
         if (info.visibleFraction > 0.5) {
           user.getGrade();
-          user.getInfo();
         }
       },
       child: Scaffold(
@@ -35,107 +136,97 @@ class WorkPage extends StatelessWidget {
             ),
           ),
           child: SafeArea(
-            child: EasyRefresh(
-              onRefresh: () async {
-                await user.getGrade();
-                await user.getInfo();
-              },
-              child: ListView(
-                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                children: [
-                  Obx(
-                    () => GestureDetector(
-                      onTap: () {
-                        Get.toNamed(AppRoutes.infoPage);
-                      },
+            child: Obx(
+              () => EasyRefresh(
+                onRefresh: user.getGrade,
+                child: ListView(
+                  children: [
+                    GestureDetector(
+                      onTap: () => Get.toNamed(AppRoutes.infoPage),
                       behavior: HitTestBehavior.translucent,
                       child: Container(
-                        padding:
-                            EdgeInsets.symmetric(vertical: 12.h), // 可选添加内边距
+                        padding: EdgeInsets.fromLTRB(15.h, 15.h, 0, 15.h),
                         child: Row(
                           children: [
-                            ClipOval(
-                              child: Image.network(
-                                user.userModel.value!.avatar,
-                                width: 60.w,
-                                height: 60.h,
-                                fit: BoxFit.cover,
-                              ),
+                            CircleAvatar(
+                              radius: 30.w,
+                              backgroundColor: Colors.transparent,
+                              backgroundImage:
+                                  NetworkImage(user.userModel.value!.avatar),
                             ),
-                            SizedBox(width: 12.w),
+                            SizedBox(width: 15.w),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    user.infoModel.value!.org.title,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 20,
-                                      color: Color(0xff333333),
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        user.infoModel.value!.org.title,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 20.w,
+                                          color: Color(0xff333333),
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      Spacer(),
+                                      InkWell(
+                                        onTap: () =>
+                                            Get.toNamed(AppRoutes.btTaskPage),
+                                        child: Image.asset(
+                                          'assets/images/mine_sign.png',
+                                          width: 81.w,
+                                        ),
+                                      )
+                                    ],
                                   ),
                                   SizedBox(height: 4.h),
                                   if (user.userModel.value!.idAuthStatus == 1)
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            copy(user
-                                                .userModel.value!.referralCode);
-                                          },
-                                          child: Container(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 8.w, vertical: 2.h),
-                                            decoration: BoxDecoration(
-                                              color: Color(0xffffffff),
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              boxShadow: [
-                                                BoxShadow(
-                                                  color: Colors.grey
-                                                      .withOpacity(0.1),
-                                                  spreadRadius: 3,
-                                                  blurRadius: 7,
-                                                  offset: Offset(0, 3),
-                                                ),
-                                              ],
+                                    GestureDetector(
+                                      onTap: () => copy(
+                                          user.userModel.value!.referralCode),
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 8.w, vertical: 2.h),
+                                        decoration: BoxDecoration(
+                                          color: Color(0xffffffff),
+                                          borderRadius:
+                                              BorderRadius.circular(12.r),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color:
+                                                  Colors.grey.withOpacity(0.1),
+                                              spreadRadius: 3,
+                                              blurRadius: 7,
+                                              offset: Offset(0, 3),
                                             ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Text(
-                                                  'invitationCode'.trArgs([
-                                                    user.userModel.value
-                                                            ?.referralCode ??
-                                                        ""
-                                                  ]),
-                                                  style: TextStyle(
-                                                    color: Color(0xff666666),
-                                                    fontSize: 12,
-                                                  ),
-                                                ),
-                                                SizedBox(width: 4.w),
-                                                Icon(
-                                                  Icons.copy,
-                                                  size: 12,
-                                                  color: Color(0xff666666),
-                                                )
-                                              ],
-                                            ),
-                                          ),
+                                          ],
                                         ),
-                                      ],
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              '邀请码：${user.userModel.value?.referralCode ?? ""}',
+                                              style: TextStyle(
+                                                color: Color(0xff666666),
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                            SizedBox(width: 4.w),
+                                            Icon(
+                                              Icons.copy,
+                                              size: 12.w,
+                                              color: Color(0xff666666),
+                                            )
+                                          ],
+                                        ),
+                                      ),
                                     )
                                   else
                                     GestureDetector(
-                                      onTap: () {
-                                        Get.toNamed(AppRoutes.authPage);
-                                      },
+                                      onTap: () =>
+                                          Get.toNamed(AppRoutes.authPage),
                                       child: Container(
                                         padding: EdgeInsets.symmetric(
                                             horizontal: 8.w),
@@ -148,10 +239,10 @@ class WorkPage extends StatelessWidget {
                                               BorderRadius.circular(12),
                                         ),
                                         child: Text(
-                                          'notVerified'.tr,
+                                          '未认证',
                                           style: TextStyle(
                                             color: Color(0xff666666),
-                                            fontSize: 12,
+                                            fontSize: 12.w,
                                           ),
                                         ),
                                       ),
@@ -159,315 +250,229 @@ class WorkPage extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            Image.asset(
-                              'assets/images/icons/mine_right.png',
-                              width: 14.w,
-                            ),
                           ],
                         ),
                       ),
                     ),
-                  ),
-                  Obx(
-                    () => Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage(
-                            'assets/images/work_${user.infoModel.value?.gradeInfo.grade}.png',
+                    SizedBox(height: 10.h),
+                    GestureDetector(
+                      onTap: () async {
+                        if (user.userModel.value?.idAuthStatus == 0) {
+                          authDialog();
+                        } else {
+                          user.gradeIndex.value = 0;
+                          await user.getGradeData();
+                          await user.changeGrade(user.swiperData[0].uuid);
+                          Get.toNamed(AppRoutes.vipGradePage);
+                        }
+                      },
+                      behavior: HitTestBehavior.translucent,
+                      child: AspectRatio(
+                        aspectRatio: 345 / 76,
+                        child: Container(
+                          margin: EdgeInsets.symmetric(horizontal: 15.w),
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(
+                                'assets/images/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+                              ),
+                              fit: BoxFit.fill,
+                            ),
                           ),
-                          fit: BoxFit.cover,
+                          child: Row(
+                            children: [
+                              SizedBox(width: 85.w),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(height: 15.h),
+                                    Text(
+                                      '会员等级越高，奖励越多哦',
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          '我的等级 ',
+                                          style: TextStyle(color: Colors.white),
+                                        ),
+                                        Image.asset(
+                                          'assets/images/icons/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+                                          height: 11.h,
+                                        ),
+                                        Container(
+                                          margin: EdgeInsets.symmetric(
+                                              horizontal: 8.w),
+                                          width: 60.w,
+                                          height: 1.5.h,
+                                          child: LinearProgressIndicator(
+                                            value: double.parse(user.infoModel
+                                                    .value!.nextGrade.rate
+                                                    .replaceAll('%', '')) /
+                                                100,
+                                            backgroundColor: Colors.grey,
+                                            valueColor:
+                                                AlwaysStoppedAnimation<Color>(
+                                              Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                        Text(
+                                          '${formatNumber(currentProgress.toString())}/${formatNumber(nextGrade.nextNum.toString())}',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12.w),
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
+                    ),
+                    Transform.translate(
+                      offset: Offset(0, -24.h),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 15.w),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(15.r),
+                          ),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Color(0xffEDF1F8),
+                              Color(0xfff5f5f5),
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Color(0x30666666),
+                              blurRadius: 3.r,
+                              spreadRadius: 1.r,
+                              offset: Offset(0, -3.r),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          children: [
+                            SizedBox(height: 10.h),
+                            menuGrid(title: '我的权益', list: rightsList),
+                            menuGrid(title: '会员详情', list: vipList),
+                            menuGrid(list: systemList),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget menuGrid({
+    String? title,
+    required List<Map<String, dynamic>> list,
+  }) {
+    return Container(
+      margin: EdgeInsets.only(top: 10.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (title != null)
+            Container(
+              padding: EdgeInsets.fromLTRB(15, 15, 0, 0),
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 14.w,
+                  color: Color(0xff1E242E),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          GridView.count(
+            crossAxisCount: rightsList == list ? 3 : 4,
+            childAspectRatio: rightsList == list ? 2 : 1.2,
+            padding: EdgeInsets.symmetric(vertical: 8.h),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            children: List.generate(list.length, (index) {
+              final item = list[index];
+
+              return InkWell(
+                onTap: () {
+                  if (title != null &&
+                      user.userModel.value?.idAuthStatus == 0) {
+                    authDialog();
+                    return;
+                  }
+                  switch (item['title']) {
+                    case '官网':
+                      launchUrl(Uri.parse('https://app.bosshome.cn/'));
+                      break;
+                    case '常见问题':
+                      launchUrl(Uri.parse(
+                          'https://oxmqoq88f0.feishu.cn/docx/U5X7dskLEo4LYWxwb4wcYGTon7e?from=from_copylink'));
+                      break;
+                    default:
+                      user.index.value = index;
+                      Get.toNamed(item['page']);
+                  }
+                },
+                child: Row(
+                  children: [
+                    if (index != 0 && rightsList == list)
+                      Container(
+                        width: .1.w,
+                        height: 28.h,
+                        color: Color(0xff666666),
+                      ),
+                    Expanded(
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          GestureDetector(
-                            onTap: () async {
-                              if (user.userModel.value?.idAuthStatus == 0) {
-                                authDialog();
-                              } else {
-                                user.gradeIndex.value = 0;
-                                await user.getGradeData('PERSONAL');
-                                await user.changeGrade(user.swiperData[0].uuid,
-                                    user.infoModel.value!.orgUuid);
-                                Get.toNamed(AppRoutes.vipGradePage);
-                              }
-                            },
-                            behavior: HitTestBehavior.translucent,
-                            child: Column(
-                              children: [
-                                SizedBox(height: 35.h),
-                                SizedBox(
-                                  height: 75.h,
-                                  child: Row(
-                                    children: [
-                                      gradeColumn(
-                                        formatNumber(user
-                                                .infoModel.value?.contribute
-                                                .toString() ??
-                                            '0'),
-                                        'contributionValue'.tr,
-                                        user.infoModel.value?.gradeInfo.grade ??
-                                            'V0',
-                                      ),
-                                      gradeColumn(
-                                        formatNumber(user.infoModel.value
-                                                ?.communityPledge
-                                                .toString() ??
-                                            '0'),
-                                        'communityFrozenBtb'.tr,
-                                        user.infoModel.value?.gradeInfo.grade ??
-                                            'V0',
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                          if (rightsList == list)
+                            Container(
+                              padding: EdgeInsets.only(bottom: 4.h),
+                              child: item['icon'],
+                            )
+                          else
+                            Image.asset(
+                              'assets/images/icons/${item['icon']}.png',
+                              width: 37.w,
+                            ),
+                          Text(
+                            item['title'],
+                            style: TextStyle(
+                              fontSize: 12.w,
+                              color: Color(
+                                  vipList == list ? 0xff1E242E : 0x801E242E),
                             ),
                           ),
-                          SizedBox(
-                            height: 71.h,
-                            child: Row(
-                              children: [
-                                contributeColumn(
-                                  user.infoModel.value?.invite.toString() ??
-                                      '0',
-                                  'myShares'.tr,
-                                  onTap: () {
-                                    if (user.userModel.value?.idAuthStatus ==
-                                        0) {
-                                      authDialog();
-                                    } else {
-                                      Get.toNamed(
-                                          AppRoutes.inviteCommissionsPage);
-                                    }
-                                  },
-                                ),
-                                contributeColumn(
-                                  formatNumber(
-                                      user.infoModel.value?.pledge.toString() ??
-                                          '0'),
-                                  'frozenPoints'.tr,
-                                  onTap: () {
-                                    if (user.userModel.value?.idAuthStatus ==
-                                        0) {
-                                      authDialog();
-                                    } else {
-                                      user.index.value = 1;
-                                      Get.toNamed(AppRoutes.productsPage);
-                                    }
-                                  },
-                                ),
-                                contributeColumn(
-                                  formatNumber(
-                                      user.infoModel.value?.expend.toString() ??
-                                          '0'),
-                                  'consumptionPoints'.tr,
-                                  onTap: () {
-                                    user.index.value = 1;
-                                    Get.toNamed(AppRoutes.pointsRecordPage);
-                                  },
-                                ),
-                              ],
-                            ),
-                          )
                         ],
                       ),
                     ),
-                  ),
-                  SizedBox(height: 12.w),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(8.r)),
-                    ),
-                    child: Column(
-                      children: [
-                        settingsColumn(
-                          'assets/images/icons/mine_invite.png',
-                          'inviteFriends'.tr,
-                          'inviteMoreEarnMore'.tr,
-                          onTap: () {
-                            if (user.userModel.value?.idAuthStatus == 0) {
-                              authDialog();
-                            } else {
-                              Get.toNamed(AppRoutes.inviteFriendPage);
-                            }
-                          },
-                        ),
-                        const DividerLine(),
-                        settingsColumn(
-                          'assets/images/icons/mine_task.png',
-                          'btbTask'.tr,
-                          'freeBtb'.tr,
-                          onTap: () {
-                            if (user.userModel.value?.idAuthStatus == 0) {
-                              authDialog();
-                            } else {
-                              Get.toNamed(AppRoutes.btTaskPage);
-                            }
-                          },
-                        ),
-                        const DividerLine(),
-                        settingsColumn(
-                          'assets/images/icons/mine_setting.png',
-                          'settings'.tr,
-                          '',
-                          onTap: () {
-                            Get.toNamed(AppRoutes.settingsPage);
-                          },
-                        ),
-                        const DividerLine(),
-                        settingsColumn(
-                          'assets/images/icons/mine_web.png',
-                          'officialWebsite'.tr,
-                          '',
-                          onTap: () async {
-                            await launchUrl(
-                                Uri.parse('https://app.bosshome.cn/'));
-                          },
-                        ),
-                        const DividerLine(),
-                        settingsColumn(
-                          'assets/images/icons/mine_feedback.png',
-                          'feedback'.tr,
-                          '',
-                          onTap: () {
-                            Get.toNamed(AppRoutes.feedbackPage);
-                          },
-                        ),
-                        const DividerLine(),
-                        settingsColumn(
-                          'assets/images/icons/mine_customer.png',
-                          'contactCustomerService'.tr,
-                          '',
-                          onTap: () {
-                            Get.toNamed(AppRoutes.customerPage);
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 12.h),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget gradeColumn(String topText, String bottomText, String status) {
-    Color topTextColor;
-    Color bottomTextColor;
-
-    switch (status) {
-      case "V0":
-        topTextColor = Color(0xff363A3E);
-        bottomTextColor = Color(0xff646D77);
-        break;
-      case "V1":
-        topTextColor = Color(0xff1D3B5C);
-        bottomTextColor = Color(0xff5C7692);
-        break;
-      case "V2":
-        topTextColor = Color(0xff7E3E1B);
-        bottomTextColor = Color(0xff7E3E1B);
-        break;
-      case "V3":
-        topTextColor = Color(0xff4F3706);
-        bottomTextColor = Color(0xff7B5F28);
-        break;
-      case "V4":
-        topTextColor = Color(0xffFFFFFF);
-        bottomTextColor = Color(0xffB4B8D4);
-        break;
-      case "V5":
-        topTextColor = Color(0xff18104C);
-        bottomTextColor = Color(0xff635E88);
-        break;
-      case "V6":
-        topTextColor = Color(0xffFFF0D0);
-        bottomTextColor = Color(0xffF9DFC2);
-        break;
-      default:
-        topTextColor = Color(0xffffffff);
-        bottomTextColor = Color(0xffffffff);
-    }
-    return Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            topText,
-            style: TextStyle(
-                color: topTextColor, fontWeight: FontWeight.w500, fontSize: 16),
-          ),
-          SizedBox(height: 4.h),
-          Text(
-            bottomText,
-            style: TextStyle(color: bottomTextColor),
+                  ],
+                ),
+              );
+            }),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget contributeColumn(String topText, String bottomText,
-      {required VoidCallback onTap}) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.translucent,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              topText,
-              style: TextStyle(
-                color: Color(0xff333333),
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: 4.w),
-            Text(
-              bottomText,
-              style: TextStyle(color: Color(0xff666666), fontSize: 12),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget settingsColumn(String leading, String title, String subtitle,
-      {required VoidCallback onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.translucent,
-      child: Container(
-        padding: EdgeInsets.all(16.w),
-        child: Row(
-          children: [
-            Image.asset(leading, width: 20.w),
-            SizedBox(width: 10.w),
-            Text(
-              title,
-              style: TextStyle(color: Color(0xff333333), fontSize: 14.w),
-            ),
-            Spacer(),
-            Text(
-              subtitle,
-              style: TextStyle(color: Color(0xff666666), fontSize: 12.w),
-            ),
-            SizedBox(width: 4.w),
-            Image.asset(
-              'assets/images/icons/mine_right.png',
-              width: 14.w,
-            ),
-          ],
-        ),
       ),
     );
   }

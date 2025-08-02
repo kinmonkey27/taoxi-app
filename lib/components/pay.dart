@@ -1,8 +1,8 @@
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/BTB/module/points_bao/points_bao_logic.dart';
-import 'package:boss_im/pages/BTB/module/points_trade/points_trade_logic.dart';
-import 'package:boss_im/pages/work/module/products/products_logic.dart';
+import 'package:boss_im/pages/work/rights/points_bao/points_bao_logic.dart';
+import 'package:boss_im/pages/work/rights/points_trade/points_trade_logic.dart';
+import 'package:boss_im/pages/work/products/products_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';

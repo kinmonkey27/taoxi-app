@@ -1,6 +1,6 @@
 import 'package:boss_im/pages/boss/boss_logic.dart';
+import 'package:boss_im/pages/business/business_page.dart';
 import 'package:boss_im/pages/discovery/discovery_page.dart';
-import 'package:boss_im/pages/BTB/points_page.dart';
 import 'package:boss_im/pages/boss/boss_page.dart';
 import 'package:boss_im/pages/work/work_page.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +29,7 @@ class HomePage extends StatelessWidget {
           'icon': 'assets/images/icons/tabBar_BTB.png',
           'activeIcon': 'assets/images/icons/tabBar_BTB_change.png',
           'label': 'points'.tr,
-          'page': PointsPage(),
+          'page': BusinessPage(),
           'badgeCount': 0,
         },
         {

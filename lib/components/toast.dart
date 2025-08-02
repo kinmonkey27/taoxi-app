@@ -7,8 +7,8 @@ class ToastTitle {
     if (message == null || message.isEmpty) return;
     BotToast.showText(
       text: message,
-      textStyle: const TextStyle(fontSize: 14, color: Colors.white),
-      align: Alignment.center,
+      textStyle: TextStyle(fontSize: 14.w, color: Colors.white),
+      // align: Alignment.center,
     );
   }
 

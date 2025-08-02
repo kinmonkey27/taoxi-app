@@ -50,7 +50,7 @@ android {
     android.applicationVariants.all {
         variant ->
             variant.outputs.all {
-                outputFileName = "BOSS.喜信_${versionName}.apk"
+                outputFileName = "BOSS喜信_${versionName}.apk"
             }
     }
 }

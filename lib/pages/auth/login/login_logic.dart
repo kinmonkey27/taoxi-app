@@ -1,13 +1,12 @@
+import 'package:boss_im/api/auth.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:boss_im/components/toast.dart';
-import 'package:boss_im/pages/home/home_logic.dart';
 import 'package:flutter/material.dart';
 import 'dart:io';
-import '../../../../api/auth.dart';
 
 class LoginLogic extends GetxController {
   final loginKey = GlobalKey<FormState>();
@@ -26,6 +25,7 @@ class LoginLogic extends GetxController {
   }
 
   Future<void> login() async {
+    FocusScope.of(Get.context!).unfocus();
     if (loginKey.currentState!.validate()) {
       if (!isChecked.value) {
         return ToastTitle.showToast('pleaseAgreeToTerms'.tr);
@@ -41,7 +41,6 @@ class LoginLogic extends GetxController {
         SpUtil.putBool('loginState', true);
         // 跳转到主页
         AppNavigator.startMain();
-        Get.put(HomeLogic());
         // 保存或清除手机号
         if (isRemember.value) {
           SpUtil.putString('phone', phone.value);
@@ -49,7 +48,7 @@ class LoginLogic extends GetxController {
           SpUtil.remove('phone');
         }
       } catch (e) {
-        BotToast.showText(text: "登录失败: $e");
+        print(e);
       } finally {
         BotToast.closeAllLoading();
       }

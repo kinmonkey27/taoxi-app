@@ -41,16 +41,22 @@ class AliveInfoModel {
 class AliveBalanceModel {
   final dynamic balance;
   final dynamic aliveNum;
+  final dynamic shopNum;
+  final dynamic bttNum;
 
   AliveBalanceModel({
     required this.balance,
     required this.aliveNum,
+    required this.shopNum,
+    required this.bttNum,
   });
 
   factory AliveBalanceModel.fromJson(Map<String, dynamic> json) {
     return AliveBalanceModel(
       balance: json['balance'],
       aliveNum: json['alive_num'],
+      shopNum: json['shop_num'],
+      bttNum: json['btt_num'],
     );
   }
 }

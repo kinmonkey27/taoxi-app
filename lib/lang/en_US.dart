@@ -48,7 +48,7 @@ const Map<String, String> en_US = {
   "pendingSettlement": "Pending Settlement",
   "available": "Available",
   "transferBetween": "Transfer",
-  "btbReceiveCode": "BTB Receive Code",
+  "btbReceiveCode": "Payment code",
   "balanceChangeRecord": "Balance Change Record",
   "all": "All",
   "transferSubmittedInfo":
@@ -69,7 +69,7 @@ const Map<String, String> en_US = {
   "fee": "Fee",
   "amountToPay": "Amount to Pay",
   "confirmPayment": "Confirm Payment",
-  "btbQrCode": "BTB QR Code",
+  "btbQrCode": "BTB Payment code",
   "paymentAccount": "Payment Account",
   "copy": "Copy",
   "btbTaskCenter": "BTB Task Center",

@@ -98,6 +98,8 @@ class OrgValueModel {
   final int uuid;
   final int orgUuid;
   final String balance;
+  final String bttBalance;
+  final String shopBalance;
   final String freeze;
   final int status;
   final String comment;
@@ -112,6 +114,8 @@ class OrgValueModel {
     required this.uuid,
     required this.orgUuid,
     required this.balance,
+    required this.bttBalance,
+    required this.shopBalance,
     required this.freeze,
     required this.status,
     required this.comment,
@@ -128,6 +132,8 @@ class OrgValueModel {
       uuid: json['uuid'],
       orgUuid: json['org_uuid'],
       balance: json['balance'],
+      bttBalance: json['btt_balance'],
+      shopBalance: json['shop_balance'],
       freeze: json['freeze'],
       status: json['status'],
       comment: json['comment'],
@@ -252,34 +258,37 @@ class OrgInfoModel {
   final EquivalentOrgModel equivalentOrg;
   final TargetModel nextContribution;
   final TargetModel nextPledge;
+  final TargetModel nextGrade;
 
-  OrgInfoModel(
-      {required this.uuid,
-      required this.orgUuid,
-      required this.gradeUuid,
-      required this.contribute,
-      required this.invite,
-      required this.communityInvite,
-      required this.pledge,
-      required this.communityPledge,
-      required this.expend,
-      required this.income,
-      required this.createdAt,
-      required this.updatedAt,
-      required this.gradeInfo,
-      required this.gradeNextNum,
-      required this.gradeComeIn,
-      required this.todayComeIn,
-      required this.isCombinedFounder,
-      required this.isCombinedCelebrity,
-      required this.orgNum,
-      required this.equivalentComeIn,
-      required this.nextTitle,
-      required this.org,
-      required this.valueOrg,
-      required this.nextContribution,
-      required this.nextPledge,
-      required this.equivalentOrg});
+  OrgInfoModel({
+    required this.uuid,
+    required this.orgUuid,
+    required this.gradeUuid,
+    required this.contribute,
+    required this.invite,
+    required this.communityInvite,
+    required this.pledge,
+    required this.communityPledge,
+    required this.expend,
+    required this.income,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.gradeInfo,
+    required this.gradeNextNum,
+    required this.gradeComeIn,
+    required this.todayComeIn,
+    required this.isCombinedFounder,
+    required this.isCombinedCelebrity,
+    required this.orgNum,
+    required this.equivalentComeIn,
+    required this.nextTitle,
+    required this.org,
+    required this.valueOrg,
+    required this.nextContribution,
+    required this.nextPledge,
+    required this.nextGrade,
+    required this.equivalentOrg,
+  });
 
   factory OrgInfoModel.fromJson(Map<String, dynamic> json) {
     return OrgInfoModel(
@@ -309,6 +318,7 @@ class OrgInfoModel {
       valueOrg: OrgValueModel.fromJson(json['value_org']),
       nextContribution: TargetModel.fromJson(json['nextContribution']),
       nextPledge: TargetModel.fromJson(json['nextPledge']),
+      nextGrade: TargetModel.fromJson(json['nextGrade']),
     );
   }
 }

@@ -1,18 +1,31 @@
 import 'package:boss_im/components/scan_page.dart';
-import 'package:boss_im/pages/BTB/module/points_bao/points_bao_binding.dart';
-import 'package:boss_im/pages/BTB/module/points_bao/points_bao_trade_page.dart';
-import 'package:boss_im/pages/BTB/module/points_payment_page.dart';
-import 'package:boss_im/pages/BTB/module/points_record_page.dart';
-import 'package:boss_im/pages/BTB/module/points_bao/points_rights_page.dart';
-import 'package:boss_im/pages/BTB/module/points_trade/points_trade_binding.dart';
+import 'package:boss_im/pages/settings/account/account_page.dart';
+import 'package:boss_im/pages/work/license/license_page.dart';
+import 'package:boss_im/pages/work/rights/points_bao/points_bao_binding.dart';
+import 'package:boss_im/pages/work/rights/points_bao/points_bao_trade_page.dart';
+import 'package:boss_im/pages/work/rights/points_binding.dart';
+import 'package:boss_im/pages/work/rights/points_consume/points_consume_binding.dart';
+import 'package:boss_im/pages/work/rights/points_consume/points_consume_page.dart';
+import 'package:boss_im/pages/work/rights/points_trade/points_payment_page.dart';
+import 'package:boss_im/pages/work/rights/points_bao/points_rights_page.dart';
+import 'package:boss_im/pages/work/rights/points_trade/points_trade_binding.dart';
+import 'package:boss_im/pages/work/rights/points_page.dart';
+import 'package:boss_im/pages/work/rights/points_trade/points_trade_page.dart';
 import 'package:boss_im/pages/auth/login/login_binding.dart';
 import 'package:boss_im/pages/auth/register/register_binding.dart';
 import 'package:boss_im/pages/boss/bulletin_detail_page.dart';
 import 'package:boss_im/pages/boss/boss_page.dart';
+import 'package:boss_im/pages/work/work_page.dart';
 import 'package:boss_im/pages/auth/register/register_page.dart';
 import 'package:boss_im/pages/auth/login/login_page.dart';
-import 'package:boss_im/pages/BTB/points_page.dart';
-import 'package:boss_im/pages/BTB/module/points_trade/points_trade_page.dart';
+import 'package:boss_im/pages/business/business_page.dart';
+import 'package:boss_im/pages/business/module/business_amount_page.dart';
+import 'package:boss_im/pages/business/module/business_apply_page.dart';
+import 'package:boss_im/pages/business/module/business_detail_page.dart';
+import 'package:boss_im/pages/business/module/business_mine_page.dart';
+import 'package:boss_im/pages/business/module/business_pay_page.dart';
+import 'package:boss_im/pages/business/module/business_result_page.dart';
+import 'package:boss_im/pages/business/module/business_settlement_page.dart';
 import 'package:boss_im/pages/discovery/partner/partner_page.dart';
 import 'package:boss_im/pages/discovery/partner/partner_binding.dart';
 import 'package:boss_im/pages/discovery/partner/create_success_page.dart';
@@ -34,41 +47,42 @@ import 'package:boss_im/pages/home/home_view.dart';
 import 'package:boss_im/pages/splash/ad_view.dart';
 import 'package:boss_im/pages/splash/splash_binding.dart';
 import 'package:boss_im/pages/splash/splash_view.dart';
-import 'package:boss_im/pages/work/module/BT_task/BT_task_binding.dart';
-import 'package:boss_im/pages/work/module/BT_task/BT_task_page.dart';
-import 'package:boss_im/pages/work/module/customer/customer_page.dart';
-import 'package:boss_im/pages/work/module/feedback/feedback_page.dart';
-import 'package:boss_im/pages/work/module/grade/contribution_page.dart';
-import 'package:boss_im/pages/work/module/info/info_binding.dart';
-import 'package:boss_im/pages/work/module/invite_commissions/invite_commissions_page.dart';
-import 'package:boss_im/pages/work/module/invite_commissions/invite_commissions_binding.dart';
-import 'package:boss_im/pages/work/module/grade/vip_grade_page.dart';
-import 'package:boss_im/pages/work/module/info/module/auth_page.dart';
-import 'package:boss_im/pages/work/module/info/module/avatar_page.dart';
-import 'package:boss_im/pages/work/module/info/module/mycode_page.dart';
-import 'package:boss_im/pages/work/module/info/module/nickname_page.dart';
-import 'package:boss_im/pages/work/module/info/info_page.dart';
-import 'package:boss_im/pages/work/module/invite_friend/invite_friend_page.dart';
 import 'package:boss_im/pages/discovery/discovery_page.dart';
-import 'package:boss_im/pages/work/module/products/module/market_detail_page.dart';
-import 'package:boss_im/pages/work/module/products/module/products_detail_page.dart';
-import 'package:boss_im/pages/work/module/products/products_binding.dart';
-import 'package:boss_im/pages/work/module/products/products_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/logoff/logoff_binding.dart';
-import 'package:boss_im/pages/work/module/settings/module/pay_settings/get_pay_code_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/logoff/logoff_detail_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/logoff/logoff_account_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/language_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/pay_settings/pay_password_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/pay_settings/pay_settings_binding.dart';
-import 'package:boss_im/pages/work/module/settings/module/pay_settings_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_binding.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_detail_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/protocol/protocol_page.dart';
-import 'package:boss_im/pages/work/module/settings/module/web/web_view_binding.dart';
-import 'package:boss_im/pages/work/module/settings/module/web/web_view_page.dart';
-import 'package:boss_im/pages/work/module/settings/settings_page.dart';
-import 'package:boss_im/pages/work/work_page.dart';
+
+import 'package:boss_im/pages/work/BT_task/BT_task_binding.dart';
+import 'package:boss_im/pages/work/BT_task/BT_task_page.dart';
+import 'package:boss_im/pages/work/customer/customer_page.dart';
+import 'package:boss_im/pages/work/feedback/feedback_page.dart';
+import 'package:boss_im/pages/work/grade/contribution_page.dart';
+import 'package:boss_im/pages/settings/info/info_binding.dart';
+import 'package:boss_im/pages/work/invite_commissions/invite_commissions_page.dart';
+import 'package:boss_im/pages/work/invite_commissions/invite_commissions_binding.dart';
+import 'package:boss_im/pages/work/grade/vip_grade_page.dart';
+import 'package:boss_im/pages/settings/info/module/auth_page.dart';
+import 'package:boss_im/pages/settings/info/module/avatar_page.dart';
+import 'package:boss_im/pages/settings/info/module/mycode_page.dart';
+import 'package:boss_im/pages/settings/info/module/nickname_page.dart';
+import 'package:boss_im/pages/settings/info/info_page.dart';
+import 'package:boss_im/pages/work/invite_friend/invite_friend_page.dart';
+import 'package:boss_im/pages/work/products/module/market_detail_page.dart';
+import 'package:boss_im/pages/work/products/module/products_detail_page.dart';
+import 'package:boss_im/pages/work/products/products_binding.dart';
+import 'package:boss_im/pages/work/products/products_page.dart';
+import 'package:boss_im/pages/settings/logoff/logoff_binding.dart';
+import 'package:boss_im/pages/settings/pay_settings/pay_password/get_pay_code_page.dart';
+import 'package:boss_im/pages/settings/logoff/logoff_detail_page.dart';
+import 'package:boss_im/pages/settings/logoff/logoff_account_page.dart';
+import 'package:boss_im/pages/settings/language/language_page.dart';
+import 'package:boss_im/pages/settings/pay_settings/pay_password/pay_password_page.dart';
+import 'package:boss_im/pages/settings/pay_settings/pay_settings_binding.dart';
+import 'package:boss_im/pages/settings/pay_settings/pay_settings_page.dart';
+import 'package:boss_im/pages/settings/protocol/protocol_binding.dart';
+import 'package:boss_im/pages/settings/protocol/protocol_detail_page.dart';
+import 'package:boss_im/pages/settings/protocol/protocol_page.dart';
+import 'package:boss_im/pages/settings/version/version_page.dart';
+import 'package:boss_im/pages/settings/web/web_view_binding.dart';
+import 'package:boss_im/pages/settings/web/web_view_page.dart';
+import 'package:boss_im/pages/settings/settings_page.dart';
 import 'package:get/get.dart';
 part 'app_routes.dart';
 
@@ -119,8 +133,8 @@ class AppPages {
       page: () => BossPage(),
     ),
     _pageBuilder(
-      name: AppRoutes.BTBPage,
-      page: () => PointsPage(),
+      name: AppRoutes.businessPage,
+      page: () => BusinessPage(),
     ),
     _pageBuilder(
       name: AppRoutes.discoveryPage,
@@ -139,6 +153,39 @@ class AppPages {
       page: () => PointsPaymentPage(),
     ),
     _pageBuilder(
+      name: AppRoutes.businessDetailPage,
+      page: () => BusinessDetailPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.businessSettlementPage,
+      page: () => BusinessSettlementPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.businessMinePage,
+      page: () => BusinessMinePage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.businessResultPage,
+      page: () => BusinessResultPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.businessApplyPage,
+      page: () => BusinessApplyPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.businessAmountPage,
+      page: () => BusinessAmountPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.businessPayPage,
+      page: () => BusinessPayPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.pointsPage,
+      page: () => PointsPage(),
+      binding: PointsBinding(),
+    ),
+    _pageBuilder(
       name: AppRoutes.pointsTradePage,
       page: () => const PointsTradePage(),
       binding: PointsTradeBinding(),
@@ -149,12 +196,13 @@ class AppPages {
       binding: PointsBaoBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.pointsRecordPage,
-      page: () => PointsRecordPage(),
-    ),
-    _pageBuilder(
       name: AppRoutes.pointsBaoTradePage,
       page: () => const PointsBaoTradePage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.pointsConsumePage,
+      page: () => const PointsConsumePage(),
+      binding: PointsConsumeBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.authPage,
@@ -178,6 +226,11 @@ class AppPages {
       page: () => NicknamePage(),
     ),
     _pageBuilder(
+      name: AppRoutes.accountPage,
+      page: () => AccountPage(),
+      binding: InfoBinding(),
+    ),
+    _pageBuilder(
       name: AppRoutes.languagePage,
       page: () => LanguagePage(),
     ),
@@ -196,8 +249,20 @@ class AppPages {
       binding: WebViewBinding(),
     ),
     _pageBuilder(
+      name: AppRoutes.customerPage,
+      page: () => const CustomerPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.licensePage,
+      page: () => const LicensePage(),
+    ),
+    _pageBuilder(
       name: AppRoutes.paySettingsPage,
       page: () => PaySettingsPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.versionPage,
+      page: () => VersionPage(),
     ),
     _pageBuilder(
       name: AppRoutes.getPayCodePage,

@@ -16,13 +16,23 @@ abstract class AppRoutes {
   /// home页
   static const bulletinDetailPage = '/bulletin_detail_page';
 
+  /// business
+  static const businessPage = '/business_page';
+  static const businessDetailPage = '/business_detail_page';
+  static const businessApplyPage = '/business_apply_page';
+  static const businessSettlementPage = '/business_settlement_page';
+  static const businessMinePage = '/business_mine_page';
+  static const businessResultPage = '/business_result_page';
+  static const businessAmountPage = '/business_amount_page';
+  static const businessPayPage = '/business_pay_page';
+
   /// fortune页
   static const pointsPage = '/points_page';
   static const pointsPaymentPage = '/points_payment_page';
   static const pointsTradePage = '/points_trade_page';
-  static const pointsRecordPage = '/points_record_page';
   static const pointsRightsPage = '/points_rights_page';
   static const pointsBaoTradePage = '/points_bao_trade_page';
+  static const pointsConsumePage = '/points_consume_page';
 
   /// discovery页
   static const partnerPage = '/partner_page';
@@ -39,9 +49,10 @@ abstract class AppRoutes {
   static const postDetailPage = '/post_detail_page';
 
   /// mine页
-  static const scan = '/scan_page';
   static const feedbackPage = '/feedback_page';
   static const customerPage = '/customer_page';
+  static const licensePage = '/license_page';
+  static const scan = '/scan_page';
 
   static const productsPage = '/products_page';
   static const productsDetailPage = '/products_detail_page';
@@ -62,6 +73,7 @@ abstract class AppRoutes {
   static const infoPage = '/info_page';
   static const avatarPage = '/avatar_page';
   static const nicknamePage = '/nickname_page';
+  static const accountPage = '/account_page';
 
   /// settings页
   static const languagePage = '/language_page';
@@ -73,6 +85,7 @@ abstract class AppRoutes {
   static const getPayCodePage = '/get_pay_code_page';
   static const logoffAccountPage = '/logoff_account_page';
   static const logoffDetailPage = '/logoff_detail_page';
+  static const versionPage = '/version_page';
 }
 
 extension RoutesExtension on String {

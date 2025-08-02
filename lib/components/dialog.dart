@@ -1,6 +1,213 @@
+import 'package:boss_im/pages/home/home_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'dart:io';
+import 'package:boss_im/components/button.dart';
+import 'package:boss_im/routes/app_pages.dart';
+import 'package:boss_im/utils/public.dart';
+import 'package:boss_im/routes/app_navigator.dart';
+import 'package:flutter/services.dart';
+import 'package:sp_util/sp_util.dart';
+import 'package:boss_im/components/permissions.dart';
+
+class Dialog {
+  static void checkNavigate() async {
+    final hasAgreed = SpUtil.getBool('agree', defValue: false);
+
+    if (Platform.isAndroid) {
+      if (hasAgreed == true) {
+        _navigateBasedOnLoginState();
+      } else {
+        showAgreeDialog();
+      }
+    } else {
+      _navigateBasedOnLoginState();
+    }
+  }
+
+  static void _navigateBasedOnLoginState() {
+    var loginState = SpUtil.getBool('loginState');
+    if (loginState == true) {
+      AppNavigator.startMain(); // 已登录 → 主页
+      // Get.toNamed(AppRoutes.ad);
+    } else {
+      AppNavigator.startLogin(); // 未登录 → 登录页
+    }
+  }
+
+  static void showAgreeDialog() {
+    Get.dialog(
+      AlertDialog(
+        title: const Center(child: Text('欢迎使用BOSS喜信')),
+        content: RichText(
+          text: TextSpan(
+            style: const TextStyle(
+                color: Color(0xff7F828A), fontSize: 16, height: 1.5),
+            children: [
+              const TextSpan(text: '我们非常重视对个人信息的保护，请仔细阅读'),
+              buildProtocolLink('《用户协议》', 'user_agreet'),
+              const TextSpan(text: '和'),
+              buildProtocolLink('《隐私协议》', 'policy'),
+              const TextSpan(
+                  text:
+                      '全部条款。\n\n为了您更好的体验功能，需要您提供必要授权。点击“同意”视为您已同意上述协议的全部内容。\n\n如您不同意提供必要授权，很遗憾，您将无法使用BOSS。'),
+            ],
+          ),
+        ),
+        actions: <Widget>[
+          FilledButton(
+            onPressed: () async {
+              Get.back();
+              SpUtil.putBool('agree', true);
+              bool granted = await Permissions.notification();
+              if (granted) {
+                AppNavigator.startLogin();
+              } else {
+                AppNavigator.startLogin();
+              }
+            },
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xff2455FF),
+              minimumSize: Size(double.infinity, 40),
+            ),
+            child: const Text('同意', style: TextStyle(fontSize: 16)),
+          ),
+          Center(
+            child: TextButton(
+              onPressed: () => SystemNavigator.pop(),
+              child: const Text('不同意',
+                  style: TextStyle(color: Color(0xff333333), fontSize: 16)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static void businessDialog() async {
+    await Get.dialog(
+      AlertDialog(
+        contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/images/business_CREATED.png',
+              width: 64.w,
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              '待平台审核',
+              style: TextStyle(
+                color: Color(0xff1E242E),
+                fontSize: 18.w,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(height: 10.h),
+            Text(
+              '您的入驻申请已提交，待平台审核，审核通过后将在平台展示，审核不通过系统将自动退还您的BTB',
+              style: TextStyle(
+                color: Color(0xff333333),
+                fontSize: 15.w,
+              ),
+            ),
+            SizedBox(height: 23.h),
+            AuthButton(
+              text: '查看申请',
+              onPressed: () {
+                Get.back();
+                Get.toNamed(AppRoutes.businessMinePage);
+              },
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  static void consumeDialog(BTB, consume) async {
+    await Get.dialog(
+      AlertDialog(
+        contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/images/business_CREATED.png',
+              width: 64.w,
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              '兑换成功',
+              style: TextStyle(
+                color: Color(0xff1E242E),
+                fontSize: 18.w,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(height: 10.h),
+            Text(
+              '${BTB}BTB已兑换为$consume 个消费金，请尽快消费～',
+              style: TextStyle(
+                color: Color(0xff333333),
+                fontSize: 15.w,
+              ),
+            ),
+            SizedBox(height: 23.h),
+            Row(
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: Container(
+                      alignment: Alignment.center,
+                      height: 40.h,
+                      decoration: BoxDecoration(
+                        color: Color(0x101E242E),
+                        borderRadius: BorderRadius.circular(6.r),
+                      ),
+                      child: Text(
+                        '继续兑换',
+                        style: TextStyle(
+                          fontSize: 14.w,
+                          color: Color(0xff1E242E),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: AuthButton(
+                    height: 40.h,
+                    fontSize: 14.w,
+                    borderRadius: 6.r,
+                    text: '去消费',
+                    onPressed: () {
+                      Get.until(
+                          (route) => route.settings.name == AppRoutes.home);
+                      Get.find<HomeLogic>().switchTab(1);
+                    },
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class CustomDialog extends StatelessWidget {
   const CustomDialog({

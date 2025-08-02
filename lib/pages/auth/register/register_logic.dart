@@ -167,6 +167,8 @@ class RegisterLogic extends GetxController {
   }
 
   Future<void> confirm() async {
+    FocusScope.of(Get.context!).unfocus();
+
     if (registerKey.currentState!.validate()) {
       try {
         if (!isChecked.value) {

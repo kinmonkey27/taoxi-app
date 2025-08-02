@@ -1,4 +1,4 @@
-import 'package:boss_im/components/agreeDialog.dart';
+import 'package:boss_im/components/dialog.dart';
 import 'package:get/get.dart';
 
 class SplashLogic extends GetxController {
@@ -10,6 +10,6 @@ class SplashLogic extends GetxController {
 
   void next() async {
     await Future.delayed(const Duration(milliseconds: 100));
-    AgreementDialog.checkNavigate();
+    Dialog.checkNavigate();
   }
 }

@@ -2,6 +2,24 @@ import '../utils/access_request.dart';
 
 final AccessRequest apiService = AccessRequest();
 
+///BTT兑换消费金
+Future getChangeBTT(Map<String, dynamic> data) async {
+  final response = await apiService.post('btt/changeBtt', data: data);
+  return response!.data;
+}
+
+///BTT交易记录
+Future getBTTRecordList(Map<String, dynamic> data) async {
+  final response = await apiService.get('btt/change', data: data);
+  return response!.data;
+}
+
+///消费金交易记录
+Future getConsumeRecordList(Map<String, dynamic> data) async {
+  final response = await apiService.get('shop/balance/change', data: data);
+  return response!.data;
+}
+
 ///算力包列表
 Future getBTPriceInfo(Map<String, dynamic> data) async {
   final response = await apiService.get('value/state/list', data: data);

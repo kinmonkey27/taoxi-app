@@ -53,6 +53,50 @@ class PointChangeModel {
   }
 }
 
+class RightsModel {
+  final dynamic orgUuid;
+  final dynamic balanceChange;
+  // final dynamic freezeChange;
+  final dynamic changeType;
+  final dynamic changeMorphUuid;
+  // final dynamic balanceBefore;
+  // final dynamic freezeBefore;
+  final dynamic doTimestamp;
+  final dynamic createdAt;
+  final dynamic updatedAt;
+  final dynamic id;
+
+  RightsModel({
+    required this.orgUuid,
+    required this.balanceChange,
+    // required this.freezeChange,
+    required this.changeType,
+    required this.changeMorphUuid,
+    // required this.balanceBefore,
+    // required this.freezeBefore,
+    required this.doTimestamp,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.id,
+  });
+
+  factory RightsModel.fromJson(Map<String, dynamic> json) {
+    return RightsModel(
+      orgUuid: json['org_uuid'] as int,
+      balanceChange: json['balance_change'] as String,
+      // freezeChange: json['freeze_change'] as num,
+      changeType: json['change_type'] as String,
+      changeMorphUuid: json['change_morph_uuid'] as int,
+      // balanceBefore: (json['balance_before'] as num?)?.toDouble() ?? 0.0,
+      // freezeBefore: (json['freeze_before'] as num?)?.toDouble() ?? 0.0,
+      doTimestamp: json['do_timestamp'] as int,
+      createdAt: json['created_at'] as String,
+      updatedAt: json['updated_at'] as String,
+      id: json['id'] as String,
+    );
+  }
+}
+
 class BTRateModel {
   final dynamic bt;
   final String usd;

@@ -34,22 +34,10 @@ class UserLogic extends GetxController {
     }
   }
 
-  ///个人企业详情
-  Future<void> getGrade() async {
-    try {
-      final data = await getUserGrade();
-      infoModel.value = OrgInfoModel.fromJson(data);
-      // print('对了');
-    } catch (e) {
-      // print('错了');
-      print(e);
-    }
-  }
-
   ///企业等级列表
-  Future<void> getGradeData(String orgType) async {
+  Future<void> getGradeData() async {
     try {
-      final List<dynamic> data = await getGradeList({'type': orgType});
+      final List<dynamic> data = await getGradeList({'type': 'PERSONAL'});
       swiperData.value = data
           .map((item) => GradeModel.fromJson(item))
           .where((item) => item.uuid >= infoModel.value!.gradeUuid)
@@ -59,13 +47,25 @@ class UserLogic extends GetxController {
     }
   }
 
+  ///个人企业详情
+  Future<void> getGrade() async {
+    try {
+      final data = await getUserGrade();
+      infoModel.value = OrgInfoModel.fromJson(data);
+    } catch (e) {
+      print('错了');
+      print(e);
+    }
+  }
+
   ///切换等级详情
-  Future<void> changeGrade(gradeUuid, orgUuid) async {
+  Future<void> changeGrade(gradeUuid) async {
     try {
       final data = await getGradeInfo({
         'grade_uuid': gradeUuid,
-        'org_uuid': orgUuid,
+        'org_uuid': infoModel.value!.orgUuid,
       });
+      print(data);
       gradeInfoModel.value = GradeInfoModel.fromJson(data);
     } catch (e) {
       print(e);
