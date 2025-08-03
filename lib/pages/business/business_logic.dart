@@ -1,23 +1,25 @@
-import 'dart:io';
+import 'package:boss_im/components/list.dart';
+import 'package:boss_im/models/partner.dart';
+import 'package:boss_im/routes/app_pages.dart';
+import 'package:get/get.dart';
 import 'package:boss_im/api/alive.dart';
 import 'package:boss_im/api/business.dart';
-import 'package:boss_im/api/common.dart';
 import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/models/alive.dart';
 import 'package:boss_im/models/business.dart';
-import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class BusinessLogic extends GetxController {
+  late final BaseListLogic<BusinessModel> baseLogic;
+  int page = 1;
+  int size = 10;
+  var isLoading = true.obs;
   final finishKey = GlobalKey<FormState>();
   var amount = TextEditingController().obs;
   final aliveBalanceModel = Rx<AliveBalanceModel?>(null);
-  var list = <BusinessModel>[].obs;
+  // var list = <BusinessModel>[].obs;
   var mineList = <BusinessModel>[].obs;
   final businessModel = Rx<BusinessModel?>(null);
   final settlementModel = Rx<SettlementModel?>(null);
@@ -35,9 +37,7 @@ class BusinessLogic extends GetxController {
   var intro = ''.obs;
   var thumb = ''.obs;
   var imageList = <String>[].obs;
-  var isLoading = false.obs;
-  var page = 1;
-  var size = 10;
+
   var payType = 'ali'.obs;
   final List<Map<String, dynamic>> payList = [
     {
@@ -54,32 +54,22 @@ class BusinessLogic extends GetxController {
 
   @override
   void onInit() {
-    getList();
+    baseLogic = BaseListLogic<BusinessModel>(fetchData: getList);
+    baseLogic.onRefresh();
     super.onInit();
   }
 
-  Future<void> getList({bool isRefresh = false}) async {
-    if (isRefresh) page = 1;
-    try {
-      final Map<String, dynamic> params = {
-        'page': page,
-        'size': size,
-        'lng': 123,
-        'lat': 456,
-      };
-      final response = await getBusinessList(params);
-      final List<dynamic> data = response['list'];
-      final List<BusinessModel> newData =
-          data.map((item) => BusinessModel.fromJson(item)).toList();
-      if (isRefresh) {
-        list.value = newData;
-      } else {
-        list.addAll(newData);
-      }
-      page++;
-    } catch (e) {
-      print("Error loading data: $e");
-    }
+  Future<List<BusinessModel>> getList(int page, int size) async {
+    final Map<String, dynamic> params = {
+      'page': page,
+      'size': size,
+      'lng': 123,
+      'lat': 456,
+    };
+
+    final response = await getBusinessList(params);
+    final List<dynamic> data = response['list'];
+    return data.map((item) => BusinessModel.fromJson(item)).toList();
   }
 
   Future<void> getMineList() async {
@@ -89,10 +79,6 @@ class BusinessLogic extends GetxController {
     } catch (e) {
       print("Error loading data: $e");
     }
-  }
-
-  refreshData() {
-    getList(isRefresh: true);
   }
 
   Future<void> getInfo() async {

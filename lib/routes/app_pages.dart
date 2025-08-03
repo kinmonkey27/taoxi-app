@@ -32,7 +32,6 @@ import 'package:boss_im/pages/business/module/business_settlement_page.dart';
 import 'package:boss_im/pages/discovery/partner/partner_page.dart';
 import 'package:boss_im/pages/discovery/partner/partner_binding.dart';
 import 'package:boss_im/pages/discovery/partner/create_success_page.dart';
-import 'package:boss_im/pages/discovery/partner/my_circle_page.dart';
 import 'package:boss_im/pages/discovery/partner/partner_create_page.dart';
 import 'package:boss_im/pages/discovery/events/events_detail_page.dart';
 import 'package:boss_im/pages/discovery/events/events_page.dart';
@@ -310,10 +309,6 @@ class AppPages {
     _pageBuilder(
       name: AppRoutes.createSuccessPage,
       page: () => CreateSuccessPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.myCirclePage,
-      page: () => const MyCirclePage(),
     ),
     _pageBuilder(
       name: AppRoutes.postPage,

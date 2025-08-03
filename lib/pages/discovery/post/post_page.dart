@@ -1,12 +1,12 @@
 import 'package:boss_im/pages/discovery/post/post_logic.dart';
 import 'package:flutter/material.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:html/parser.dart' show parse;
 import 'package:get/get.dart';
+import 'package:boss_im/components/list.dart'; // ✅ 导入 RefreshList
 
 class PostPage extends StatelessWidget {
-  final post = Get.find<PostLogic>();
+  final logic = Get.find<PostLogic>();
 
   PostPage({super.key});
 
@@ -21,20 +21,22 @@ class PostPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('post'.tr),
       ),
-      body: Obx(
-        () => EasyRefresh(
-          onRefresh: post.refreshData,
-          onLoad: post.getList,
+      body: Obx(() {
+        final list = logic.baseLogic.list;
+        return RefreshList(
+          controller: logic.baseLogic.refreshController,
+          onRefresh: logic.baseLogic.onRefresh,
+          onLoading: logic.baseLogic.onLoading,
           child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
-            itemCount: post.data.length,
+            itemCount: list.length,
             separatorBuilder: (context, index) => SizedBox(height: 10.h),
             itemBuilder: (BuildContext context, int index) {
-              final item = post.data[index];
+              final item = list[index];
               return GestureDetector(
                 onTap: () async {
-                  post.id.value = item.uuid;
-                  await post.getInfo();
+                  logic.id.value = item.uuid;
+                  await logic.getInfo();
                 },
                 behavior: HitTestBehavior.translucent,
                 child: Container(
@@ -120,8 +122,8 @@ class PostPage extends StatelessWidget {
               );
             },
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

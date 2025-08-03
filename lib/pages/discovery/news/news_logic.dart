@@ -1,37 +1,26 @@
 import 'package:boss_im/api/news.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/models/news.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class NewsLogic extends GetxController {
-  var data = <NewsModel>[].obs;
+  late final BaseListLogic<NewsModel> baseLogic;
   final newsModel = Rx<NewsModel?>(null);
   int page = 1;
   int size = 10;
   var id = 0.obs;
-
   @override
   void onInit() {
+    baseLogic = BaseListLogic<NewsModel>(fetchData: getList);
+    baseLogic.onRefresh();
     super.onInit();
-    getList();
   }
 
-  Future<void> getList({bool isRefresh = false}) async {
-    if (isRefresh) page = 1;
-    try {
-      final List<dynamic> response =
-          await getNewsList({'page': page, 'size': size});
-      final List<NewsModel> newData =
-          response.map((item) => NewsModel.fromJson(item)).toList();
-      if (isRefresh) {
-        data.value = newData;
-      } else {
-        data.addAll(newData);
-      }
-      page++;
-    } catch (e) {
-      print(e);
-    }
+  Future<List<NewsModel>> getList(int page, int size) async {
+    final Map<String, dynamic> params = {'page': page, 'size': size};
+    final List<dynamic> response = await getNewsList(params);
+    return response.map((item) => NewsModel.fromJson(item)).toList();
   }
 
   Future<void> getInfo() async {
@@ -51,9 +40,5 @@ class NewsLogic extends GetxController {
     } catch (e) {
       print(e);
     }
-  }
-
-  refreshData() {
-    getList(isRefresh: true);
   }
 }

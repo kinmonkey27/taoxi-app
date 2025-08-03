@@ -37,7 +37,6 @@ abstract class AppRoutes {
   /// discovery页
   static const partnerPage = '/partner_page';
   static const partnerCreatePage = '/partner_create_page';
-  static const myCirclePage = '/my_circle_page';
   static const createSuccessPage = '/create_success_page';
 
   static const materialsPage = '/materials_page';

@@ -1,12 +1,12 @@
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/pages/discovery/news/news_logic.dart';
 import 'package:flutter/material.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NewsPage extends StatelessWidget {
-  final news = Get.find<NewsLogic>();
+  final logic = Get.find<NewsLogic>();
 
   NewsPage({super.key});
 
@@ -16,20 +16,22 @@ class NewsPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('news'.tr),
       ),
-      body: EasyRefresh(
-        onRefresh: news.refreshData,
-        onLoad: news.getList,
-        child: Obx(
-          () => ListView.separated(
+      body: Obx(() {
+        final list = logic.baseLogic.list;
+        return RefreshList(
+          controller: logic.baseLogic.refreshController,
+          onRefresh: logic.baseLogic.onRefresh,
+          onLoading: logic.baseLogic.onLoading,
+          child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
             separatorBuilder: (context, index) => SizedBox(height: 10.h),
-            itemCount: news.data.length,
+            itemCount: list.length,
             itemBuilder: (context, index) {
-              final item = news.data[index];
+              final item = list[index];
               return GestureDetector(
                 onTap: () async {
-                  news.id.value = item.uuid;
-                  await news.getInfo();
+                  logic.id.value = item.uuid;
+                  await logic.getInfo();
                 },
                 behavior: HitTestBehavior.translucent,
                 child: Container(
@@ -98,8 +100,8 @@ class NewsPage extends StatelessWidget {
               );
             },
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:boss_im/api/commission.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/components/null_page.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/models/contribute.dart';
@@ -72,39 +73,21 @@ class Content extends StatefulWidget {
 }
 
 class _ContentState extends State<Content> {
-  List<ContributeModel> data = [];
+  late final BaseListLogic<ContributeModel> baseLogic;
   int page = 1;
   int size = 10;
-  Future<void> getList({bool isRefresh = false}) async {
-    try {
-      if (isRefresh) page = 1;
-      final List<dynamic> response = await getContributeList({
-        'page': page,
-        'size': size,
-      });
-      final List<ContributeModel> newData =
-          response.map((item) => ContributeModel.fromJson(item)).toList();
-      setState(() {
-        if (isRefresh) {
-          data = newData;
-        } else {
-          data.addAll(newData);
-        }
-        page++;
-      });
-    } catch (e) {
-      print(e);
-    }
-  }
 
-  Future<void> onRefresh() async {
-    await getList(isRefresh: true);
+  Future<List<ContributeModel>> getList(int page, int size) async {
+    final Map<String, dynamic> params = {'page': page, 'size': size};
+    final List<dynamic> response = await getContributeList(params);
+    return response.map((item) => ContributeModel.fromJson(item)).toList();
   }
 
   @override
   void initState() {
+    baseLogic = BaseListLogic<ContributeModel>(fetchData: getList);
+    baseLogic.onRefresh();
     super.initState();
-    getList();
   }
 
   @override
@@ -144,92 +127,93 @@ class _ContentState extends State<Content> {
           SizedBox(height: 12.h),
           Divider(thickness: .5, height: 0, color: Color(0xffdfdfdf)),
           Expanded(
-            child: EasyRefresh(
-              onRefresh: onRefresh,
-              onLoad: getList,
-              footer: ClassicFooter(position: IndicatorPosition.locator),
-              child: data.isEmpty
-                  ? const NullPage()
-                  : ListView.separated(
-                      shrinkWrap: true,
-                      itemCount: data.length,
-                      separatorBuilder: (context, index) => Divider(
-                        thickness: .5,
-                        height: 0,
-                        color: Color(0xffdfdfdf),
-                      ),
-                      itemBuilder: (BuildContext context, int index) {
-                        final item = data[index];
-                        return Container(
-                          padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+            child: Obx(() {
+              final list = baseLogic.list;
+              return RefreshList(
+                controller: baseLogic.refreshController,
+                onRefresh: baseLogic.onRefresh,
+                onLoading: baseLogic.onLoading,
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: list.length,
+                  separatorBuilder: (context, index) => Divider(
+                    thickness: .5,
+                    height: 0,
+                    color: Color(0xffdfdfdf),
+                  ),
+                  itemBuilder: (BuildContext context, int index) {
+                    final item = list[index];
+                    return Container(
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
                             children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    'todayStats'.tr,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xff333333),
-                                    ),
-                                  ),
-                                  Spacer(),
-                                  Text(
-                                    item.total,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xff333333),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 4.h),
                               Text(
-                                item.date,
+                                'todayStats'.tr,
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xff999999),
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xff333333),
                                 ),
                               ),
-                              SizedBox(height: 8.h),
-                              Container(
-                                padding: EdgeInsets.all(8.h),
-                                decoration: BoxDecoration(
-                                  color: Color(0xfff7f7f7),
-                                  borderRadius: BorderRadius.circular(8),
+                              Spacer(),
+                              Text(
+                                item.total,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xff333333),
                                 ),
-                                child: Column(
-                                  children: [
-                                    buildRow(
-                                      'communityEffectiveInviter'.tr,
-                                      '+${item.invite}',
-                                      TextStyle(color: Color(0xff21D111)),
-                                    ),
-                                    SizedBox(height: 4.h),
-                                    buildRow(
-                                      'frozenBtb'.tr,
-                                      '+${item.pledge}',
-                                      TextStyle(color: Color(0xff21D111)),
-                                    ),
-                                    SizedBox(height: 4.h),
-                                    buildRow(
-                                      'consumeBtb'.tr,
-                                      '-${item.pay}',
-                                      TextStyle(color: Color(0xffFF2323)),
-                                    ),
-                                  ],
-                                ),
-                              )
+                              ),
                             ],
                           ),
-                        );
-                      },
-                    ),
-            ),
-          )
+                          SizedBox(height: 4.h),
+                          Text(
+                            item.date,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xff999999),
+                            ),
+                          ),
+                          SizedBox(height: 8.h),
+                          Container(
+                            padding: EdgeInsets.all(8.h),
+                            decoration: BoxDecoration(
+                              color: Color(0xfff7f7f7),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Column(
+                              children: [
+                                buildRow(
+                                  'communityEffectiveInviter'.tr,
+                                  '+${item.invite}',
+                                  TextStyle(color: Color(0xff21D111)),
+                                ),
+                                SizedBox(height: 4.h),
+                                buildRow(
+                                  'frozenBtb'.tr,
+                                  '+${item.pledge}',
+                                  TextStyle(color: Color(0xff21D111)),
+                                ),
+                                SizedBox(height: 4.h),
+                                buildRow(
+                                  'consumeBtb'.tr,
+                                  '-${item.pay}',
+                                  TextStyle(color: Color(0xffFF2323)),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              );
+            }),
+          ),
         ],
       ),
     );

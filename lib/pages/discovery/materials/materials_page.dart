@@ -1,8 +1,8 @@
+import 'package:boss_im/components/list.dart';
+
 import 'materials_logic.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:flutter/material.dart';
-import 'package:boss_im/components/null_page.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
@@ -17,7 +17,7 @@ class MaterialsPage extends StatefulWidget {
 }
 
 class MaterialsPageState extends State<MaterialsPage> {
-  final materials = Get.find<MaterialsLogic>();
+  final logic = Get.find<MaterialsLogic>();
 
   void showMediaViewer(
       BuildContext context, int initialIndex, List<String> mediaUrls) {
@@ -38,152 +38,139 @@ class MaterialsPageState extends State<MaterialsPage> {
       appBar: AppBar(
         title: Text('materials'.tr),
       ),
-      body: EasyRefresh(
-        onRefresh: materials.refreshData,
-        onLoad: materials.getList,
-        footer: const ClassicFooter(position: IndicatorPosition.locator),
-        child: Obx(
-          () => Stack(
-            children: [
-              if (materials.list.isEmpty) const NullPage(),
-              Obx(
-                () => ListView.separated(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-                  itemCount: materials.list.length,
-                  separatorBuilder: (context, index) => SizedBox(height: 10.h),
-                  itemBuilder: (BuildContext context, int index) {
-                    final item = materials.list[index];
-                    return Container(
-                      decoration: BoxDecoration(
-                        color: Color(0xffffffff),
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 10.w, vertical: 12.h),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(16.w),
-                                child: Image.asset('assets/images/logo.png',
-                                    width: 32.w),
-                              ),
-                              SizedBox(width: 4.w),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'bossChina'.tr,
-                                    style: TextStyle(
-                                      fontSize: 14.w,
-                                      color: Color(0xff333333),
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Text(
-                                    item.createdAt,
-                                    style: TextStyle(
-                                        fontSize: 12.w,
-                                        color: Color(0xff999999)),
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: 8.h),
-                              Text(
-                                item.content,
-                                style: TextStyle(fontSize: 14.w),
-                              ),
-                              if (item.video.isNotEmpty)
-                                GridView.count(
-                                  padding: EdgeInsets.symmetric(vertical: 8.h),
-                                  crossAxisCount: 3,
-                                  crossAxisSpacing: 8,
-                                  mainAxisSpacing: 8,
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  children: item.video.map((i) {
-                                    final index = item.video.indexOf(i);
-                                    bool isVideo = i.endsWith('.mp4');
-                                    return GestureDetector(
-                                      onTap: () => showMediaViewer(
-                                          context, index, item.video),
-                                      child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(6.r),
-                                        child: isVideo
-                                            ? Container(
-                                                width: 150.w,
-                                                height: 150.h,
-                                                color: Color(0xff000000),
-                                                child: Icon(
-                                                  Icons.play_arrow,
-                                                  color: Color(0xffffffff),
-                                                ),
-                                              )
-                                            : Image.network(
-                                                i,
-                                                width: 150.w,
-                                                height: 150.h,
-                                                fit: BoxFit.cover,
-                                              ),
-                                      ),
-                                    );
-                                  }).toList(),
-                                ),
-                              GestureDetector(
-                                onTap: () async {
-                                  await copy(item.content);
-                                  if (item.video.isNotEmpty) {
-                                    await materials.downloadFiles(item.video);
-                                  }
-                                },
-                                child: Container(
-                                  height: 36.h,
-                                  margin: EdgeInsets.only(top: 8.h),
-                                  decoration: BoxDecoration(
-                                    color: Color(0xffF3F3F3),
-                                    borderRadius: BorderRadius.circular(18.w),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const Icon(
-                                        Icons.content_copy,
-                                        size: 12,
-                                        color: Color(0xff1E242E),
-                                      ),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        'copyTextAndSave'.tr,
-                                        style: TextStyle(
-                                            color: Color(0xff1E242E),
-                                            fontSize: 12),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    );
-                  },
+      body: Obx(() {
+        final list = logic.baseLogic.list;
+        return RefreshList(
+          controller: logic.baseLogic.refreshController,
+          onRefresh: logic.baseLogic.onRefresh,
+          onLoading: logic.baseLogic.onLoading,
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+            itemCount: list.length,
+            separatorBuilder: (context, index) => SizedBox(height: 10.h),
+            itemBuilder: (BuildContext context, int index) {
+              final item = list[index];
+              return Container(
+                decoration: BoxDecoration(
+                  color: Color(0xffffffff),
+                  borderRadius: BorderRadius.circular(10.r),
                 ),
-              ),
-              if (materials.loading.value)
-                const Center(child: CircularProgressIndicator())
-            ],
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16.w),
+                          child: Image.asset('assets/images/logo.png',
+                              width: 32.w),
+                        ),
+                        SizedBox(width: 4.w),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'bossChina'.tr,
+                              style: TextStyle(
+                                fontSize: 14.w,
+                                color: Color(0xff333333),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              item.createdAt,
+                              style: TextStyle(
+                                  fontSize: 12.w, color: Color(0xff999999)),
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 8.h),
+                        Text(
+                          item.content,
+                          style: TextStyle(fontSize: 14.w),
+                        ),
+                        if (item.video.isNotEmpty)
+                          GridView.count(
+                            padding: EdgeInsets.symmetric(vertical: 8.h),
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 8,
+                            mainAxisSpacing: 8,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            children: item.video.map((i) {
+                              final index = item.video.indexOf(i);
+                              bool isVideo = i.endsWith('.mp4');
+                              return GestureDetector(
+                                onTap: () =>
+                                    showMediaViewer(context, index, item.video),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(6.r),
+                                  child: isVideo
+                                      ? Container(
+                                          width: 150.w,
+                                          height: 150.h,
+                                          color: Color(0xff000000),
+                                          child: Icon(
+                                            Icons.play_arrow,
+                                            color: Color(0xffffffff),
+                                          ),
+                                        )
+                                      : Image.network(
+                                          i,
+                                          width: 150.w,
+                                          height: 150.h,
+                                          fit: BoxFit.cover,
+                                        ),
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        GestureDetector(
+                          onTap: () async {
+                            await copy(item.content);
+                            if (item.video.isNotEmpty) {
+                              await logic.downloadFiles(item.video);
+                            }
+                          },
+                          child: Container(
+                            height: 36.h,
+                            margin: EdgeInsets.only(top: 8.h),
+                            decoration: BoxDecoration(
+                              color: Color(0xffF3F3F3),
+                              borderRadius: BorderRadius.circular(18.w),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Icon(
+                                  Icons.content_copy,
+                                  size: 12,
+                                  color: Color(0xff1E242E),
+                                ),
+                                SizedBox(width: 4.w),
+                                Text(
+                                  'copyTextAndSave'.tr,
+                                  style: TextStyle(
+                                      color: Color(0xff1E242E), fontSize: 12),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

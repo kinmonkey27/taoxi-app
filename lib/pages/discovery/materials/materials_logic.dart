@@ -1,4 +1,5 @@
 import 'package:boss_im/api/partner.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/models/partner.dart';
 import 'package:get/get.dart';
@@ -8,41 +9,22 @@ import 'dart:io';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 
 class MaterialsLogic extends GetxController {
-  var list = <PartnerMaterialModel>[].obs;
+  late final BaseListLogic<PartnerMaterialModel> baseLogic;
   int page = 1;
   int size = 10;
   var loading = false.obs;
   var downloadProgress = 0.0.obs; // 初始化进度为 0%
   @override
   void onInit() {
+    baseLogic = BaseListLogic<PartnerMaterialModel>(fetchData: getList);
+    baseLogic.onRefresh();
     super.onInit();
-    getList();
   }
 
-  Future<void> getList({bool isRefresh = false}) async {
-    if (isRefresh) page = 1;
-    try {
-      final Map<String, dynamic> params = {
-        'page': page,
-        'size': size,
-      };
-      final List<dynamic> response = await getMaterialList(params);
-
-      final List<PartnerMaterialModel> newData =
-          response.map((item) => PartnerMaterialModel.fromJson(item)).toList();
-      if (isRefresh) {
-        list.value = newData;
-      } else {
-        list.addAll(newData);
-      }
-      page++;
-    } catch (e) {
-      print("Error loading data: $e");
-    }
-  }
-
-  refreshData() {
-    getList(isRefresh: true);
+  Future<List<PartnerMaterialModel>> getList(int page, int size) async {
+    final Map<String, dynamic> params = {'page': page, 'size': size};
+    final List<dynamic> response = await getMaterialList(params);
+    return response.map((item) => PartnerMaterialModel.fromJson(item)).toList();
   }
 
   Future<void> downloadFiles(List<String> urls) async {

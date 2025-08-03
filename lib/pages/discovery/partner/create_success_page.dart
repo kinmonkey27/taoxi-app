@@ -43,9 +43,9 @@ class CreateSuccessPage extends StatelessWidget {
                 onPressed: () async {
                   Get.until(
                       (route) => route.settings.name == AppRoutes.partnerPage);
-                  Get.toNamed(AppRoutes.myCirclePage);
+                  Get.toNamed(AppRoutes.partnerPage);
                   partner.circleType.value = 'self';
-                  await partner.refreshData();
+                  await partner.baseLogic.onRefresh();
                 }),
           ),
           SizedBox(height: 12.h),

@@ -1,12 +1,12 @@
+import 'package:boss_im/components/list.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'events_logic.dart';
 import 'package:flutter/material.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EventsPage extends StatelessWidget {
-  final events = Get.find<EventsLogic>();
+  final logic = Get.find<EventsLogic>();
   EventsPage({super.key});
   @override
   Widget build(BuildContext context) {
@@ -14,19 +14,21 @@ class EventsPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('event'.tr),
       ),
-      body: Obx(
-        () => EasyRefresh(
-          onRefresh: events.refreshData,
-          onLoad: events.getList,
+      body: Obx(() {
+        final list = logic.baseLogic.list;
+        return RefreshList(
+          controller: logic.baseLogic.refreshController,
+          onRefresh: logic.baseLogic.onRefresh,
+          onLoading: logic.baseLogic.onLoading,
           child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
             separatorBuilder: (context, index) => SizedBox(height: 10.h),
-            itemCount: events.list.length,
+            itemCount: list.length,
             itemBuilder: (context, index) {
-              final item = events.list[index];
+              final item = list[index];
               return GestureDetector(
                 onTap: () async {
-                  await events.getInfo(1, item.uuid);
+                  await logic.getInfo(1, item.uuid);
                 },
                 behavior: HitTestBehavior.translucent,
                 child: Container(
@@ -93,8 +95,8 @@ class EventsPage extends StatelessWidget {
               );
             },
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

@@ -1,5 +1,5 @@
+import 'package:boss_im/components/list.dart';
 import 'business_logic.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -29,23 +29,25 @@ class BusinessPage extends StatelessWidget {
               ),
             ];
           },
-          body: Obx(
-            () => EasyRefresh(
-              onRefresh: logic.refreshData,
-              onLoad: logic.getList,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius:
-                      BorderRadius.vertical(top: Radius.circular(15.r)),
-                ),
+          body: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+            ),
+            clipBehavior: Clip.hardEdge,
+            child: Obx(() {
+              final list = logic.baseLogic.list;
+              return RefreshList(
+                controller: logic.baseLogic.refreshController,
+                onRefresh: logic.baseLogic.onRefresh,
+                onLoading: logic.baseLogic.onLoading,
                 child: ListView.separated(
                   padding:
                       EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.h),
-                  itemCount: logic.list.length,
+                  itemCount: list.length,
                   separatorBuilder: (context, index) => SizedBox(height: 15.h),
                   itemBuilder: (context, index) {
-                    final item = logic.list[index];
+                    final item = list[index];
                     return InkWell(
                       onTap: () {
                         logic.id.value = item.uuid;
@@ -138,8 +140,8 @@ class BusinessPage extends StatelessWidget {
                     );
                   },
                 ),
-              ),
-            ),
+              );
+            }),
           ),
         ),
       ),

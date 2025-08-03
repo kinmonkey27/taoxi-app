@@ -11,6 +11,7 @@ class BossLogic extends GetxController {
   int size = 10;
   final unreadTotal = 0.obs;
   var isLoading = true.obs;
+
   @override
   void onInit() {
     baseLogic = BaseListLogic<PartnerModel>(fetchData: getList);
@@ -22,9 +23,8 @@ class BossLogic extends GetxController {
     final Map<String, dynamic> params = {'page': page, 'size': size};
     var response = await getNoticeList(params);
     unreadTotal.value = response['no_read_num'];
-    return (response['list'] as List)
-        .map((item) => PartnerModel.fromJson(item))
-        .toList();
+    final List<dynamic> data = response['list'];
+    return data.map((item) => PartnerModel.fromJson(item)).toList();
   }
 
   Future<void> getDetail(uuid) async {
