@@ -1,0 +1,101 @@
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+
+// 定义获取数据的回调类型
+typedef FetchDataFunction<T> = Future<List<T>> Function(int page, int size);
+
+class BaseListLogic<T> {
+  final RefreshController refreshController =
+      RefreshController(initialRefresh: false);
+  final FetchDataFunction<T> fetchData;
+
+  int page = 1;
+  int size = 10;
+  var list = <T>[].obs;
+
+  BaseListLogic({required this.fetchData});
+
+  // 下拉刷新
+  Future<void> onRefresh() async {
+    try {
+      page = 1;
+      final data = await fetchData(page, size);
+      list.value = data;
+      refreshController.refreshCompleted();
+    } catch (e) {
+      print("Error loading data during refresh: $e");
+      refreshController.refreshFailed();
+    }
+  }
+
+  // 上拉加载更多
+  Future<void> onLoading() async {
+    try {
+      page++;
+      final data = await fetchData(page, size);
+      list.addAll(data);
+      if (data.length == size) {
+        refreshController.loadComplete();
+      } else {
+        refreshController.loadNoData();
+      }
+    } catch (e) {
+      print("Error loading more data: $e");
+      page--;
+      refreshController.loadFailed();
+    }
+  }
+}
+
+class RefreshList extends StatelessWidget {
+  final RefreshController controller;
+  final VoidCallback onRefresh;
+  final VoidCallback onLoading;
+  final Widget child;
+
+  const RefreshList({
+    super.key,
+    required this.controller,
+    required this.onRefresh,
+    required this.onLoading,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SmartRefresher(
+      enablePullDown: true,
+      enablePullUp: true,
+      controller: controller,
+      onRefresh: onRefresh,
+      onLoading: onLoading,
+      header: const WaterDropHeader(
+        complete: Icon(Icons.check, color: Colors.blue),
+        waterDropColor: Colors.blue,
+      ),
+      footer: CustomFooter(
+        builder: (BuildContext context, LoadStatus? mode) {
+          Widget body;
+          if (mode == LoadStatus.idle) {
+            body = const Text("上拉加载更多");
+          } else if (mode == LoadStatus.loading) {
+            body = const CupertinoActivityIndicator();
+          } else if (mode == LoadStatus.failed) {
+            body = const Text("加载失败，点击重试");
+          } else if (mode == LoadStatus.canLoading) {
+            body = const Text("释放加载更多");
+          } else {
+            body = const Text("没有更多数据了");
+          }
+          return SizedBox(
+            height: 55.0,
+            child: Center(child: body),
+          );
+        },
+      ),
+      child: child,
+    );
+  }
+}

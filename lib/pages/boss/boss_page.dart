@@ -1,38 +1,40 @@
 import 'package:boss_im/pages/boss/boss_logic.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:boss_im/components/list.dart'; // ✅ 导入 RefreshList
 
 class BossPage extends StatelessWidget {
-  final user = Get.find<BossLogic>();
   BossPage({super.key});
+
+  final logic = Get.put(BossLogic());
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => Scaffold(
-        appBar: AppBar(
-          title: Text('公告'),
+    return Scaffold(
+      appBar: AppBar(title: Text("公告")),
+      body: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
         ),
-        body: EasyRefresh(
-          onRefresh: user.refreshData,
-          onLoad: user.getList,
-          child: Container(
-            decoration: BoxDecoration(
-              color: Color(0xffffffff),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-            ),
-            clipBehavior: Clip.hardEdge,
-            child: user.isLoading.value && user.list.isEmpty
+        clipBehavior: Clip.hardEdge,
+        child: Obx(() {
+          final list = logic.baseLogic.list;
+          return RefreshList(
+            controller: logic.baseLogic.refreshController,
+            onRefresh: logic.baseLogic.onRefresh,
+            onLoading: logic.baseLogic.onLoading,
+            child: logic.isLoading.value && list.isEmpty
                 ? _buildSkeletonList()
                 : ListView.builder(
                     itemExtent: 64.h,
                     padding: EdgeInsets.symmetric(vertical: 8.h),
-                    itemCount: user.list.length,
+                    itemCount: list.length,
                     itemBuilder: (context, index) {
-                      final item = user.list[index];
+                      final item = list[index];
                       return ListTile(
                         leading: ClipRRect(
                           borderRadius: BorderRadius.circular(6.r),
@@ -62,12 +64,12 @@ class BossPage extends StatelessWidget {
                                 count: 1,
                               )
                             : null,
-                        onTap: () => user.getDetail(item.uuid),
+                        onTap: () => logic.getDetail(item.uuid),
                       );
                     },
                   ),
-          ),
-        ),
+          );
+        }),
       ),
     );
   }
