@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:sp_util/sp_util.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 import 'package:boss_im/api/helper.dart';
@@ -22,7 +23,10 @@ class DownloadLogic extends GetxController {
 
   @override
   void onInit() {
-    versionDialog();
+    var loginState = SpUtil.getBool('loginState');
+    if (loginState == true) {
+      getVersion();
+    }
     super.onInit();
   }
 
@@ -34,7 +38,7 @@ class DownloadLogic extends GetxController {
     versionModel.value = VersionModel.fromJson(data);
   }
 
-  Future<void> versionDialog() async {
+  Future<void> getVersion() async {
     await getPackageInfo();
     if (versionModel.value!.version != version.value) {
       await Get.dialog(

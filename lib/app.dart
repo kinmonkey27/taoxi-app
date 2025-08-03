@@ -1,4 +1,6 @@
+import 'package:boss_im/getX/download_logic.dart';
 import 'package:boss_im/getX/language_logic.dart';
+import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/lang/app_translations.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
@@ -121,6 +123,7 @@ class ChatApp extends StatelessWidget {
 class InitBinding extends Bindings {
   @override
   void dependencies() {
-    // Get.put(LanguageLogic());
+    Get.put(DownloadLogic());
+    Get.put(UserLogic());
   }
 }

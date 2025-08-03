@@ -1,4 +1,6 @@
 import 'package:boss_im/api/auth.dart';
+import 'package:boss_im/getX/download_logic.dart';
+import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
@@ -9,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'dart:io';
 
 class LoginLogic extends GetxController {
+  final user = Get.find<UserLogic>();
+  final logic = Get.find<DownloadLogic>();
   final loginKey = GlobalKey<FormState>();
   var phone = ''.obs;
   var password = ''.obs;
@@ -39,9 +43,10 @@ class LoginLogic extends GetxController {
         });
         await SpUtil.putString('token', data['access_token']);
         SpUtil.putBool('loginState', true);
-        // 跳转到主页
+        user.getInfo();
+        user.getGrade();
+        logic.getVersion();
         AppNavigator.startMain();
-        // 保存或清除手机号
         if (isRemember.value) {
           SpUtil.putString('phone', phone.value);
         } else {
@@ -63,13 +68,5 @@ class LoginLogic extends GetxController {
 
   Future<void> check() async {
     isChecked.value = SpUtil.getBool('isAgreed') ?? false;
-  }
-
-  void logout() {
-    SpUtil.putBool('loginState', false);
-    print('out');
-    print(SpUtil.getBool('loginState'));
-    SpUtil.remove('token');
-    AppNavigator.startLogin();
   }
 }

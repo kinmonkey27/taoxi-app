@@ -8,8 +8,8 @@ import 'package:boss_im/pages/boss/boss_logic.dart';
 class HomeBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put(DownloadLogic());
-    Get.put(UserLogic());
+    // Get.put(DownloadLogic());
+    // Get.put(UserLogic());
     Get.lazyPut(() => HomeLogic());
     Get.lazyPut(() => BossLogic());
     Get.lazyPut(() => BusinessLogic());

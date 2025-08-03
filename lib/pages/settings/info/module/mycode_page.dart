@@ -26,8 +26,11 @@ class MyCodePage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                leading:
-                    Image.network(user.userModel.value!.avatar, width: 40.w),
+                leading: CircleAvatar(
+                  radius: 20.w,
+                  backgroundColor: Colors.transparent,
+                  backgroundImage: NetworkImage(user.userModel.value!.avatar),
+                ),
                 title: Text(
                   user.userModel.value!.nickname,
                   style: TextStyle(fontSize: 17.w, color: Color(0xff1E242E)),

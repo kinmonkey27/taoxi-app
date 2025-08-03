@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class VersionPage extends StatelessWidget {
-  final user = Get.find<DownloadLogic>();
+  final logic = Get.find<DownloadLogic>();
   VersionPage({super.key});
 
   @override
@@ -38,7 +38,7 @@ class VersionPage extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              'V ${user.version.value}',
+              'V ${logic.version.value}',
               style: TextStyle(
                 color: Color(0xff999999),
                 fontSize: 14.w,
@@ -52,10 +52,11 @@ class VersionPage extends StatelessWidget {
                   RowTile(
                     title: '检查新版本',
                     subtitle:
-                        user.version.value == user.versionModel.value!.version
-                            ? 'V ${user.version.value}'
-                            : 'V ${user.versionModel.value!.version}',
-                    img: user.version.value != user.versionModel.value!.version
+                        logic.version.value == logic.versionModel.value!.version
+                            ? 'V ${logic.version.value}'
+                            : 'V ${logic.versionModel.value!.version}',
+                    img: logic.version.value !=
+                            logic.versionModel.value!.version
                         ? Container(
                             alignment: Alignment.center,
                             height: 12.h,
@@ -72,7 +73,7 @@ class VersionPage extends StatelessWidget {
                           )
                         : SizedBox(),
                     onTap: () {
-                      user.versionDialog();
+                      logic.getVersion();
                     },
                   ),
                   const DividerLine(),

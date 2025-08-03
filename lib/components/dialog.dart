@@ -197,12 +197,9 @@ Future<void> consumeDialog() async {
 Future<void> logoutDialog() async {
   final user = Get.find<UserLogic>();
   await showDialog(
-    title: '退出提醒',
+    title: '退出登录',
     content: 'exit'.tr,
-    confirmText: 'logout'.tr,
-    onConfirm: () {
-      user.logout();
-    },
+    onConfirm: user.logout,
   );
 }
 
@@ -216,7 +213,6 @@ Future<void> logoffDialog() async {
     confirmText: 'confirm'.tr,
     onConfirm: () {
       if (user.userModel.value!.idAuthStatus == 1) {
-        Get.back();
         Get.toNamed(AppRoutes.logoffDetailPage);
       } else {
         logic.update();
