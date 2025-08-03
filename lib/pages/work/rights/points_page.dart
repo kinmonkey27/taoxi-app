@@ -1,5 +1,5 @@
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/components/authDialog.dart';
+import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/enum/data.dart';
 import 'points_logic.dart';

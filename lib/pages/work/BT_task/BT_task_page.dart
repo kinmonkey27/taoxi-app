@@ -1,5 +1,5 @@
-import 'package:boss_im/components/authDialog.dart';
 import 'package:boss_im/components/button.dart';
+import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/pages/work/BT_task/BT_task_logic.dart';
 import 'package:easy_refresh/easy_refresh.dart';

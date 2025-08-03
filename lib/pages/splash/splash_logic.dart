@@ -10,6 +10,6 @@ class SplashLogic extends GetxController {
 
   void next() async {
     await Future.delayed(const Duration(milliseconds: 100));
-    Dialog.checkNavigate();
+    checkNavigate();
   }
 }

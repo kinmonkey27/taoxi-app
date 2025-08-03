@@ -1,6 +1,5 @@
 import 'package:boss_im/api/BT.dart';
 import 'package:boss_im/api/alive.dart';
-import 'package:boss_im/components/authDialog.dart';
 import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/models/alive.dart';
@@ -34,7 +33,7 @@ class PointsConsumeLogic extends GetxController {
     if (amount.value.text.isEmpty) return ToastTitle.showToast('数值不能为空');
     try {
       await getChangeBTT({'num': amount.value.text});
-      Dialog.consumeDialog(amount.value.text, consume.value);
+      consumeDialog(amount.value.text, consume.value);
       amount.value.text = '';
       consume.value = '0';
     } catch (e) {

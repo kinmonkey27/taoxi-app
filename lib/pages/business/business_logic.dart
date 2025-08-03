@@ -184,7 +184,7 @@ class BusinessLogic extends GetxController {
     try {
       await businessApply(params);
       Get.back();
-      Dialog.businessDialog();
+      businessDialog();
     } catch (e) {
       print(e);
     }

@@ -1,4 +1,4 @@
-import 'package:boss_im/components/authDialog.dart';
+import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
