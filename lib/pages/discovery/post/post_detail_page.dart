@@ -1,26 +1,13 @@
-import 'package:boss_im/models/post.dart';
 import 'package:boss_im/pages/discovery/post/post_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-import 'package:photo_view/photo_view.dart';
-import 'package:photo_view/photo_view_gallery.dart';
 import 'package:get/get.dart';
 
 class PostDetailPage extends StatelessWidget {
   final post = Get.find<PostLogic>();
 
   PostDetailPage({super.key});
-  void showPhotoViewer(
-      BuildContext context, int initialIndex, List<MediaModel> galleryItems) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => PhotoViewerPage(
-            initialIndex: initialIndex, galleryItems: galleryItems),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,8 +66,9 @@ class PostDetailPage extends StatelessWidget {
                         (index) {
                           final item = post.postModel.value!.medias[index];
                           return GestureDetector(
-                            onTap: () => showPhotoViewer(
-                                context, index, post.postModel.value!.medias),
+                            onTap: () {
+                              // Get.to(() => ImageView(url: post.postModel.value!.medias, index: index));
+                            },
                             child: Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(6.r),
@@ -124,73 +112,6 @@ class PostDetailPage extends StatelessWidget {
                     const SizedBox(height: 12),
                   ],
                 )),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class PhotoViewerPage extends StatelessWidget {
-  final int initialIndex;
-  final List<MediaModel> galleryItems;
-
-  const PhotoViewerPage({
-    super.key,
-    required this.initialIndex,
-    required this.galleryItems,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black, // 设置背景颜色为黑色
-      body: GestureDetector(
-        onTap: () {
-          Navigator.pop(context); // 点击背景关闭图片查看器
-        },
-        child: Stack(
-          children: <Widget>[
-            GestureDetector(
-              onTap: () {
-                Navigator.pop(context); // 点击背景关闭图片查看器
-              },
-              child: Container(
-                color: Colors.black.withOpacity(0.5), // 添加半透明遮罩层
-              ),
-            ),
-            Center(
-              child: PhotoViewGallery.builder(
-                scrollPhysics: const BouncingScrollPhysics(),
-                builder: (BuildContext context, int index) {
-                  return PhotoViewGalleryPageOptions(
-                    imageProvider: NetworkImage(galleryItems[index].url),
-                    initialScale: PhotoViewComputedScale.contained,
-                    heroAttributes:
-                        PhotoViewHeroAttributes(tag: galleryItems[index].url),
-                  );
-                },
-                itemCount: galleryItems.length,
-                loadingBuilder: (context, event) => Center(
-                  child: SizedBox(
-                    width: 20.0,
-                    height: 20.0,
-                    child: CircularProgressIndicator(
-                      value: event == null
-                          ? 0
-                          : event.cumulativeBytesLoaded /
-                              event.expectedTotalBytes!,
-                    ),
-                  ),
-                ),
-                backgroundDecoration:
-                    const BoxDecoration(color: Colors.transparent), // 设置为透明
-                pageController: PageController(initialPage: initialIndex),
-                onPageChanged: (index) {
-                  // 这里可以处理页面改变的逻辑
-                },
-              ),
-            ),
           ],
         ),
       ),

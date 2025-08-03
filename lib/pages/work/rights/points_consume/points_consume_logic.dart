@@ -33,7 +33,7 @@ class PointsConsumeLogic extends GetxController {
     if (amount.value.text.isEmpty) return ToastTitle.showToast('数值不能为空');
     try {
       await getChangeBTT({'num': amount.value.text});
-      consumeDialog(amount.value.text, consume.value);
+      consumeDialog();
       amount.value.text = '';
       consume.value = '0';
     } catch (e) {

@@ -26,9 +26,9 @@ class HomePage extends StatelessWidget {
           'badgeCount': boss.unreadTotal.value,
         },
         {
-          'icon': 'assets/images/icons/tabBar_BTB.png',
-          'activeIcon': 'assets/images/icons/tabBar_BTB_change.png',
-          'label': 'points'.tr,
+          'icon': 'assets/images/icons/tabBar_shop.png',
+          'activeIcon': 'assets/images/icons/tabBar_shop_change.png',
+          'label': '商城'.tr,
           'page': BusinessPage(),
           'badgeCount': 0,
         },

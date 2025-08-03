@@ -76,18 +76,7 @@ class LogoffAccountPage extends StatelessWidget {
           child: SafeArea(
             child: AuthButton(
               text: 'confirmDeactivation'.tr,
-              onPressed: () async {
-                var confirm = await Get.dialog(
-                    CustomDialog(title: 'deactivationConfirmation'.tr));
-                if (confirm == true) {
-                  if (user.userModel.value!.idAuthStatus == 1) {
-                    Get.back();
-                    Get.toNamed(AppRoutes.logoffDetailPage);
-                  } else {
-                    logic.update();
-                  }
-                }
-              },
+              onPressed: logoffDialog,
             ),
           )),
     );

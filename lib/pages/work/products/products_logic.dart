@@ -33,7 +33,6 @@ class ProductsLogic extends GetxController {
     try {
       final List<dynamic> response =
           await getProductsList({'page': page, 'size': size});
-      print(1);
       final List<ProductsModel> newData =
           response.map((item) => ProductsModel.fromJson(item)).toList();
       if (isRefresh) {
@@ -55,7 +54,6 @@ class ProductsLogic extends GetxController {
         'size': size,
         'is_finish': type.value,
       });
-      print(2);
       final List<dynamic> list = response['list'];
       unlocked.value = response['total_add_num'] ?? '0';
       notUnlocked.value = response['total_remaining_num'] ?? '0';
@@ -75,6 +73,7 @@ class ProductsLogic extends GetxController {
   Future<void> getDetail(id) async {
     try {
       final data = await getProductsInfo({'uuid': id});
+      print(data);
       productsModel.value = ProductsModel.fromJson(data);
     } catch (e) {
       print(e);

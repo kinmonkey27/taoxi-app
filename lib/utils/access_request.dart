@@ -113,12 +113,23 @@ class AccessRequest {
     return _request(endpoint, () => _dio.post(endpoint, data: data));
   }
 
-  Future<Response?> uploadImage(String endpoint, File imageFile) {
-    return _request(endpoint, () async {
+  // Future<Response?> uploadImage(String endpoint, File imageFile) {
+  //   return _request(endpoint, () async {
+  //     var formData = FormData.fromMap({
+  //       'image': await MultipartFile.fromFile(imageFile.path),
+  //     });
+  //     return _dio.post(endpoint, data: formData);
+  //   });
+  // }
+  Future<Response?> uploadImage(String endpoint, File imageFile) async {
+    try {
       var formData = FormData.fromMap({
         'image': await MultipartFile.fromFile(imageFile.path),
       });
-      return _dio.post(endpoint, data: formData);
-    });
+      Future<Response> uploadRequest = _dio.post(endpoint, data: formData);
+      return _handleRequest(uploadRequest);
+    } on Exception {
+      rethrow;
+    }
   }
 }

@@ -1,15 +1,13 @@
 import 'dart:io';
-import 'package:boss_im/api/common.dart';
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/divider.dart';
+import 'package:boss_im/components/image_view.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'partner_logic.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:marquee/marquee.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
@@ -26,7 +24,7 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
   final TextEditingController content = TextEditingController();
   final TextEditingController description = TextEditingController();
   String platformValue = '';
-  List<String> imageList = [];
+  var imageList = <String>[].obs;
   bool isLoading = false;
 
   List<Map<String, dynamic>> platformList = [
@@ -47,90 +45,16 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
         .toList();
   }
 
-  Future<void> pickImages(bool allowMultiple, {bool fromCamera = false}) async {
-    final picker = ImagePicker();
-    List<XFile> pickedImages;
-
-    if (fromCamera) {
-      final pickedFile = await picker.pickImage(source: ImageSource.camera);
-      if (pickedFile != null) {
-        pickedImages = [pickedFile];
-      } else {
-        pickedImages = [];
-      }
-    } else {
-      if (allowMultiple) {
-        pickedImages = await picker.pickMultiImage();
-      } else {
-        final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-        if (pickedFile != null) {
-          pickedImages = [pickedFile];
-        } else {
-          pickedImages = [];
-        }
-      }
-    }
-    if (isLoading) return;
-    setState(() => isLoading = true);
-    for (var imageFile in pickedImages) {
-      File convertedFile = File(imageFile.path);
-      // int fileSize = await convertedFile.length();
-      final data = await updateImg(convertedFile);
-      setState(() {
-        imageList.add(data['source_url']);
-      });
-      // if (fileSize > 1024 * 1024 * 5) {
-      //   var compressedFile = await testCompressAndGetFile(convertedFile,
-      //       '${convertedFile.path.replaceAll('.jpg', '')}_compressed.jpg');
-      //   final data = await updateImg(compressedFile);
-      //   setState(() {
-      //     imageList.add(data['source_url']);
-      //   });
-      // } else {
-      //   final data = await updateImg(convertedFile);
-      //   setState(() {
-      //     imageList.add(data['source_url']);
-      //   });
-      // }
-    }
-    setState(() => isLoading = false);
-  }
-
-  Future<File> testCompressAndGetFile(File file, String targetPath) async {
-    var xResult = await FlutterImageCompress.compressAndGetFile(
-      file.absolute.path,
-      targetPath,
-      quality: 80,
-    );
-    if (xResult == null) throw Exception("compressionFailed".tr);
-    File resultFile = File(xResult.path);
-    return resultFile;
-  }
-
-  void showImagePreview(
-      BuildContext context, int initialIndex, List imageList) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) =>
-            PhotoViewerPage(initialIndex: initialIndex, list: imageList),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text('publishPartnerCircle'.tr),
       ),
       body: Stack(
         children: [
           GestureDetector(
-            onTap: () {
-              FocusScope.of(context).unfocus();
-            },
+            onTap: () => FocusScope.of(context).unfocus(),
             child: ListView(
               children: [
                 Container(
@@ -364,104 +288,77 @@ class _PartnerCreatePageState extends State<PartnerCreatePage> {
                         ),
                       ),
                       DividerLine(),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 14.h),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'wechatMomentsScreenshot'.tr,
-                              style: TextStyle(
-                                color: Color(0xff666666),
+                      Obx(
+                        () => Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 16.w, vertical: 14.h),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'wechatMomentsScreenshot'.tr,
+                                style: TextStyle(
+                                  color: Color(0xff666666),
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 12.h),
-                            GridView.builder(
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 3,
-                                crossAxisSpacing: 8.w,
-                                mainAxisSpacing: 4.h,
-                              ),
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemCount: imageList.length + 1,
-                              itemBuilder: (context, index) {
-                                if (index == imageList.length) {
-                                  return Container(
-                                    alignment: Alignment.bottomLeft,
-                                    width: 100.w,
-                                    height: 100.h,
-                                    child: GestureDetector(
-                                      onTap: () async {
-                                        await pickImages(true);
-                                      },
+                              SizedBox(height: 12.h),
+                              GridView.builder(
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 3,
+                                  childAspectRatio: 1.0,
+                                  crossAxisSpacing: 10.w,
+                                  mainAxisSpacing: 10.h,
+                                ),
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: imageList.length + 1,
+                                itemBuilder: (context, index) {
+                                  if (index == imageList.length) {
+                                    return GestureDetector(
+                                      onTap: () async =>
+                                          await pickImages(imageList),
                                       child: Container(
-                                        width: 90.w,
-                                        height: 90.h,
                                         decoration: BoxDecoration(
-                                          color: Color(0xffF2F3F7),
+                                          color: Color(0xfff6f6f7),
                                           borderRadius:
                                               BorderRadius.circular(8),
                                         ),
-                                        child: Icon(Icons.add,
-                                            size: 36, color: Color(0xff8e8e8e)),
+                                        child: const Icon(
+                                          Icons.photo_camera,
+                                          color: Color(0xffd8d8d8),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  return Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8.r),
+                                      image: DecorationImage(
+                                        image: NetworkImage(imageList[index]),
+                                        alignment: Alignment.topCenter,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    child: InkWell(
+                                      onTap: () {
+                                        Get.to(() => ImageView(
+                                            list: imageList, index: index));
+                                      },
+                                      child: GestureDetector(
+                                        onTap: () => imageList.removeAt(index),
+                                        child: Transform.translate(
+                                          offset: Offset(48.w, -48.h),
+                                          child: Icon(Icons.cancel,
+                                              color: Color(0xff999999)),
+                                        ),
                                       ),
                                     ),
                                   );
-                                }
-                                return Stack(
-                                  children: [
-                                    Container(
-                                      alignment: Alignment.bottomLeft,
-                                      width: 100.w,
-                                      height: 100.h,
-                                      child: GestureDetector(
-                                          onTap: () {
-                                            showImagePreview(
-                                                context, index, imageList);
-                                          },
-                                          child: SizedBox(
-                                            width: 90.w,
-                                            height: 90.h,
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(6.r),
-                                              child: Image.network(
-                                                imageList[index],
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          )),
-                                    ),
-                                    Positioned(
-                                      top: 0,
-                                      right: 0,
-                                      child: GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              imageList.removeAt(index);
-                                            });
-                                          },
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Color(0xffffffff),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Icon(
-                                              Icons.cancel,
-                                              size: 20,
-                                              color: Color(0xffcccccc),
-                                            ),
-                                          )),
-                                    )
-                                  ],
-                                );
-                              },
-                            )
-                          ],
+                                },
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],

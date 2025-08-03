@@ -1,4 +1,7 @@
+import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/pages/home/home_logic.dart';
+import 'package:boss_im/pages/settings/account/logoff/logoff_logic.dart';
+import 'package:boss_im/pages/work/rights/points_consume/points_consume_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,12 +14,6 @@ import 'package:flutter/services.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:boss_im/components/permissions.dart';
 import 'dart:async';
-import 'package:boss_im/components/button.dart';
-import 'package:boss_im/components/dialog.dart';
-import 'package:boss_im/routes/app_pages.dart';
-import 'package:get/get.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Future<void> checkNavigate() async {
   final hasAgreed = SpUtil.getBool('agree', defValue: false);
@@ -108,7 +105,7 @@ Future<void> authDialog() async {
             ),
             SizedBox(height: 16.h),
             Text(
-              'ToEnsureAccountSecurity'.tr,
+              'toEnsureAccountSecurity'.tr,
               style: TextStyle(fontSize: 15),
               textAlign: TextAlign.center,
             ),
@@ -127,13 +124,16 @@ Future<void> authDialog() async {
                           color: Color(0xffe8e9ea),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Text('cancel'.tr),
+                        child: Text(
+                          'cancel'.tr,
+                          style: TextStyle(fontSize: 16.w),
+                        ),
                       )),
                 ),
                 SizedBox(width: 12.w),
                 Expanded(
                   child: AuthButton(
-                    text: 'VerifyNow'.tr,
+                    text: 'verifyNow'.tr,
                     onPressed: () {
                       Get.toNamed(AppRoutes.authPage);
                     },
@@ -154,65 +154,88 @@ Future<void> authDialog() async {
   );
 }
 
-///支付密码
+/// 支付密码未设置
 Future<void> paySettingsDialog() async {
-  var confirm = await Get.dialog(const CustomDialog(
-    title: '您还未设置支付密码，请设置支付密码',
-    rightText: '设置密码',
-  ));
-  if (confirm == true) {
-    Get.toNamed(AppRoutes.paySettingsPage);
-  }
+  await showDialog(
+    title: '提示',
+    content: '您还未设置支付密码，请设置支付密码',
+    confirmText: '设置密码',
+    onConfirm: () => Get.toNamed(AppRoutes.paySettingsPage),
+  );
 }
 
 ///商家申请
 Future<void> businessDialog() async {
-  await Get.dialog(
-    AlertDialog(
-      contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Image.asset(
-            'assets/images/business_CREATED.png',
-            width: 64.w,
-          ),
-          SizedBox(height: 16.h),
-          Text(
-            '待平台审核',
-            style: TextStyle(
-              color: Color(0xff1E242E),
-              fontSize: 18.w,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            '您的入驻申请已提交，待平台审核，审核通过后将在平台展示，审核不通过系统将自动退还您的BTB',
-            style: TextStyle(
-              color: Color(0xff333333),
-              fontSize: 15.w,
-            ),
-          ),
-          SizedBox(height: 23.h),
-          AuthButton(
-            text: '查看申请',
-            onPressed: () {
-              Get.back();
-              Get.toNamed(AppRoutes.businessMinePage);
-            },
-          )
-        ],
-      ),
-    ),
+  await showDialog(
+    icon: Image.asset('assets/images/business_CREATED.png', width: 64.w),
+    title: '待平台审核',
+    content: '您的入驻申请已提交，待平台审核，审核通过后将在平台展示，审核不通过系统将自动退还您的BTB',
+    confirmText: '查看申请',
+    confirmButton: true,
+    onConfirm: () => Get.toNamed(AppRoutes.businessMinePage),
   );
 }
 
 ///消费金购买
-Future<void> consumeDialog(btb, consume) async {
+Future<void> consumeDialog() async {
+  final logic = Get.find<PointsConsumeLogic>();
+  await showDialog(
+    icon: Image.asset('assets/images/business_CREATED.png', width: 64.w),
+    title: '兑换成功',
+    content:
+        '${logic.amount.value.text}BTB已兑换为${logic.consume.value} 个消费金，请尽快消费～',
+    cancelText: '继续兑换',
+    confirmText: '去消费',
+    onConfirm: () {
+      Get.until((route) => route.settings.name == AppRoutes.home);
+      Get.find<HomeLogic>().switchTab(1);
+    },
+  );
+}
+
+///退出
+Future<void> logoutDialog() async {
+  final user = Get.find<UserLogic>();
+  await showDialog(
+    title: '退出提醒',
+    content: 'exit'.tr,
+    confirmText: 'logout'.tr,
+    onConfirm: () {
+      user.logout();
+    },
+  );
+}
+
+/// 注销
+Future<void> logoffDialog() async {
+  final user = Get.find<UserLogic>();
+  final logic = Get.find<LogoffLogic>();
+  await showDialog(
+    title: 'confirmDeactivation'.tr,
+    content: 'deactivationConfirmation'.tr,
+    confirmText: 'confirm'.tr,
+    onConfirm: () {
+      if (user.userModel.value!.idAuthStatus == 1) {
+        Get.back();
+        Get.toNamed(AppRoutes.logoffDetailPage);
+      } else {
+        logic.update();
+      }
+    },
+  );
+}
+
+/// 通用对话框方法
+Future<void> showDialog({
+  Widget? icon,
+  String? title,
+  String? content,
+  String? cancelText,
+  String? confirmText,
+  bool? confirmButton = false,
+  VoidCallback? onCancel,
+  required VoidCallback onConfirm,
+}) async {
   await Get.dialog(
     AlertDialog(
       contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
@@ -222,181 +245,81 @@ Future<void> consumeDialog(btb, consume) async {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
-            'assets/images/business_CREATED.png',
-            width: 64.w,
-          ),
-          SizedBox(height: 16.h),
-          Text(
-            '兑换成功',
-            style: TextStyle(
-              color: Color(0xff1E242E),
-              fontSize: 18.w,
-              fontWeight: FontWeight.w600,
+          if (icon != null) ...[
+            icon,
+            SizedBox(height: 16.h),
+          ],
+          if (title != null)
+            Text(
+              title,
+              style: TextStyle(
+                color: const Color(0xff1E242E),
+                fontSize: 18.w,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            '${btb}BTB已兑换为$consume 个消费金，请尽快消费～',
-            style: TextStyle(
-              color: Color(0xff333333),
-              fontSize: 15.w,
+          if (title != null && content != null) SizedBox(height: 10.h),
+          if (content != null)
+            Text(
+              content,
+              style: TextStyle(
+                color: const Color(0xff333333),
+                fontSize: 15.w,
+              ),
+              textAlign: TextAlign.center,
             ),
-          ),
           SizedBox(height: 23.h),
-          Row(
-            children: [
-              Expanded(
-                child: InkWell(
-                  onTap: () {
-                    Get.back();
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    height: 40.h,
-                    decoration: BoxDecoration(
-                      color: Color(0x101E242E),
-                      borderRadius: BorderRadius.circular(6.r),
-                    ),
-                    child: Text(
-                      '继续兑换',
-                      style: TextStyle(
-                        fontSize: 14.w,
-                        color: Color(0xff1E242E),
+          if (confirmButton == false)
+            Row(
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Get.back();
+                      onCancel?.call();
+                    },
+                    child: Container(
+                      alignment: Alignment.center,
+                      height: 40.h,
+                      decoration: BoxDecoration(
+                        color: const Color(0x101E242E),
+                        borderRadius: BorderRadius.circular(6.r),
+                      ),
+                      child: Text(
+                        cancelText ?? 'cancel'.tr,
+                        style: TextStyle(
+                          fontSize: 14.w,
+                          color: const Color(0xff1E242E),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: AuthButton(
-                  height: 40.h,
-                  fontSize: 14.w,
-                  borderRadius: 6.r,
-                  text: '去消费',
-                  onPressed: () {
-                    Get.until((route) => route.settings.name == AppRoutes.home);
-                    Get.find<HomeLogic>().switchTab(1);
-                  },
+                SizedBox(width: 10.h),
+                Expanded(
+                  child: AuthButton(
+                    height: 40.h,
+                    fontSize: 14.w,
+                    borderRadius: 6.r,
+                    text: confirmText ?? 'confirm'.tr,
+                    onPressed: () {
+                      Get.back();
+                      onConfirm();
+                    },
+                  ),
                 ),
-              ),
-            ],
-          )
+              ],
+            ),
+          if (confirmButton == true)
+            AuthButton(
+              text: confirmText ?? 'confirm'.tr,
+              onPressed: () {
+                Get.back();
+                onConfirm();
+              },
+            )
         ],
       ),
     ),
   );
-}
-
-class CustomDialog extends StatelessWidget {
-  const CustomDialog({
-    Key? key,
-    this.title,
-    this.url,
-    this.content,
-    this.rightText,
-    this.leftText,
-    this.onTapLeft,
-    this.onTapRight,
-  }) : super(key: key);
-  final String? title;
-  final String? url;
-  final String? content;
-  final String? rightText;
-  final String? leftText;
-  final Function()? onTapLeft;
-  final Function()? onTapRight;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: Center(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(8.r),
-          child: Container(
-            width: 280.w,
-            color: const Color(0xFFFFFFFF),
-            child: Column(
-              // crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                    vertical: 20.h,
-                  ),
-                  child: Text(title ?? '',
-                      style:
-                          TextStyle(fontSize: 14.w, color: Color(0xff333333))),
-                ),
-                Divider(
-                  color: const Color(0xFFE8EAEF),
-                  height: 0.5.h,
-                ),
-                Row(
-                  children: [
-                    _button(
-                      bgColor: const Color(0xFFFFFFFF),
-                      text: leftText ?? 'cancel'.tr,
-                      textStyle: TextStyle(
-                        color: Color(0xFF0C1C33),
-                        fontSize: 17.sp,
-                      ),
-                      onTap: () {
-                        Get.back(result: false);
-                        if (onTapLeft != null) onTapLeft!(); // 可选回调
-                      },
-                    ),
-                    Container(
-                      color: const Color(0xFFE8EAEF),
-                      width: 0.5.w,
-                      height: 48.h,
-                    ),
-                    _button(
-                      bgColor: const Color(0xFFFFFFFF),
-                      text: rightText ?? 'confirm'.tr,
-                      textStyle: TextStyle(
-                        color: const Color(0xFF1576FF),
-                        fontSize: 17.sp,
-                      ),
-                      onTap: () {
-                        Get.back(result: true);
-                        if (onTapRight != null) onTapRight!(); // 可选回调
-                      },
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _button({
-    required Color bgColor,
-    required String text,
-    required TextStyle textStyle,
-    Function()? onTap,
-  }) =>
-      Expanded(
-        child: GestureDetector(
-          onTap: onTap,
-          child: Container(
-            decoration: BoxDecoration(
-              // borderRadius: BorderRadius.circular(6),
-              color: bgColor,
-            ),
-            height: 48.h,
-            alignment: Alignment.center,
-            child: Text(
-              text,
-              style: textStyle,
-            ),
-          ),
-        ),
-      );
 }

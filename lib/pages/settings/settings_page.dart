@@ -10,10 +10,10 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SettingsPage extends StatelessWidget {
-  final user = Get.find<UserLogic>();
-  final download = Get.find<DownloadLogic>();
+  // final user = Get.find<UserLogic>();
+  // final download = Get.find<DownloadLogic>();
 
-  SettingsPage({super.key});
+  const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,12 +46,7 @@ class SettingsPage extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: GestureDetector(
-          onTap: () async {
-            var confirm = await Get.dialog(CustomDialog(title: 'exit'.tr));
-            if (confirm == true) {
-              user.logout();
-            }
-          },
+          onTap: logoutDialog,
           child: Container(
             alignment: Alignment.center,
             decoration: BoxDecoration(

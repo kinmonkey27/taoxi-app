@@ -115,62 +115,6 @@ class BusinessLogic extends GetxController {
     }
   }
 
-  Future<void> pickImages(bool allowMultiple, {bool fromCamera = false}) async {
-    final picker = ImagePicker();
-    List<XFile> pickedImages;
-
-    if (fromCamera) {
-      final pickedFile = await picker.pickImage(source: ImageSource.camera);
-      if (pickedFile != null) {
-        pickedImages = [pickedFile];
-      } else {
-        pickedImages = [];
-      }
-    } else {
-      if (allowMultiple) {
-        pickedImages = await picker.pickMultiImage();
-      } else {
-        final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-        if (pickedFile != null) {
-          pickedImages = [pickedFile];
-        } else {
-          pickedImages = [];
-        }
-      }
-    }
-    if (isLoading.value) return;
-    isLoading.value = true;
-    for (var imageFile in pickedImages) {
-      File convertedFile = File(imageFile.path);
-      final data = await updateImg(convertedFile);
-      imageList.add(data['source_url']);
-    }
-    isLoading.value = false;
-  }
-
-  Future<void> pickImage(bool allowMultiple, {bool fromCamera = false}) async {
-    final picker = ImagePicker();
-    XFile? pickedFile;
-    try {
-      if (fromCamera) {
-        pickedFile = await picker.pickImage(source: ImageSource.camera);
-      } else {
-        pickedFile = await picker.pickImage(source: ImageSource.gallery);
-      }
-      if (pickedFile == null) return;
-      if (isLoading.value) return;
-      isLoading.value = true;
-      File convertedFile = File(pickedFile.path);
-      final data = await updateImg(convertedFile);
-      thumb.value = data['source_url'];
-    } catch (e) {
-      print('图片选择或上传失败: $e');
-    } finally {
-      // 确保无论成功或失败都重置 loading 状态
-      isLoading.value = false;
-    }
-  }
-
   Future<void> apply() async {
     final Map<String, dynamic> params = {
       'name': name.value,
@@ -181,12 +125,16 @@ class BusinessLogic extends GetxController {
       'thumb': thumb.value,
       'images': imageList.join(','),
     };
-    try {
-      await businessApply(params);
-      Get.back();
-      businessDialog();
-    } catch (e) {
-      print(e);
+    if (thumb.value.isEmpty) return ToastTitle.showToast('请上传营业执照');
+    if (imageList.length < 2) return ToastTitle.showToast('请上传至少2张门店照片');
+    if (finishKey.currentState!.validate()) {
+      try {
+        await businessApply(params);
+        Get.back();
+        businessDialog();
+      } catch (e) {
+        print(e);
+      }
     }
   }
 
