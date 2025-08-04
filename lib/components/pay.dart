@@ -94,11 +94,19 @@ class PinCodeExampleState extends State<PinCodeExample> {
       autoDisposeControllers: false,
       onCompleted: (v) {
         try {
-          if (user.payType.value == 0) Get.find<PointsTradeLogic>().transfer(v);
-          if (user.payType.value == 1)
-            Get.find<PointsBaoLogic>().getAliveTrade(v);
-          if (user.payType.value == 2)
-            Get.find<ProductsLogic>().createProduct(v);
+          switch (user.payType.value) {
+            case 0:
+              Get.find<PointsTradeLogic>().transfer(v);
+              break;
+            case 1:
+              Get.find<PointsBaoLogic>().getAliveTrade(v);
+              break;
+            case 2:
+              Get.find<ProductsLogic>().createProduct(v);
+              break;
+            default:
+              break;
+          }
           Get.back();
         } catch (e) {
           print(e);

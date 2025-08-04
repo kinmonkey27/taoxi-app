@@ -39,8 +39,7 @@ class BtTaskPage extends StatelessWidget {
               refreshController.refreshCompleted();
             },
             header: const WaterDropHeader(
-              complete: Icon(Icons.check, color: Colors.blue),
-              waterDropColor: Colors.blue,
+              complete: Text('刷新成功'),
             ),
             child: ListView(
               padding: EdgeInsets.symmetric(vertical: 16.h),
