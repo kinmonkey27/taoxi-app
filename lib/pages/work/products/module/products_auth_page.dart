@@ -1,10 +1,10 @@
 import 'package:boss_im/components/divider.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/components/null_page.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/services.dart';
 import '../products_logic.dart';
 import 'package:boss_im/utils/public.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -118,7 +118,7 @@ class _ProductsAuthPageState extends State<ProductsAuthPage>
                   if (index == 0) products.type.value = '';
                   if (index == 1) products.type.value = '0';
                   if (index == 2) products.type.value = '1';
-                  products.refreshAuthData();
+                  products.baseLogic2.onRefresh();
                 },
                 tabs: <Widget>[
                   Tab(text: 'all'.tr),
@@ -145,186 +145,167 @@ class _ProductsAuthPageState extends State<ProductsAuthPage>
 }
 
 class Content extends StatelessWidget {
-  final products = Get.find<ProductsLogic>();
+  final logic = Get.find<ProductsLogic>();
   Content({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      return EasyRefresh(
-        onRefresh: products.refreshAuthData,
-        onLoad: products.getData,
-        child: Stack(
-          children: [
-            if (products.authData.isEmpty)
-              Container(
-                decoration: BoxDecoration(
-                  color: Color(0xffffffff),
-                  borderRadius:
-                      BorderRadius.vertical(bottom: Radius.circular(8)),
-                ),
-                margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
-                child: NullPage(),
-              ),
-            ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              separatorBuilder: (context, index) => const DividerLine(),
-              itemCount: products.authData.length,
-              itemBuilder: (BuildContext context, int index) {
-                final item = products.authData[index];
-                bool isLast = index == products.authData.length - 1;
-                return GestureDetector(
-                  onTap: () async {
-                    products.uuid.value = item.uuid;
-                    products.infoPage.value = 1;
-                    products.infoSize.value = 5;
-                    await Future.wait(
-                        [products.getInfo(), products.getInfoData()]);
-                    await Get.toNamed(AppRoutes.productsDetailPage);
-                  },
-                  child: Stack(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
-                        decoration: BoxDecoration(
-                            color: Color(0xffffffff),
-                            borderRadius: BorderRadius.vertical(
-                                bottom: Radius.circular(isLast ? 10.r : 0))),
-                        child: Column(
+      final list = logic.baseLogic2.list;
+      return RefreshList(
+        controller: logic.baseLogic2.refreshController,
+        onRefresh: logic.baseLogic2.onRefresh,
+        onLoading: logic.baseLogic2.onLoading,
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          separatorBuilder: (context, index) => const DividerLine(),
+          itemCount: list.length,
+          itemBuilder: (BuildContext context, int index) {
+            final item = list[index];
+            bool isLast = index == list.length - 1;
+            return GestureDetector(
+              onTap: () async {
+                logic.uuid.value = item.uuid;
+                logic.infoPage.value = 1;
+                logic.infoSize.value = 5;
+                await Future.wait([logic.getInfo(), logic.getInfoData()]);
+                await Get.toNamed(AppRoutes.productsDetailPage);
+              },
+              child: Stack(
+                children: [
+                  Container(
+                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
+                    decoration: BoxDecoration(
+                        color: Color(0xffffffff),
+                        borderRadius: BorderRadius.vertical(
+                            bottom: Radius.circular(isLast ? 10.r : 0))),
+                    child: Column(
+                      children: [
+                        Row(
                           children: [
-                            Row(
-                              children: [
-                                Image.network(
-                                  item.thumb,
-                                  width: 72,
-                                ),
-                                SizedBox(width: 16.w),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(item.title),
-                                      SizedBox(height: 16.w),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          settingsColumn(
-                                            formatNumber(
-                                                item.totalNum.toString()),
-                                            'totalUnlocked'.tr,
-                                          ),
-                                          Spacer(),
-                                          settingsColumn(
-                                            'days'.trArgs(
-                                                [item.freezeDays.toString()]),
-                                            'validPeriod'.tr,
-                                          ),
-                                          Spacer(),
-                                          settingsColumn(
-                                            item.freezeOrgLimit.toString(),
-                                            'holdingLimit'.tr,
-                                          ),
-                                          Spacer(),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                            Image.network(
+                              item.thumb,
+                              width: 72,
                             ),
-                            SizedBox(height: 8.h),
-                            Container(
-                              padding: EdgeInsets.fromLTRB(0, 12.h, 0, 12.h),
-                              decoration: BoxDecoration(
-                                color: Color(0x109FBEFB),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                            SizedBox(width: 16.w),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                          formatNumber(item.addNum.toString()),
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.w500,
-                                              color: Color(0xff333333),
-                                              fontSize: 16),
-                                        ),
-                                        Text(
-                                          'unlockedBtb'.tr,
-                                          style: TextStyle(
-                                              color: Color(0xff999999),
-                                              fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                          item.remainingNum.toString(),
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.w500,
-                                              color: Color(0xff333333),
-                                              fontSize: 16),
-                                        ),
-                                        Text(
-                                          'pendingUnlockBtb'.tr,
-                                          style: TextStyle(
-                                              color: Color(0xff999999),
-                                              fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                          formatNumber(
-                                              item.remainingDay.toString()),
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.w500,
-                                              color: Color(0xff333333),
-                                              fontSize: 16),
-                                        ),
-                                        Text(
-                                          'remainingDays'.tr,
-                                          style: TextStyle(
-                                              color: Color(0xff999999),
-                                              fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
+                                  Text(item.title),
+                                  SizedBox(height: 16.w),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      settingsColumn(
+                                        formatNumber(item.totalNum.toString()),
+                                        'totalUnlocked'.tr,
+                                      ),
+                                      Spacer(),
+                                      settingsColumn(
+                                        'days'.trArgs(
+                                            [item.freezeDays.toString()]),
+                                        'validPeriod'.tr,
+                                      ),
+                                      Spacer(),
+                                      settingsColumn(
+                                        item.freezeOrgLimit.toString(),
+                                        'holdingLimit'.tr,
+                                      ),
+                                      Spacer(),
+                                    ],
                                   ),
                                 ],
                               ),
                             ),
                           ],
                         ),
-                      ),
-                      Positioned(
-                        // top: 0,
-                        right: 8.w,
-                        child: item.isFinish == 0
-                            ? Image.asset(
-                                'assets/images/products_conducted.png',
-                                width: 64.w)
-                            : Image.asset('assets/images/products_finish.png',
-                                width: 64.w),
-                      )
-                    ],
+                        SizedBox(height: 8.h),
+                        Container(
+                          padding: EdgeInsets.fromLTRB(0, 12.h, 0, 12.h),
+                          decoration: BoxDecoration(
+                            color: Color(0x109FBEFB),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      formatNumber(item.addNum.toString()),
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          color: Color(0xff333333),
+                                          fontSize: 16),
+                                    ),
+                                    Text(
+                                      'unlockedBtb'.tr,
+                                      style: TextStyle(
+                                          color: Color(0xff999999),
+                                          fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      item.remainingNum.toString(),
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          color: Color(0xff333333),
+                                          fontSize: 16),
+                                    ),
+                                    Text(
+                                      'pendingUnlockBtb'.tr,
+                                      style: TextStyle(
+                                          color: Color(0xff999999),
+                                          fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      formatNumber(
+                                          item.remainingDay.toString()),
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          color: Color(0xff333333),
+                                          fontSize: 16),
+                                    ),
+                                    Text(
+                                      'remainingDays'.tr,
+                                      style: TextStyle(
+                                          color: Color(0xff999999),
+                                          fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                );
-              },
-            ),
-          ],
+                  Positioned(
+                    right: 8.w,
+                    child: item.isFinish == 0
+                        ? Image.asset('assets/images/products_conducted.png',
+                            width: 64.w)
+                        : Image.asset('assets/images/products_finish.png',
+                            width: 64.w),
+                  )
+                ],
+              ),
+            );
+          },
         ),
       );
     });

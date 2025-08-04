@@ -1,3 +1,4 @@
+import 'package:boss_im/components/null_page.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -51,20 +52,42 @@ class BaseListLogic<T> {
 
 class RefreshList extends StatelessWidget {
   final RefreshController controller;
-  final VoidCallback onRefresh;
+  final VoidCallback? onRefresh;
   final VoidCallback onLoading;
   final Widget child;
-
+  final bool isEmpty; // 👈 新增：是否为空
   const RefreshList({
     super.key,
     required this.controller,
-    required this.onRefresh,
+    this.onRefresh,
     required this.onLoading,
     required this.child,
+    this.isEmpty = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    // 构建 footer
+    final footer = CustomFooter(
+      builder: (BuildContext context, LoadStatus? mode) {
+        Widget body;
+        if (mode == LoadStatus.idle) {
+          body = const Text("上拉加载更多");
+        } else if (mode == LoadStatus.loading) {
+          body = const CupertinoActivityIndicator();
+        } else if (mode == LoadStatus.failed) {
+          body = const Text("加载失败，点击重试");
+        } else if (mode == LoadStatus.canLoading) {
+          body = const Text("释放加载更多");
+        } else {
+          body = const Text("没有更多数据了");
+        }
+        return SizedBox(
+          height: 55.0,
+          child: Center(child: body),
+        );
+      },
+    );
     return SmartRefresher(
       enablePullDown: true,
       enablePullUp: true,
@@ -72,30 +95,10 @@ class RefreshList extends StatelessWidget {
       onRefresh: onRefresh,
       onLoading: onLoading,
       header: const WaterDropHeader(
-        complete: Icon(Icons.check, color: Colors.blue),
-        waterDropColor: Colors.blue,
+        complete: Text('刷新成功'),
       ),
-      footer: CustomFooter(
-        builder: (BuildContext context, LoadStatus? mode) {
-          Widget body;
-          if (mode == LoadStatus.idle) {
-            body = const Text("上拉加载更多");
-          } else if (mode == LoadStatus.loading) {
-            body = const CupertinoActivityIndicator();
-          } else if (mode == LoadStatus.failed) {
-            body = const Text("加载失败，点击重试");
-          } else if (mode == LoadStatus.canLoading) {
-            body = const Text("释放加载更多");
-          } else {
-            body = const Text("没有更多数据了");
-          }
-          return SizedBox(
-            height: 55.0,
-            child: Center(child: body),
-          );
-        },
-      ),
-      child: child,
+      footer: isEmpty ? null : footer,
+      child: isEmpty ? const NullPage() : child,
     );
   }
 }

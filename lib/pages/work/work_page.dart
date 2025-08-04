@@ -2,10 +2,10 @@ import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
@@ -83,6 +83,8 @@ class WorkPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
   WorkPage({super.key});
 
+  final RefreshController refreshController =
+      RefreshController(initialRefresh: false);
   late final List<Map<String, dynamic>> rightsList = [
     {
       'icon': Obx(
@@ -122,7 +124,7 @@ class WorkPage extends StatelessWidget {
       key: const Key('Key'), // 固定 key
       onVisibilityChanged: (info) async {
         if (info.visibleFraction > 0.5) {
-          user.getGrade();
+          // user.getGrade();
         }
       },
       child: Scaffold(
@@ -136,196 +138,124 @@ class WorkPage extends StatelessWidget {
             ),
           ),
           child: SafeArea(
-            child: Obx(
-              () => EasyRefresh(
-                onRefresh: user.getGrade,
-                child: ListView(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Get.toNamed(AppRoutes.infoPage),
-                      behavior: HitTestBehavior.translucent,
-                      child: Container(
-                        padding: EdgeInsets.fromLTRB(15.h, 15.h, 0, 15.h),
-                        child: Row(
-                          children: [
-                            CircleAvatar(
-                              radius: 30.w,
-                              backgroundColor: Colors.transparent,
-                              backgroundImage:
-                                  NetworkImage(user.userModel.value!.avatar),
-                            ),
-                            SizedBox(width: 15.w),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        user.infoModel.value!.org.title,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 20.w,
-                                          color: Color(0xff333333),
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Spacer(),
-                                      InkWell(
-                                        onTap: () =>
-                                            Get.toNamed(AppRoutes.btTaskPage),
-                                        child: Image.asset(
-                                          'assets/images/mine_sign.png',
-                                          width: 81.w,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                  SizedBox(height: 4.h),
-                                  if (user.userModel.value!.idAuthStatus == 1)
-                                    GestureDetector(
-                                      onTap: () => copy(
-                                          user.userModel.value!.referralCode),
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 8.w, vertical: 2.h),
-                                        decoration: BoxDecoration(
-                                          color: Color(0xffffffff),
-                                          borderRadius:
-                                              BorderRadius.circular(12.r),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color:
-                                                  Colors.grey.withOpacity(0.1),
-                                              spreadRadius: 3,
-                                              blurRadius: 7,
-                                              offset: Offset(0, 3),
-                                            ),
-                                          ],
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              '邀请码：${user.userModel.value?.referralCode ?? ""}',
-                                              style: TextStyle(
-                                                color: Color(0xff666666),
-                                                fontSize: 12,
-                                              ),
-                                            ),
-                                            SizedBox(width: 4.w),
-                                            Icon(
-                                              Icons.copy,
-                                              size: 12.w,
-                                              color: Color(0xff666666),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    )
-                                  else
-                                    GestureDetector(
-                                      onTap: () =>
-                                          Get.toNamed(AppRoutes.authPage),
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 8.w),
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                            color: Color(0xff666666),
-                                            width: .5,
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                        ),
-                                        child: Text(
-                                          '未认证',
-                                          style: TextStyle(
-                                            color: Color(0xff666666),
-                                            fontSize: 12.w,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 10.h),
-                    GestureDetector(
-                      onTap: () async {
-                        if (user.userModel.value?.idAuthStatus == 0) {
-                          authDialog();
-                        } else {
-                          user.gradeIndex.value = 0;
-                          await user.getGradeData();
-                          await user.changeGrade(user.swiperData[0].uuid);
-                          Get.toNamed(AppRoutes.vipGradePage);
-                        }
-                      },
-                      behavior: HitTestBehavior.translucent,
-                      child: AspectRatio(
-                        aspectRatio: 345 / 76,
+            child: Obx(() => SmartRefresher(
+                  controller: refreshController,
+                  onRefresh: () {
+                    user.getGrade();
+                    refreshController.refreshCompleted();
+                  },
+                  header: const WaterDropHeader(
+                    complete: Icon(Icons.check, color: Colors.blue),
+                    waterDropColor: Colors.blue,
+                  ),
+                  child: ListView(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Get.toNamed(AppRoutes.infoPage),
+                        behavior: HitTestBehavior.translucent,
                         child: Container(
-                          margin: EdgeInsets.symmetric(horizontal: 15.w),
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(
-                                'assets/images/mine_${user.infoModel.value?.gradeInfo.grade}.png',
-                              ),
-                              fit: BoxFit.fill,
-                            ),
-                          ),
+                          padding: EdgeInsets.fromLTRB(15.h, 15.h, 0, 15.h),
                           child: Row(
                             children: [
-                              SizedBox(width: 85.w),
+                              CircleAvatar(
+                                radius: 30.w,
+                                backgroundColor: Colors.transparent,
+                                backgroundImage:
+                                    NetworkImage(user.userModel.value!.avatar),
+                              ),
+                              SizedBox(width: 15.w),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    SizedBox(height: 15.h),
-                                    Text(
-                                      '会员等级越高，奖励越多哦',
-                                      style: TextStyle(color: Colors.white),
-                                    ),
                                     Row(
                                       children: [
                                         Text(
-                                          '我的等级 ',
-                                          style: TextStyle(color: Colors.white),
+                                          user.infoModel.value!.org.title,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 20.w,
+                                            color: Color(0xff333333),
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                         ),
-                                        Image.asset(
-                                          'assets/images/icons/mine_${user.infoModel.value?.gradeInfo.grade}.png',
-                                          height: 11.h,
+                                        Spacer(),
+                                        InkWell(
+                                          onTap: () =>
+                                              Get.toNamed(AppRoutes.btTaskPage),
+                                          child: Image.asset(
+                                            'assets/images/mine_sign.png',
+                                            width: 81.w,
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                    SizedBox(height: 4.h),
+                                    if (user.userModel.value!.idAuthStatus == 1)
+                                      GestureDetector(
+                                        onTap: () => copy(
+                                            user.userModel.value!.referralCode),
+                                        child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 8.w, vertical: 2.h),
+                                          decoration: BoxDecoration(
+                                            color: Color(0xffffffff),
+                                            borderRadius:
+                                                BorderRadius.circular(12.r),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.grey
+                                                    .withOpacity(0.1),
+                                                spreadRadius: 3,
+                                                blurRadius: 7,
+                                                offset: Offset(0, 3),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                '邀请码：${user.userModel.value?.referralCode ?? ""}',
+                                                style: TextStyle(
+                                                  color: Color(0xff666666),
+                                                  fontSize: 12,
+                                                ),
+                                              ),
+                                              SizedBox(width: 4.w),
+                                              Icon(
+                                                Icons.copy,
+                                                size: 12.w,
+                                                color: Color(0xff666666),
+                                              )
+                                            ],
+                                          ),
                                         ),
-                                        Container(
-                                          margin: EdgeInsets.symmetric(
+                                      )
+                                    else
+                                      GestureDetector(
+                                        onTap: () =>
+                                            Get.toNamed(AppRoutes.authPage),
+                                        child: Container(
+                                          padding: EdgeInsets.symmetric(
                                               horizontal: 8.w),
-                                          width: 60.w,
-                                          height: 1.5.h,
-                                          child: LinearProgressIndicator(
-                                            value: double.parse(user.infoModel
-                                                    .value!.nextGrade.rate
-                                                    .replaceAll('%', '')) /
-                                                100,
-                                            backgroundColor: Colors.grey,
-                                            valueColor:
-                                                AlwaysStoppedAnimation<Color>(
-                                              Colors.white,
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              color: Color(0xff666666),
+                                              width: .5,
+                                            ),
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                          child: Text(
+                                            '未认证',
+                                            style: TextStyle(
+                                              color: Color(0xff666666),
+                                              fontSize: 12.w,
                                             ),
                                           ),
                                         ),
-                                        Text(
-                                          '${formatNumber(currentProgress.toString())}/${formatNumber(nextGrade.nextNum.toString())}',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12.w),
-                                        ),
-                                      ],
-                                    )
+                                      ),
                                   ],
                                 ),
                               ),
@@ -333,46 +263,126 @@ class WorkPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
-                    Transform.translate(
-                      offset: Offset(0, -24.h),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 15.w),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(15.r),
-                          ),
-                          gradient: const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Color(0xffEDF1F8),
-                              Color(0xfff5f5f5),
-                            ],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Color(0x30666666),
-                              blurRadius: 3.r,
-                              spreadRadius: 1.r,
-                              offset: Offset(0, -3.r),
+                      SizedBox(height: 10.h),
+                      GestureDetector(
+                        onTap: () async {
+                          if (user.userModel.value?.idAuthStatus == 0) {
+                            authDialog();
+                          } else {
+                            user.gradeIndex.value = 0;
+                            await user.getGradeData();
+                            await user.changeGrade(user.swiperData[0].uuid);
+                            Get.toNamed(AppRoutes.vipGradePage);
+                          }
+                        },
+                        behavior: HitTestBehavior.translucent,
+                        child: AspectRatio(
+                          aspectRatio: 345 / 76,
+                          child: Container(
+                            margin: EdgeInsets.symmetric(horizontal: 15.w),
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage(
+                                  'assets/images/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+                                ),
+                                fit: BoxFit.fill,
+                              ),
                             ),
-                          ],
-                        ),
-                        child: Column(
-                          children: [
-                            SizedBox(height: 10.h),
-                            menuGrid(title: '我的权益', list: rightsList),
-                            menuGrid(title: '会员详情', list: vipList),
-                            menuGrid(list: systemList),
-                          ],
+                            child: Row(
+                              children: [
+                                SizedBox(width: 85.w),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      SizedBox(height: 15.h),
+                                      Text(
+                                        '会员等级越高，奖励越多哦',
+                                        style: TextStyle(color: Colors.white),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Text(
+                                            '我的等级 ',
+                                            style:
+                                                TextStyle(color: Colors.white),
+                                          ),
+                                          Image.asset(
+                                            'assets/images/icons/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+                                            height: 11.h,
+                                          ),
+                                          Container(
+                                            margin: EdgeInsets.symmetric(
+                                                horizontal: 8.w),
+                                            width: 60.w,
+                                            height: 1.5.h,
+                                            child: LinearProgressIndicator(
+                                              value: double.parse(user.infoModel
+                                                      .value!.nextGrade.rate
+                                                      .replaceAll('%', '')) /
+                                                  100,
+                                              backgroundColor: Colors.grey,
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                          Text(
+                                            '${formatNumber(currentProgress.toString())}/${formatNumber(nextGrade.nextNum.toString())}',
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 12.w),
+                                          ),
+                                        ],
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+                      Transform.translate(
+                        offset: Offset(0, -24.h),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 15.w),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(15.r),
+                            ),
+                            gradient: const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0xffEDF1F8),
+                                Color(0xfff5f5f5),
+                              ],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Color(0x30666666),
+                                blurRadius: 3.r,
+                                spreadRadius: 1.r,
+                                offset: Offset(0, -3.r),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            children: [
+                              SizedBox(height: 10.h),
+                              menuGrid(title: '我的权益', list: rightsList),
+                              menuGrid(title: '会员详情', list: vipList),
+                              menuGrid(list: systemList),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )),
           ),
         ),
       ),

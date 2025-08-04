@@ -2,14 +2,16 @@ import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/pages/work/BT_task/BT_task_logic.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class BtTaskPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
   final sign = Get.find<BtTaskLogic>();
+  final RefreshController refreshController =
+      RefreshController(initialRefresh: false);
   BtTaskPage({super.key});
 
   @override
@@ -28,12 +30,18 @@ class BtTaskPage extends StatelessWidget {
         ),
         child: SafeArea(
           bottom: false,
-          child: EasyRefresh(
+          child: SmartRefresher(
+            controller: refreshController,
             onRefresh: () {
               user.getGrade();
               sign.getTask();
               sign.getSignInfo();
+              refreshController.refreshCompleted();
             },
+            header: const WaterDropHeader(
+              complete: Icon(Icons.check, color: Colors.blue),
+              waterDropColor: Colors.blue,
+            ),
             child: ListView(
               padding: EdgeInsets.symmetric(vertical: 16.h),
               children: [

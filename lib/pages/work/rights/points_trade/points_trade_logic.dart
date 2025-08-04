@@ -1,5 +1,6 @@
 import 'package:boss_im/api/BT.dart';
 import 'package:boss_im/api/org.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/models/BT.dart';
@@ -8,9 +9,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'dart:async';
 
-final user = Get.find<UserLogic>();
-
 class PointsTradeLogic extends GetxController {
+  final user = Get.find<UserLogic>();
+
+  late final BaseListLogic<OrgModel> baseLogic;
+
   var id = TextEditingController().obs;
   var amount = TextEditingController().obs;
   final tradeModel = Rx<TradeModel?>(null);
@@ -19,34 +22,19 @@ class PointsTradeLogic extends GetxController {
   var name = ''.obs;
   var avatar = ''.obs;
   final finishKey = GlobalKey<FormState>();
-  var list = <OrgModel>[].obs;
   var page = 1;
   var size = 10;
-
-  Future<void> getList({bool isRefresh = false}) async {
-    if (isRefresh) page = 1;
-    try {
-      final Map<String, dynamic> params = {
-        'page': page,
-        'size': size,
-      };
-      final List<dynamic> response = await getFriendList(params);
-      print(response);
-      final List<OrgModel> newData =
-          response.map((item) => OrgModel.fromJson(item)).toList();
-      if (isRefresh) {
-        list.value = newData;
-      } else {
-        list.addAll(newData);
-      }
-      page++;
-    } catch (e) {
-      print("Error loading data: $e");
-    }
+  @override
+  void onInit() {
+    baseLogic = BaseListLogic<OrgModel>(fetchData: getList);
+    baseLogic.onRefresh();
+    super.onInit();
   }
 
-  refreshData() {
-    getList(isRefresh: true);
+  Future<List<OrgModel>> getList(int page, int size) async {
+    final Map<String, dynamic> params = {'page': page, 'size': size};
+    final List<dynamic> response = await getFriendList(params);
+    return response.map((item) => OrgModel.fromJson(item)).toList();
   }
 
   Future<void> getInfo() async {

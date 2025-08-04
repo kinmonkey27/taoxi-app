@@ -55,9 +55,9 @@ class UserLogic extends GetxController {
     try {
       final data = await getUserGrade();
       infoModel.value = OrgInfoModel.fromJson(data);
+      print(112);
     } catch (e) {
-      print('错了');
-      print(e);
+      print('错了$e');
     }
   }
 
@@ -68,7 +68,6 @@ class UserLogic extends GetxController {
         'grade_uuid': gradeUuid,
         'org_uuid': infoModel.value!.orgUuid,
       });
-      print(data);
       gradeInfoModel.value = GradeInfoModel.fromJson(data);
     } catch (e) {
       print(e);

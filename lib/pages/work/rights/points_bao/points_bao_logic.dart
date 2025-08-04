@@ -1,11 +1,12 @@
 import 'package:boss_im/api/alive.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/models/alive.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class PointsBaoLogic extends GetxController {
-  var list = <AliveModel>[].obs;
+  late final BaseListLogic<AliveModel> baseLogic;
   final aliveInfoModel = Rx<AliveInfoModel?>(null);
   final finishKey = GlobalKey<FormState>();
   var amount = TextEditingController().obs;
@@ -13,37 +14,18 @@ class PointsBaoLogic extends GetxController {
   var page = 1;
   var size = 10;
   var type = 0.obs;
-
   @override
   void onInit() {
+    baseLogic = BaseListLogic<AliveModel>(fetchData: getList);
+    baseLogic.onRefresh();
     getInfo();
-    refreshData();
     super.onInit();
   }
 
-  Future<void> getList({bool isRefresh = false}) async {
-    if (isRefresh) page = 1;
-    try {
-      final Map<String, dynamic> params = {
-        'page': page,
-        'size': size,
-      };
-      final List<dynamic> response = await getAliveList(params);
-      final List<AliveModel> newData =
-          response.map((item) => AliveModel.fromJson(item)).toList();
-      if (isRefresh) {
-        list.value = newData;
-      } else {
-        list.addAll(newData);
-      }
-      page++;
-    } catch (e) {
-      print("Error loading data: $e");
-    }
-  }
-
-  refreshData() {
-    getList(isRefresh: true);
+  Future<List<AliveModel>> getList(int page, int size) async {
+    final Map<String, dynamic> params = {'page': page, 'size': size};
+    final List<dynamic> response = await getAliveList(params);
+    return response.map((item) => AliveModel.fromJson(item)).toList();
   }
 
   Future<void> getInfo() async {

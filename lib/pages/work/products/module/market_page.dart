@@ -1,15 +1,15 @@
 import 'package:boss_im/components/button.dart';
 import 'package:boss_im/components/divider.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import '../products_logic.dart';
 import 'package:boss_im/utils/public.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MarketPage extends StatelessWidget {
-  final products = Get.find<ProductsLogic>();
+  final logic = Get.find<ProductsLogic>();
   MarketPage({super.key});
 
   @override
@@ -27,21 +27,23 @@ class MarketPage extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: EasyRefresh(
-            onRefresh: products.refreshData,
-            onLoad: products.getList,
-            child: Obx(
-              () => ListView.separated(
+          child: Obx(() {
+            final list = logic.baseLogic.list;
+            return RefreshList(
+              controller: logic.baseLogic.refreshController,
+              onRefresh: logic.baseLogic.onRefresh,
+              onLoading: logic.baseLogic.onLoading,
+              child: ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 separatorBuilder: (context, index) => SizedBox(height: 10.h),
-                itemCount: products.data.length,
+                itemCount: list.length,
                 itemBuilder: (BuildContext context, int index) {
-                  final item = products.data[index];
+                  final item = list[index];
                   return Stack(
                     children: [
                       GestureDetector(
                         onTap: () async {
-                          products.getDetail(item.uuid);
+                          logic.getDetail(item.uuid);
                           Get.toNamed(AppRoutes.marketDetailPage);
                         },
                         behavior: HitTestBehavior.translucent,
@@ -119,7 +121,7 @@ class MarketPage extends StatelessWidget {
                                     padding: 10,
                                     text: 'authorizeNow'.tr,
                                     onPressed: () async {
-                                      await products.getDetail(item.uuid);
+                                      await logic.getDetail(item.uuid);
                                       Get.toNamed(AppRoutes.marketDetailPage);
                                     },
                                   )
@@ -153,8 +155,8 @@ class MarketPage extends StatelessWidget {
                   );
                 },
               ),
-            ),
-          ),
+            );
+          }),
         ),
       ),
     );

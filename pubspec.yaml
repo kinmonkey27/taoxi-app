@@ -23,8 +23,7 @@ dependencies:
   talker_dio_logger: ^4.4.1
   flutter_widget_from_html: ^0.15.3 #富文本
   html: ^0.15.5 #富文本
-  easy_refresh: ^3.4.0 #加载刷新
-  pull_to_refresh: ^2.0.0
+  pull_to_refresh: ^2.0.0 #加载刷新
   package_info_plus: ^8.1.1 #版本信息
   video_player: ^2.9.2 #视频
   card_swiper: ^3.0.1 #轮播图

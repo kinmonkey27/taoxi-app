@@ -1,9 +1,7 @@
 import 'package:boss_im/api/commission.dart';
 import 'package:boss_im/components/list.dart';
-import 'package:boss_im/components/null_page.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/models/contribute.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

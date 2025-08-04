@@ -1,10 +1,10 @@
 import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/components/button.dart';
+import 'package:boss_im/components/list.dart';
 import 'package:boss_im/components/pay.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'points_trade_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
-import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -30,7 +30,7 @@ class _PointsTradePageState extends State<PointsTradePage> {
     trade.premium.value = 0;
     trade.total.value = 0;
     trade.getInfo();
-    trade.refreshData();
+    trade.baseLogic.onRefresh();
     trade.id.value.addListener(() {
       if (_debounce?.isActive ?? false) _debounce!.cancel();
       _debounce = Timer(const Duration(milliseconds: 500), trade.getUser);
@@ -338,7 +338,7 @@ class _PointsTradePageState extends State<PointsTradePage> {
 }
 
 class Friend extends StatelessWidget {
-  final trade = Get.find<PointsTradeLogic>();
+  final logic = Get.find<PointsTradeLogic>();
   Friend({super.key});
 
   @override
@@ -362,43 +362,47 @@ class Friend extends StatelessWidget {
                 title: Text('selectFriend'.tr),
                 centerTitle: true,
                 actions: [
-                  CloseButton(
-                    onPressed: Get.back,
-                  ),
+                  CloseButton(onPressed: Get.back),
                 ],
               ),
-              body: EasyRefresh(
-                onLoad: trade.getList,
-                child: ListView.builder(
-                  itemExtent: 56,
-                  itemCount: trade.list.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final item = trade.list[index];
-                    return ListTile(
-                      leading: ClipOval(
-                        child: Image.network(
-                          item.avatar,
-                          width: 32.w,
-                          height: 32.h,
-                          fit: BoxFit.cover,
+              body: Obx(() {
+                final list = logic.baseLogic.list;
+                return RefreshList(
+                  controller: logic.baseLogic.refreshController,
+                  onRefresh: logic.baseLogic.onRefresh,
+                  onLoading: logic.baseLogic.onLoading,
+                  child: ListView.builder(
+                    itemExtent: 56,
+                    itemCount: list.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      final item = list[index];
+                      return ListTile(
+                        leading: ClipOval(
+                          child: Image.network(
+                            item.avatar,
+                            width: 32.w,
+                            height: 32.h,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      title: Text(item.title),
-                      subtitle: Text(item.numberId.toString()),
-                      trailing: trade.id.value.text == item.numberId.toString()
-                          ? const Icon(
-                              Icons.check,
-                              color: Color(0xff205DFF),
-                            )
-                          : const SizedBox(),
-                      onTap: () {
-                        trade.id.value.text = item.numberId.toString();
-                        Get.back(); // 关闭弹窗
-                      },
-                    );
-                  },
-                ),
-              ),
+                        title: Text(item.title),
+                        subtitle: Text(item.numberId.toString()),
+                        trailing:
+                            logic.id.value.text == item.numberId.toString()
+                                ? const Icon(
+                                    Icons.check,
+                                    color: Color(0xff205DFF),
+                                  )
+                                : const SizedBox(),
+                        onTap: () {
+                          logic.id.value.text = item.numberId.toString();
+                          Get.back(); // 关闭弹窗
+                        },
+                      );
+                    },
+                  ),
+                );
+              }),
             ),
           ),
         );
