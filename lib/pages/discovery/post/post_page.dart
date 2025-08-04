@@ -1,7 +1,6 @@
 import 'package:boss_im/pages/discovery/post/post_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:html/parser.dart' show parse;
 import 'package:get/get.dart';
 import 'package:boss_im/components/list.dart'; // ✅ 导入 RefreshList
@@ -11,10 +10,10 @@ class PostPage extends StatelessWidget {
 
   PostPage({super.key});
 
-  // String extractPlainText(String htmlContent) {
-  //   final document = parse(htmlContent);
-  //   return document.body?.text ?? ''; // 提取body中的纯文本
-  // }
+  String extractPlainText(String htmlContent) {
+    final document = parse(htmlContent);
+    return document.body?.text ?? ''; // 提取body中的纯文本
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,11 +80,10 @@ class PostPage extends StatelessWidget {
                           )
                         ],
                       ),
-                      HtmlWidget(item.content),
                       Container(
                         padding: EdgeInsets.only(top: 8.h),
                         child: Text(
-                          item.content,
+                          extractPlainText(item.content),
                           style: TextStyle(
                               fontSize: 14.w, color: Color(0xff333333)),
                           maxLines: 5,
