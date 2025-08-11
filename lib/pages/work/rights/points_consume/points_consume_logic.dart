@@ -29,13 +29,14 @@ class PointsConsumeLogic extends GetxController {
     }
   }
 
-  Future<void> changeBTT() async {
+  Future<void> changeBTB() async {
     if (amount.value.text.isEmpty) return ToastTitle.showToast('数值不能为空');
     try {
-      await getChangeBTT({'num': amount.value.text});
-      consumeDialog();
+      await getChangeBTB({'num': amount.value.text});
+      consumeDialog('${amount.value.text} BTB', '${consume.value}个消费金');
       amount.value.text = '';
       consume.value = '0';
+      getBalance();
     } catch (e) {
       print("Error loading data: $e");
     }

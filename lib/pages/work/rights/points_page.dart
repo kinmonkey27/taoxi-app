@@ -370,15 +370,25 @@ class Consume extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => ItemBuild(
-        controller: logic.consumeLogic.refreshController,
-        onRefresh: logic.consumeLogic.onRefresh,
-        onLoading: logic.consumeLogic.onLoading,
-        title: '消费金',
-        aspectRatioHeight: 120,
-        assetImagePath: 'assets/images/rights_consume.png',
-        valueText: logic.aliveBalanceModel.value?.shopNum.toString() ?? '0',
-      ),
+      () {
+        final shopNum = logic.aliveBalanceModel.value?.shopNum ?? 0;
+        return ItemBuild(
+          controller: logic.consumeLogic.refreshController,
+          onRefresh: logic.consumeLogic.onRefresh,
+          onLoading: logic.consumeLogic.onLoading,
+          title: '消费金',
+          aspectRatioHeight: 196,
+          assetImagePath: 'assets/images/rights_consume.png',
+          valueText: Text(
+            shopNum.toString(),
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+                fontSize: 28.w,
+                fontWeight: FontWeight.w600,
+                color: Color(0xff1E242E)),
+          ),
+        );
+      },
     );
   }
 }
@@ -389,17 +399,25 @@ class BTT extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => ItemBuild(
+    return Obx(() {
+      final bttNum = logic.aliveBalanceModel.value?.bttNum ?? 0;
+      return ItemBuild(
         controller: logic.bttLogic.refreshController,
         onRefresh: logic.bttLogic.onRefresh,
         onLoading: logic.bttLogic.onLoading,
-        title: '消费金',
-        aspectRatioHeight: 120,
-        assetImagePath: 'assets/images/rights_consume.png',
-        valueText: logic.aliveBalanceModel.value?.shopNum.toString() ?? '0',
-      ),
-    );
+        title: 'BTT',
+        aspectRatioHeight: 100,
+        assetImagePath: 'assets/images/rights_BTT.png',
+        valueText: Text(
+          bttNum.toString(),
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+              fontSize: 28.w,
+              fontWeight: FontWeight.w600,
+              color: Color(0xff1E242E)),
+        ),
+      );
+    });
   }
 }
 
@@ -407,7 +425,7 @@ class ItemBuild extends StatelessWidget {
   final String title;
   final double aspectRatioHeight;
   final String assetImagePath;
-  final String valueText;
+  final Widget valueText;
   final RefreshController controller;
   final VoidCallback onRefresh;
   final VoidCallback onLoading;
@@ -442,7 +460,7 @@ class ItemBuild extends StatelessWidget {
           AspectRatio(
             aspectRatio: 345 / aspectRatioHeight,
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              padding: EdgeInsets.all(20.w),
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(assetImagePath),
@@ -459,98 +477,127 @@ class ItemBuild extends StatelessWidget {
                         color: Color(0xff1E242E).withOpacity(0.8),
                         fontSize: 13.w),
                   ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    valueText,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        fontSize: 28.w,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xff1E242E)),
-                  ),
+                  valueText,
                   if (title == '消费金') ...[
-                    SizedBox(height: 4.h),
-                    Text(
-                      '消费金有效期3个月，请尽快消费',
-                      style: TextStyle(
-                          color: Color(0xff1E242E).withOpacity(0.5),
-                          fontSize: 13.w),
+                    Spacer(),
+                    AuthButton(
+                      text: '兑换BTT',
+                      onPressed: () async {
+                        await Get.toNamed(AppRoutes.pointsBTTPage);
+                      },
                     ),
+                    SizedBox(height: 12.h),
                   ],
                 ],
               ),
             ),
           ),
           SizedBox(height: 10.h),
+          if (title == 'BTT')
+            Row(
+              children: [
+                Expanded(
+                  child: AuthButton(
+                      text: '互转',
+                      onPressed: () async {
+                        if (user.userModel.value!.idAuthStatus == 0) {
+                          authDialog();
+                        } else {
+                          await Get.toNamed(AppRoutes.bttTradePage);
+                        }
+                      }),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: AuthButton(
+                      text: 'BTT收取码',
+                      onPressed: () {
+                        Get.toNamed(AppRoutes.pointsPaymentPage);
+                      }),
+                ),
+              ],
+            ),
+          if (title == 'BTT') SizedBox(height: 10.h),
           Container(
             padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
             decoration: BoxDecoration(
               color: Color(0xffffffff),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Obx(() {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '余额变动记录',
-                    style: TextStyle(
-                      fontSize: 16.w,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xff333333),
+            child: VisibilityDetector(
+              key: const Key('pointsKey'), // 固定 key
+              onVisibilityChanged: (info) {
+                if (info.visibleFraction > 0.5) {
+                  logic.getBalance();
+                  logic.consumeLogic.onRefresh();
+                  logic.bttLogic.onRefresh();
+                }
+              },
+              child: Obx(() {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '余额变动记录',
+                      style: TextStyle(
+                        fontSize: 16.w,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xff333333),
+                      ),
                     ),
-                  ),
-                  ListView.builder(
-                    itemExtent: 64,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: list.length,
-                    itemBuilder: (context, index) {
-                      final item = list[index];
-                      return ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Row(
-                          children: [
-                            Text(
-                              PointsTypeEnum.getLabel(item.changeType),
-                              style: TextStyle(fontSize: 14.w),
-                            ),
-                            if (item.changeType == 'aliveOutDo')
-                              Tooltip(
-                                message:
-                                    '转出申请提交后，当天晚上0点起转出积分将恢复为可用状态，您的贡献值将同步更新',
-                                child: Icon(
-                                  Icons.info,
-                                  color: Color(0xff000000),
-                                  size: 15.w,
-                                ),
-                                padding: EdgeInsets.all(12.w),
-                                margin: EdgeInsets.symmetric(horizontal: 80.w),
-                                decoration: BoxDecoration(
-                                  color: Color(0x99000000),
-                                  borderRadius: BorderRadius.circular(6.w),
-                                ),
-                                triggerMode: TooltipTriggerMode.tap,
+                    ListView.builder(
+                      itemExtent: 64,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: list.length,
+                      itemBuilder: (context, index) {
+                        final item = list[index];
+                        return ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Row(
+                            children: [
+                              Text(
+                                PointsTypeEnum.getLabel(item.changeType),
+                                style: TextStyle(fontSize: 14.w),
                               ),
-                          ],
-                        ),
-                        subtitle: Text(
-                          item.createdAt,
-                          style: TextStyle(
-                            fontSize: 12.w,
-                            color: Color(0xff999999),
+                              if (item.changeType == 'aliveOutDo')
+                                Tooltip(
+                                  message:
+                                      '转出申请提交后，当天晚上0点起转出积分将恢复为可用状态，您的贡献值将同步更新',
+                                  child: Icon(
+                                    Icons.info,
+                                    color: Color(0xff000000),
+                                    size: 15.w,
+                                  ),
+                                  padding: EdgeInsets.all(12.w),
+                                  margin:
+                                      EdgeInsets.symmetric(horizontal: 80.w),
+                                  decoration: BoxDecoration(
+                                    color: Color(0x99000000),
+                                    borderRadius: BorderRadius.circular(6.w),
+                                  ),
+                                  triggerMode: TooltipTriggerMode.tap,
+                                ),
+                            ],
                           ),
-                        ),
-                        trailing: Text(
-                          item.balanceChange,
-                          style: TextStyle(fontSize: 16.w),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              );
-            }),
+                          subtitle: Text(
+                            item.createdAt,
+                            style: TextStyle(
+                              fontSize: 12.w,
+                              color: Color(0xff999999),
+                            ),
+                          ),
+                          trailing: Text(
+                            item.balanceChange,
+                            style: TextStyle(fontSize: 16.w),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                );
+              }),
+            ),
           ),
         ],
       ),

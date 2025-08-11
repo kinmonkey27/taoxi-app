@@ -2,8 +2,32 @@ import '../utils/access_request.dart';
 
 final AccessRequest apiService = AccessRequest();
 
-///BTT兑换消费金
+///兑换BTT手续费
+Future getTradeRate() async {
+  final response = await apiService.get('btt/transfer/rate');
+  return response!.data;
+}
+
+///BTT转账
+Future tradeBtt(Map<String, dynamic> data) async {
+  final response = await apiService.post('btt/transfer/create', data: data);
+  return response!.data;
+}
+
+///消费金兑换BTT数量
+Future getBttRate(Map<String, dynamic> data) async {
+  final response = await apiService.get('btt/toBttRate', data: data);
+  return response!.data;
+}
+
+///消费金兑换BTT
 Future getChangeBTT(Map<String, dynamic> data) async {
+  final response = await apiService.post('btt/toBtt', data: data);
+  return response!.data;
+}
+
+///BTB兑换消费金
+Future getChangeBTB(Map<String, dynamic> data) async {
   final response = await apiService.post('btt/changeBtt', data: data);
   return response!.data;
 }

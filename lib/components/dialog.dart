@@ -1,7 +1,6 @@
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/pages/home/home_logic.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_logic.dart';
-import 'package:boss_im/pages/work/rights/points_consume/points_consume_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -177,13 +176,11 @@ Future<void> businessDialog() async {
 }
 
 ///消费金购买
-Future<void> consumeDialog() async {
-  final logic = Get.find<PointsConsumeLogic>();
+Future<void> consumeDialog(BTB, consume) async {
   await showDialog(
     icon: Image.asset('assets/images/business_CREATED.png', width: 64.w),
     title: '兑换成功',
-    content:
-        '${logic.amount.value.text}BTB已兑换为${logic.consume.value} 个消费金，请尽快消费～',
+    content: '$BTB已兑换为$consume，请尽快消费～',
     cancelText: '继续兑换',
     confirmText: '去消费',
     onConfirm: () {

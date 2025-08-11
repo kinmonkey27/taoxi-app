@@ -4,9 +4,13 @@ import 'package:boss_im/pages/settings/account/logoff/logoff_account_page.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_binding.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_detail_page.dart';
 import 'package:boss_im/pages/work/license/license_page.dart';
+import 'package:boss_im/pages/work/rights/BTT_trade/BTT_trade_binding.dart';
+import 'package:boss_im/pages/work/rights/BTT_trade/BTT_trade_page.dart';
 import 'package:boss_im/pages/work/rights/points_bao/points_bao_binding.dart';
 import 'package:boss_im/pages/work/rights/points_bao/points_bao_trade_page.dart';
 import 'package:boss_im/pages/work/rights/points_binding.dart';
+import 'package:boss_im/pages/work/rights/points_btt/points_BTT_binding.dart';
+import 'package:boss_im/pages/work/rights/points_btt/points_BTT_page.dart';
 import 'package:boss_im/pages/work/rights/points_consume/points_consume_binding.dart';
 import 'package:boss_im/pages/work/rights/points_consume/points_consume_page.dart';
 import 'package:boss_im/pages/work/rights/points_trade/points_payment_page.dart';
@@ -202,6 +206,16 @@ class AppPages {
       name: AppRoutes.pointsConsumePage,
       page: () => const PointsConsumePage(),
       binding: PointsConsumeBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.pointsBTTPage,
+      page: () => const PointsBttPage(),
+      binding: PointsBttBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.bttTradePage,
+      page: () => const BttTradePage(),
+      binding: BttTradeBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.authPage,

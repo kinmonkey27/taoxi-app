@@ -1,5 +1,6 @@
 import 'package:boss_im/components/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/pages/work/rights/BTT_trade/BTT_trade_logic.dart';
 import 'package:boss_im/pages/work/rights/points_bao/points_bao_logic.dart';
 import 'package:boss_im/pages/work/rights/points_trade/points_trade_logic.dart';
 import 'package:boss_im/pages/work/products/products_logic.dart';
@@ -103,6 +104,9 @@ class PinCodeExampleState extends State<PinCodeExample> {
               break;
             case 2:
               Get.find<ProductsLogic>().createProduct(v);
+              break;
+            case 3:
+              Get.find<BttTradeLogic>().transfer(v);
               break;
             default:
               break;

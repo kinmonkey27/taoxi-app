@@ -21,20 +21,13 @@ class PointsPaymentPage extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
           image: const DecorationImage(
-              image:
-                  AssetImage('assets/images/payment_code.png'),
+              image: AssetImage('assets/images/payment_code.png'),
               fit: BoxFit.fitHeight),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: EdgeInsetsDirectional.symmetric(vertical: 12.h),
-              child: const Text(
-                'BTB收款码',
-                style: TextStyle(color: Color(0xff999999)),
-              ),
-            ),
+            SizedBox(height: 32.h),
             Container(
               padding: EdgeInsetsDirectional.symmetric(
                   horizontal: 44.w, vertical: 12.h),

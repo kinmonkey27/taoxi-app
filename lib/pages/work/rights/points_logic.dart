@@ -48,28 +48,6 @@ class PointsLogic extends GetxController {
     return response.map((item) => RightsModel.fromJson(item)).toList();
   }
 
-  Future<List<dynamic>> getList(int page, int size) async {
-    final Map<String, dynamic> params = {'page': page, 'size': size};
-    switch (user.index.value) {
-      case 0:
-        print(0);
-        final List<dynamic> response = await getBTRecordList(params);
-        return response.map((item) => PointChangeModel.fromJson(item)).toList();
-      case 1:
-        print(1);
-        final List<dynamic> response = await getConsumeRecordList(params);
-        print(response);
-        return response.map((item) => RightsModel.fromJson(item)).toList();
-      case 2:
-        print(2);
-        final List<dynamic> response = await getBTTRecordList(params);
-        return response.map((item) => RightsModel.fromJson(item)).toList();
-      default:
-        print(3);
-        return [];
-    }
-  }
-
   Future<void> getBalance() async {
     try {
       final data = await getAliveBalance();

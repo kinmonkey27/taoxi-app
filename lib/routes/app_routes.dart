@@ -33,6 +33,8 @@ abstract class AppRoutes {
   static const pointsRightsPage = '/points_rights_page';
   static const pointsBaoTradePage = '/points_bao_trade_page';
   static const pointsConsumePage = '/points_consume_page';
+  static const pointsBTTPage = '/points_BTT_page';
+  static const bttTradePage = '/btt_trade_page';
 
   /// discovery页
   static const partnerPage = '/partner_page';

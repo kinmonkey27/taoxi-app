@@ -151,7 +151,7 @@ class _PointsBaoTradePageState extends State<PointsConsumePage> {
           child: SafeArea(
             child: AuthButton(
               text: '确认兑换',
-              onPressed: logic.changeBTT,
+              onPressed: logic.changeBTB,
             ),
           ),
         ),
