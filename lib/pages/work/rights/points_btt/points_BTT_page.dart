@@ -31,107 +31,113 @@ class _PointsBaoTradePageState extends State<PointsBttPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => Scaffold(
-        appBar: AppBar(
-          title: Text('兑换BTT'),
-        ),
-        body: ListView(
-          padding: EdgeInsets.all(10.w),
-          children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 17.h),
-              decoration: BoxDecoration(
-                color: Color(0xffffffff),
-                borderRadius: BorderRadius.circular(15.r),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '兑换数值',
-                    style: TextStyle(
-                        color: Color(0xff333333), fontWeight: FontWeight.w600),
-                  ),
-                  SizedBox(height: 20.h),
-                  Form(
-                    key: logic.consumeKey,
-                    child: TextFormField(
-                      controller: logic.amount.value,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: '请输入',
-                        hintStyle: TextStyle(
-                            color: const Color(0x301E242E), fontSize: 14.w),
-                      ),
-                      keyboardType:
-                          const TextInputType.numberWithOptions(decimal: true),
-                      inputFormatters: <TextInputFormatter>[
-                        FilteringTextInputFormatter.allow(
-                            RegExp(r'^\d*\.?\d{0,2}')),
-                      ],
-                      validator: (value) {
-                        if (value == null || value.isEmpty) return '数值不能为空';
-                        if (double.parse(value) >
-                            logic.aliveBalanceModel.value!.aliveNum) {
-                          return 'BTB可用余额不足';
-                        }
-                        return null;
-                      },
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Obx(
+        () => Scaffold(
+          appBar: AppBar(
+            title: Text('兑换BTT'),
+          ),
+          body: ListView(
+            padding: EdgeInsets.all(10.w),
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 17.h),
+                decoration: BoxDecoration(
+                  color: Color(0xffffffff),
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '兑换数值',
+                      style: TextStyle(
+                          color: Color(0xff333333),
+                          fontWeight: FontWeight.w600),
                     ),
-                  ),
-                  const DividerLine(padding: 0),
-                  SizedBox(height: 14.h),
-                  Text(
-                      '账户兑换消费金：${logic.aliveBalanceModel.value?.shopNum ?? 0} '),
-                ],
+                    SizedBox(height: 20.h),
+                    Form(
+                      key: logic.consumeKey,
+                      child: TextFormField(
+                        controller: logic.amount.value,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: '请输入',
+                          hintStyle: TextStyle(
+                              color: const Color(0x301E242E), fontSize: 14.w),
+                        ),
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
+                        inputFormatters: <TextInputFormatter>[
+                          FilteringTextInputFormatter.allow(
+                              RegExp(r'^\d*\.?\d{0,2}')),
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) return '数值不能为空';
+                          if (double.parse(value) >
+                              logic.aliveBalanceModel.value!.aliveNum) {
+                            return 'BTB可用余额不足';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    const DividerLine(padding: 0),
+                    SizedBox(height: 14.h),
+                    Text(
+                        '账户兑换消费金：${logic.aliveBalanceModel.value?.shopNum ?? 0} '),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(height: 10.h),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 17.h),
-              decoration: BoxDecoration(
-                color: Color(0xffffffff),
-                borderRadius: BorderRadius.circular(15.r),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '可兑换BTT',
-                    style: TextStyle(
-                        color: Color(0xff333333), fontWeight: FontWeight.w600),
-                  ),
-                  SizedBox(height: 20.h),
-                  const DividerLine(padding: 0),
-                  SizedBox(height: 14.h),
-                  Text(
-                    logic.consume.value,
-                    style: TextStyle(
-                        color: Color(0xff333333), fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        bottomNavigationBar: Container(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
-          decoration: const BoxDecoration(
-            color: Color(0xffffffff),
-            boxShadow: [
-              BoxShadow(
-                color: Color(0xffDFDFDF),
-                spreadRadius: .2,
+              SizedBox(height: 10.h),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 17.h),
+                decoration: BoxDecoration(
+                  color: Color(0xffffffff),
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '可兑换BTT',
+                      style: TextStyle(
+                          color: Color(0xff333333),
+                          fontWeight: FontWeight.w600),
+                    ),
+                    SizedBox(height: 20.h),
+                    const DividerLine(padding: 0),
+                    SizedBox(height: 14.h),
+                    Text(
+                      logic.consume.value,
+                      style: TextStyle(
+                          color: Color(0xff333333),
+                          fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-          child: SafeArea(
-            child: AuthButton(
-              text: '确认兑换',
-              onPressed: logic.changeBTT,
+          bottomNavigationBar: Container(
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
+            decoration: const BoxDecoration(
+              color: Color(0xffffffff),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0xffDFDFDF),
+                  spreadRadius: .2,
+                ),
+              ],
+            ),
+            child: SafeArea(
+              child: AuthButton(
+                text: '确认兑换',
+                onPressed: logic.changeBTT,
+              ),
             ),
           ),
         ),
