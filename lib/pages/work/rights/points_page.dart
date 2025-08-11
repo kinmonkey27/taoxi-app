@@ -40,11 +40,7 @@ class PointsPage extends StatelessWidget {
                 Tab(text: '消费金'),
                 Tab(text: 'BTT'),
               ],
-              onTap: (index) async {
-                print(index);
-                user.index.value = index;
-                await points.getBalance();
-              },
+              onTap: (index) => user.index.value = index,
             ),
           ),
           body: Container(
@@ -59,9 +55,36 @@ class PointsPage extends StatelessWidget {
               child: TabBarView(
                 physics: NeverScrollableScrollPhysics(),
                 children: <Widget>[
-                  BTB(),
-                  Consume(),
-                  BTT(),
+                  VisibilityDetector(
+                    key: const Key('Key'), // 固定 key
+                    onVisibilityChanged: (info) {
+                      if (info.visibleFraction > 0.5) {
+                        user.getGrade();
+                        points.btbLogic.onRefresh();
+                      }
+                    },
+                    child: BTB(),
+                  ),
+                  VisibilityDetector(
+                    key: const Key('consumeKey'), // 固定 key
+                    onVisibilityChanged: (info) {
+                      if (info.visibleFraction > 0.5) {
+                        points.getBalance();
+                        points.consumeLogic.onRefresh();
+                      }
+                    },
+                    child: Consume(),
+                  ),
+                  VisibilityDetector(
+                    key: const Key('BTTKey'), // 固定 key
+                    onVisibilityChanged: (info) {
+                      if (info.visibleFraction > 0.5) {
+                        points.getBalance();
+                        points.bttLogic.onRefresh();
+                      }
+                    },
+                    child: BTT(),
+                  ),
                 ],
               ),
             ),
@@ -80,15 +103,8 @@ class BTB extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return VisibilityDetector(
-      key: const Key('Key'), // 固定 key
-      onVisibilityChanged: (info) {
-        if (info.visibleFraction > 0.5) {
-          user.getGrade();
-          logic.btbLogic.onRefresh();
-        }
-      },
-      child: Obx(() {
+    return Obx(
+      () {
         return RefreshList(
           controller: logic.btbLogic.refreshController,
           onRefresh: logic.btbLogic.onRefresh,
@@ -334,7 +350,7 @@ class BTB extends StatelessWidget {
             ],
           ),
         );
-      }),
+      },
     );
   }
 
@@ -527,11 +543,11 @@ class ItemBuild extends StatelessWidget {
             child: VisibilityDetector(
               key: const Key('pointsKey'), // 固定 key
               onVisibilityChanged: (info) {
-                if (info.visibleFraction > 0.5) {
-                  logic.getBalance();
-                  logic.consumeLogic.onRefresh();
-                  logic.bttLogic.onRefresh();
-                }
+                // if (info.visibleFraction > 0.5) {
+                //   logic.getBalance();
+                //   logic.consumeLogic.onRefresh();
+                //   logic.bttLogic.onRefresh();
+                // }
               },
               child: Obx(() {
                 return Column(

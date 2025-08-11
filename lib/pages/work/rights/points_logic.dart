@@ -20,12 +20,12 @@ class PointsLogic extends GetxController {
   @override
   void onInit() {
     btbLogic = BaseListLogic<PointChangeModel>(fetchData: getBTB);
-    btbLogic.onRefresh();
+    // btbLogic.onRefresh();
     consumeLogic = BaseListLogic<RightsModel>(fetchData: getConsume);
-    consumeLogic.onRefresh();
+    // consumeLogic.onRefresh();
     bttLogic = BaseListLogic<RightsModel>(fetchData: getBTT);
-    bttLogic.onRefresh();
-    getBalance();
+    // bttLogic.onRefresh();
+    // getBalance();
     user.getGrade();
     super.onInit();
   }

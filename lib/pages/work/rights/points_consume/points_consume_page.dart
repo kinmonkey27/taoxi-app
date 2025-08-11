@@ -88,27 +88,8 @@ class _PointsBaoTradePageState extends State<PointsConsumePage> {
                     ),
                     const DividerLine(padding: 0),
                     SizedBox(height: 14.h),
-                    Row(
-                      children: [
-                        Text(
-                            '账户兑换BTB：${logic.aliveBalanceModel.value?.balance ?? 0} '),
-                        Spacer(),
-                        GestureDetector(
-                          onTap: () {
-                            logic.amount.value.text = logic
-                                .aliveBalanceModel.value!.balance
-                                .toString();
-                          },
-                          child: Text(
-                            '全部',
-                            style: TextStyle(
-                              color: Color(0xff2455FF),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
+                    Text(
+                        '账户兑换BTB：${logic.aliveBalanceModel.value?.balance ?? 0} '),
                   ],
                 ),
               ),

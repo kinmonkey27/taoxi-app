@@ -76,10 +76,6 @@ class _PointsBaoTradePageState extends State<PointsBttPage> {
                         ],
                         validator: (value) {
                           if (value == null || value.isEmpty) return '数值不能为空';
-                          if (double.parse(value) >
-                              logic.aliveBalanceModel.value!.aliveNum) {
-                            return 'BTB可用余额不足';
-                          }
                           return null;
                         },
                       ),
@@ -87,7 +83,7 @@ class _PointsBaoTradePageState extends State<PointsBttPage> {
                     const DividerLine(padding: 0),
                     SizedBox(height: 14.h),
                     Text(
-                        '账户兑换消费金：${logic.aliveBalanceModel.value?.shopNum ?? 0} '),
+                        '账户兑换BTT：${logic.aliveBalanceModel.value?.shopNum ?? 0} '),
                   ],
                 ),
               ),
