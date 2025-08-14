@@ -10,7 +10,7 @@ class PointsBaoLogic extends GetxController {
   final aliveInfoModel = Rx<AliveInfoModel?>(null);
   final finishKey = GlobalKey<FormState>();
   var amount = TextEditingController().obs;
-
+  final aliveBalanceModel = Rx<AliveBalanceModel?>(null);
   var page = 1;
   var size = 10;
   var type = 0.obs;
@@ -44,6 +44,15 @@ class PointsBaoLogic extends GetxController {
       ToastTitle.showToast('${type.value == 0 ? '转出' : '存入'}成功');
       Get.back();
       Get.back();
+    } catch (e) {
+      print("Error loading data: $e");
+    }
+  }
+
+  Future<void> getBalance() async {
+    try {
+      final data = await getAliveBalance();
+      aliveBalanceModel.value = AliveBalanceModel.fromJson(data);
     } catch (e) {
       print("Error loading data: $e");
     }

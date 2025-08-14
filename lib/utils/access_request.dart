@@ -69,7 +69,7 @@ class AccessRequest {
   }
 
   bool _shouldSendRequest(String endpoint,
-      {Duration cooldown = const Duration(seconds: 1)}) {
+      {Duration cooldown = const Duration(milliseconds: 300)}) {
     final now = DateTime.now();
     if (_lastRequestMap.containsKey(endpoint)) {
       final lastTime = _lastRequestMap[endpoint]!;

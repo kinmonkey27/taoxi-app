@@ -130,6 +130,7 @@ class PointsRightsPage extends StatelessWidget {
                                 GestureDetector(
                                   onTap: () {
                                     logic.type.value = 0;
+                                    logic.getBalance();
                                     Get.toNamed(AppRoutes.pointsBaoTradePage);
                                   },
                                   child: Container(
@@ -154,6 +155,7 @@ class PointsRightsPage extends StatelessWidget {
                                 GestureDetector(
                                   onTap: () {
                                     logic.type.value = 1;
+                                    logic.getBalance();
                                     Get.toNamed(AppRoutes.pointsBaoTradePage);
                                   },
                                   child: Container(

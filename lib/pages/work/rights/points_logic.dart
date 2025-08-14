@@ -26,7 +26,7 @@ class PointsLogic extends GetxController {
     bttLogic = BaseListLogic<RightsModel>(fetchData: getBTT);
     // bttLogic.onRefresh();
     // getBalance();
-    user.getGrade();
+    // user.getGrade();
     super.onInit();
   }
 
