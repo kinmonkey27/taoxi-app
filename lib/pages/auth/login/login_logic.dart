@@ -11,8 +11,6 @@ import 'package:flutter/material.dart';
 import 'dart:io';
 
 class LoginLogic extends GetxController {
-  final user = Get.find<UserLogic>();
-  final logic = Get.find<DownloadLogic>();
   final loginKey = GlobalKey<FormState>();
   var phone = ''.obs;
   var password = ''.obs;
@@ -43,9 +41,6 @@ class LoginLogic extends GetxController {
         });
         await SpUtil.putString('token', data['access_token']);
         SpUtil.putBool('loginState', true);
-        user.getInfo();
-        user.getGrade();
-        logic.getVersion();
         AppNavigator.startMain();
         if (isRemember.value) {
           SpUtil.putString('phone', phone.value);
