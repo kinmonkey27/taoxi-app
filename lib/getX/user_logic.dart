@@ -17,11 +17,8 @@ class UserLogic extends GetxController {
 
   @override
   void onInit() {
-    var loginState = SpUtil.getBool('loginState');
-    if (loginState == true) {
-      getInfo();
-      getGrade();
-    }
+    getInfo();
+    getGrade();
     super.onInit();
   }
 

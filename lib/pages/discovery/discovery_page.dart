@@ -7,9 +7,7 @@ import 'package:get/get.dart';
 import 'package:sp_util/sp_util.dart';
 
 class DiscoveryPage extends StatelessWidget {
-  final user = Get.find<UserLogic>();
-
-  DiscoveryPage({super.key});
+  const DiscoveryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -43,19 +41,6 @@ class DiscoveryPage extends StatelessWidget {
         "title": "event".tr,
         "trailing": "bossProfile".tr,
         "page": AppRoutes.eventsPage
-      },
-      {
-        "icon": "assets/images/icons/discovery_shop.png",
-        "title": 'mall'.tr,
-        "trailing": "商家招募中",
-        "page": AppRoutes.webViewPage,
-        "argument": {
-          'title': '商城',
-          // 'url': 'https://shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
-          'url':
-              'http://192.168.31.170:8080/h5/?token=${SpUtil.getString('token')}',
-          // 'url': 'http://test-shop.bosshome.cn/h5/?token=${SpUtil.getString('token')}',
-        }
       },
     ];
     final list = [
@@ -107,10 +92,7 @@ class DiscoveryPage extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final item = pageList[index];
                   return GestureDetector(
-                    onTap: () => Get.toNamed(
-                      item['page'],
-                      arguments: item['argument'],
-                    ),
+                    onTap: () => Get.toNamed(item['page']),
                     behavior: HitTestBehavior.translucent,
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 12.w),

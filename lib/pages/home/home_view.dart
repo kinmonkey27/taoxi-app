@@ -2,6 +2,7 @@ import 'package:boss_im/pages/boss/boss_logic.dart';
 import 'package:boss_im/pages/business/business_page.dart';
 import 'package:boss_im/pages/discovery/discovery_page.dart';
 import 'package:boss_im/pages/boss/boss_page.dart';
+import 'package:boss_im/pages/tribe/tribe_page.dart';
 import 'package:boss_im/pages/work/work_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,10 +34,17 @@ class HomePage extends StatelessWidget {
           'badgeCount': 0,
         },
         {
+          'icon': 'assets/images/icons/tabBar_tribe.png',
+          'activeIcon': 'assets/images/icons/tabBar_tribe_change.png',
+          'label': '部落'.tr,
+          'page': const TribePage(),
+          'badgeCount': 0,
+        },
+        {
           'icon': 'assets/images/icons/tabBar_discovery.png',
           'activeIcon': 'assets/images/icons/tabBar_discovery_change.png',
           'label': 'discover'.tr,
-          'page': DiscoveryPage(),
+          'page': const DiscoveryPage(),
           'badgeCount': 0,
         },
         {

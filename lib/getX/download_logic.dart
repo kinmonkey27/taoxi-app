@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:sp_util/sp_util.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 import 'package:boss_im/api/helper.dart';
@@ -23,10 +22,7 @@ class DownloadLogic extends GetxController {
 
   @override
   void onInit() {
-    var loginState = SpUtil.getBool('loginState');
-    if (loginState == true) {
-      getVersion();
-    }
+    getVersion();
     super.onInit();
   }
 

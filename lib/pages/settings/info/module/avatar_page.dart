@@ -29,7 +29,7 @@ class AvatarPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                       color: const Color(0xffffffff),
                     ),
-                    height: 200.h,
+                    height: 180.h,
                     child: SafeArea(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,

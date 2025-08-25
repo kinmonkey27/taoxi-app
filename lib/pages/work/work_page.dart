@@ -1,5 +1,6 @@
 import 'package:boss_im/components/dialog.dart';
 import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/pages/tribe/tribe_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,11 @@ final List<Map<String, dynamic>> systemList = [
     'icon': 'mine_task',
     'title': '任务中心',
     'page': AppRoutes.btTaskPage,
+  },
+  {
+    'icon': 'mine_task',
+    'title': '我的部落',
+    'page': AppRoutes.tribePage,
   },
   {
     'icon': 'mine_web',
@@ -81,6 +87,7 @@ var style = TextStyle(
 
 class WorkPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
+  final tribe = Get.find<TribeLogic>();
   WorkPage({super.key});
 
   final RefreshController refreshController =
@@ -423,13 +430,20 @@ class WorkPage extends StatelessWidget {
               final item = list[index];
 
               return InkWell(
-                onTap: () {
+                onTap: () async {
                   if (title != null &&
                       user.userModel.value?.idAuthStatus == 0) {
                     authDialog();
                     return;
                   }
                   switch (item['title']) {
+                    case '我的部落':
+                      tribe.type.value = 1;
+                      tribe.baseLogic.onRefresh();
+                      await Get.toNamed(item['page']);
+                      tribe.type.value = 0;
+                      tribe.baseLogic.onRefresh();
+                      break;
                     case '官网':
                       launchUrl(Uri.parse('https://app.bosshome.cn/'));
                       break;

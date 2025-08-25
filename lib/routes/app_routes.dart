@@ -26,6 +26,10 @@ abstract class AppRoutes {
   static const businessAmountPage = '/business_amount_page';
   static const businessPayPage = '/business_pay_page';
 
+  static const tribePage = '/tribe_page';
+  static const tribeCreatePage = '/tribe_create_page';
+  static const myTribePage = '/my_tribe_page';
+
   /// fortune页
   static const pointsPage = '/points_page';
   static const pointsPaymentPage = '/points_payment_page';

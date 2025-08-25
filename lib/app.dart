@@ -123,7 +123,7 @@ class ChatApp extends StatelessWidget {
 class InitBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put(DownloadLogic());
-    Get.put(UserLogic());
+    // Get.put(DownloadLogic());
+    // Get.put(UserLogic());
   }
 }

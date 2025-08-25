@@ -3,6 +3,8 @@ import 'package:boss_im/pages/settings/account/account_page.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_account_page.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_binding.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_detail_page.dart';
+import 'package:boss_im/pages/tribe/tribe_create_page.dart';
+import 'package:boss_im/pages/tribe/tribe_page.dart';
 import 'package:boss_im/pages/work/license/license_page.dart';
 import 'package:boss_im/pages/work/rights/BTT_trade/BTT_trade_binding.dart';
 import 'package:boss_im/pages/work/rights/BTT_trade/BTT_trade_page.dart';
@@ -182,6 +184,14 @@ class AppPages {
     _pageBuilder(
       name: AppRoutes.businessPayPage,
       page: () => BusinessPayPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.tribePage,
+      page: () => TribePage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.tribeCreatePage,
+      page: () => const TribeCreatePage(),
     ),
     _pageBuilder(
       name: AppRoutes.pointsPage,
