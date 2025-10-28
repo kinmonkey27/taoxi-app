@@ -1,4 +1,4 @@
-import 'package:boss_im/components/list.dart';
+import 'package:boss_im/widget/list.dart';
 import 'package:boss_im/models/partner.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:get/get.dart';

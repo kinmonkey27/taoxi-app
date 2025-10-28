@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:boss_im/components/toast.dart';
+import 'package:boss_im/widget/toast.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
@@ -20,9 +20,10 @@ class Public {
   }) {
     return InputDecoration(
       hintText: hintText,
-      hintStyle: const TextStyle(
-        color: Color(0xffcccccc),
+      hintStyle: TextStyle(
+        color: const Color(0xffcccccc),
         fontWeight: FontWeight.normal,
+        fontSize: 15.w,
       ),
       enabledBorder: const UnderlineInputBorder(
         borderSide: BorderSide(
@@ -31,7 +32,7 @@ class Public {
       ),
       focusedBorder: const UnderlineInputBorder(
         borderSide: BorderSide(
-          color: Color(0xff2455FF),
+          color: Color(0xffFFCD01),
         ),
       ),
       errorBorder: const UnderlineInputBorder(
@@ -46,6 +47,7 @@ class Public {
       ),
       prefixIcon: prefixIcon,
       suffixIcon: suffixIcon,
+      contentPadding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 10.w),
     );
   }
 }
@@ -53,7 +55,7 @@ class Public {
 TextSpan buildProtocolLink(String text, String code) {
   return TextSpan(
     text: text,
-    style: TextStyle(color: Color(0xff2455FF)),
+    style: TextStyle(color: Color(0xff333333)),
     recognizer: TapGestureRecognizer()
       ..onTap = () {
         Get.toNamed(AppRoutes.protocolDetailPage, arguments: {'code': code});
@@ -95,7 +97,7 @@ formatNumber(String number) {
 }
 
 ///复制
-Future<void> copy(String text) async {
+Future<void> copy(text) async {
   await Clipboard.setData(
     ClipboardData(text: text),
   );

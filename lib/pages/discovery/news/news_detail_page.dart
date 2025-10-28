@@ -1,4 +1,4 @@
-import 'package:boss_im/components/button.dart';
+import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/pages/discovery/news/news_logic.dart';
 import 'package:boss_im/utils/public.dart';

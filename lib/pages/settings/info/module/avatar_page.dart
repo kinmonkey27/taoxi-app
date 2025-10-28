@@ -1,4 +1,5 @@
 import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/widget/divider.dart';
 import '../info_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,18 +36,19 @@ class AvatarPage extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           ListTile(
-                            title: Center(child: Text('takePhoto'.tr)),
+                            contentPadding: EdgeInsets.symmetric(vertical: 2.h),
+                            title: Center(
+                                child: Text(
+                              'takePhoto'.tr,
+                            )),
                             onTap: () {
                               Navigator.pop(context);
                               logic.pickImage(ImageSource.camera);
                             },
                           ),
-                          const Divider(
-                            height: 0,
-                            thickness: 0.4,
-                            color: Color(0xffcccccc),
-                          ),
+                          DividerLine(),
                           ListTile(
+                            contentPadding: EdgeInsets.symmetric(vertical: 2.h),
                             title: Center(child: Text('selectFromGallery'.tr)),
                             onTap: () {
                               Navigator.pop(context);

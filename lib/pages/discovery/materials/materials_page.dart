@@ -1,4 +1,4 @@
-import 'package:boss_im/components/list.dart';
+import 'package:boss_im/widget/list.dart';
 
 import 'materials_logic.dart';
 import 'package:boss_im/utils/public.dart';

@@ -1,0 +1,286 @@
+import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/pages/shop/order/order_create_logic.dart';
+import 'package:boss_im/routes/app_pages.dart';
+import 'package:boss_im/utils/public.dart';
+import 'package:boss_im/widget/button.dart';
+import 'package:boss_im/widget/divider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+class OrderCreatePage extends StatelessWidget {
+  // final user = Get.find<UserLogic>();
+  final logic = Get.find<OrderCreateLogic>();
+  final refreshController = RefreshController(initialRefresh: false);
+  OrderCreatePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('确认订单'),
+      ),
+      body: ListView(
+        padding: EdgeInsets.all(10.w),
+        children: [
+          address(),
+          SizedBox(height: 10.h),
+          goods(),
+          Container(
+            padding: EdgeInsets.all(10.w),
+            child: Text(
+              '请选择付款方式',
+              style: TextStyle(fontSize: 12.w, color: Colors.grey[700]),
+            ),
+          ),
+          pay(),
+        ],
+      ),
+      bottomNavigationBar: bottomNavigation(),
+    );
+  }
+
+  Widget address() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 30.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+      child: Row(
+        children: [
+          Image.asset(
+            'assets/images/icons/address.png',
+            width: 16.w,
+          ),
+          SizedBox(width: 12.w),
+          Text(
+            '添加收货地址',
+            style: TextStyle(
+              fontSize: 16.w,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Spacer(),
+          Icon(Icons.chevron_right)
+        ],
+      ),
+    );
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 15.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Image.asset(
+                'assets/images/icons/address.png',
+                width: 16.w,
+              ),
+              SizedBox(width: 12.w),
+              Text(
+                '大炮',
+                style: TextStyle(
+                  fontSize: 16.w,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Text(
+                '1313141414',
+              ),
+              Spacer(),
+              Icon(Icons.chevron_right)
+            ],
+          ),
+          SizedBox(height: 4.h),
+          Container(
+            padding: EdgeInsets.only(left: 28.w),
+            child: Text('浙江省杭州市滨江区西兴街道官河社区玲珑府1幢2单元1201'),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget goods() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 15.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 80.h,
+            child: Row(
+              children: [
+                Image.asset(
+                  'assets/images/shop_bg.png',
+                  width: 80.w,
+                  fit: BoxFit.fill,
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '日本进口厨房清洁刷锅刷洗碗刷天…',
+                        style: TextStyle(
+                          fontSize: 15.w,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        '鬃毛刷单只装',
+                        style: TextStyle(fontSize: 13.w, color: Colors.grey),
+                      ),
+                      Spacer(),
+                      Row(
+                        children: [
+                          Text(
+                            '¥159.00',
+                            style: TextStyle(fontWeight: FontWeight.w500),
+                          ),
+                          Spacer(),
+                          Text(
+                            'x 1',
+                            style: TextStyle(fontWeight: FontWeight.w500),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 30.h),
+          Row(
+            children: [
+              Text(
+                '配送方式',
+                style: TextStyle(color: Colors.grey),
+              ),
+              Spacer(),
+              Text('配送方式'),
+            ],
+          ),
+          SizedBox(height: 8.h),
+          Row(
+            children: [
+              Text(
+                '买家留言',
+                style: TextStyle(color: Colors.grey),
+              ),
+              Spacer(),
+              Text('配送方式'),
+            ],
+          ),
+          SizedBox(height: 15.h),
+          DividerLine(padding: 0),
+          SizedBox(height: 15.h),
+          Row(
+            children: [
+              Spacer(),
+              Text(
+                '共计2件 合计：',
+                style: TextStyle(fontSize: 12.w),
+              ),
+              Text(
+                '¥159.00',
+                style: TextStyle(fontWeight: FontWeight.w500),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget pay() {
+    return Obx(
+      () => Container(
+        padding: EdgeInsets.all(15.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10.r),
+        ),
+        child: Column(
+            children: List.generate(
+          logic.payList.length,
+          (index) {
+            final item = logic.payList[index];
+            final isSelected = logic.selectedIndex.value == index;
+            return Column(
+              children: [
+                InkWell(
+                  onTap: () => logic.selectedIndex.value = index,
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        'assets/images/icons/${item['icon']}.png',
+                        width: 18.w,
+                      ),
+                      SizedBox(width: 10.w),
+                      Text(item['name']!),
+                      Spacer(),
+                      Image.asset(
+                        'assets/images/icons/${isSelected ? 'check_true' : 'check_false'}.png',
+                        width: 16.w,
+                      ),
+                    ],
+                  ),
+                ),
+                if (index < logic.payList.length - 1)
+                  Divider(
+                    thickness: .5.h,
+                    color: Colors.grey[200],
+                    height: 32.h,
+                    indent: 28.w,
+                  ),
+              ],
+            );
+          },
+        )),
+      ),
+    );
+  }
+
+  Widget bottomNavigation() {
+    return Container(
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 36.h),
+      color: Colors.white,
+      child: Row(
+        children: [
+          Text(
+            '应付：',
+            style: TextStyle(fontSize: 12.w),
+          ),
+          Text(
+            '¥159.00',
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 19.w),
+          ),
+          const Spacer(),
+          SizedBox(
+            width: 110.w,
+            child: ConfirmButton(
+              isPadding: false,
+              text: '立即提交',
+              onPressed: logic.goResult,
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

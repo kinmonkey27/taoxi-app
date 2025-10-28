@@ -1,6 +1,6 @@
-import 'package:boss_im/components/dialog.dart';
-import 'package:boss_im/components/divider.dart';
-import 'package:boss_im/components/rowTile.dart';
+import 'package:boss_im/widget/dialog.dart';
+import 'package:boss_im/widget/divider.dart';
+import 'package:boss_im/widget/rowTile.dart';
 import 'package:boss_im/getX/download_logic.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
@@ -34,8 +34,8 @@ class SettingsPage extends StatelessWidget {
           ),
           const DividerLine(),
           RowTile(
-            title: '支付设置',
-            onTap: () => Get.toNamed(AppRoutes.paySettingsPage),
+            title: '语言设置',
+            onTap: () => Get.toNamed(AppRoutes.languagePage),
           ),
           const DividerLine(),
           RowTile(
@@ -65,7 +65,7 @@ class SettingsPage extends StatelessWidget {
             margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             width: double.infinity,
             child: Text(
-              'logout'.tr,
+              'btn.logout'.tr,
               style: TextStyle(
                 fontSize: 16.w,
                 color: Color(0xff999999),

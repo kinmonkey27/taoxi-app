@@ -1,6 +1,6 @@
 import 'package:boss_im/api/partner.dart';
-import 'package:boss_im/components/list.dart';
-import 'package:boss_im/components/toast.dart';
+import 'package:boss_im/widget/list.dart';
+import 'package:boss_im/widget/toast.dart';
 import 'package:boss_im/models/partner.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';

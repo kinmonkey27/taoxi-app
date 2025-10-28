@@ -1,5 +1,5 @@
-import 'package:boss_im/components/divider.dart';
-import 'package:boss_im/components/rowTile.dart';
+import 'package:boss_im/widget/divider.dart';
+import 'package:boss_im/widget/rowTile.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

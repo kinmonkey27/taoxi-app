@@ -1,4 +1,4 @@
-import 'package:boss_im/components/list.dart';
+import 'package:boss_im/widget/list.dart';
 import 'package:boss_im/pages/discovery/news/news_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

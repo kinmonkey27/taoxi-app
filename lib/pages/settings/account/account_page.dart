@@ -1,6 +1,6 @@
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/components/divider.dart';
-import 'package:boss_im/components/rowTile.dart';
+import 'package:boss_im/widget/divider.dart';
+import 'package:boss_im/widget/rowTile.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,22 +19,32 @@ class AccountPage extends StatelessWidget {
       body: SettingView(
         children: [
           RowTile(
-            title: '手机号',
+            title: '抖音授权',
             subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
           ),
           const DividerLine(),
           RowTile(
-            title: '邮箱',
-            subtitle: user.userModel.value!.email,
+            title: '淘宝授权',
+            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
           ),
           const DividerLine(),
           RowTile(
-              title: '实名认证',
-              subtitle:
-                  user.userModel.value?.idAuthStatus == 1 ? ' 已认证' : '未认证',
-              onTap: () => Get.toNamed(AppRoutes.authPage)),
+            title: '京东授权',
+            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
+          ),
+          const DividerLine(),
+          RowTile(
+            title: '拼多多授权',
+            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
+          ),
+          const DividerLine(),
+          RowTile(
+            title: '手机号',
+            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
+          ),
+          const DividerLine(),
           Container(
-            height: 10.h,
+            height: 8.h,
             color: Color(0xfff5f5f5),
           ),
           RowTile(

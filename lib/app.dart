@@ -53,9 +53,20 @@ class ChatApp extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
+        textTheme: TextTheme(
+          bodyMedium: TextStyle(
+            color: const Color(0xff333333),
+            fontSize: 14.sp,
+          ),
+          // 正文类
+          bodyLarge: TextStyle(
+            fontSize: 14.sp,
+            color: const Color(0xff333333),
+          ),
+        ),
         canvasColor: Colors.white,
         textSelectionTheme: const TextSelectionThemeData()
-            .copyWith(cursorColor: const Color(0xff2455FF)),
+            .copyWith(cursorColor: const Color(0xffFFCD01)),
         checkboxTheme: const CheckboxThemeData().copyWith(
           checkColor: WidgetStateProperty.all(Colors.white),
           fillColor: WidgetStateProperty.resolveWith((states) {
@@ -63,7 +74,7 @@ class ChatApp extends StatelessWidget {
               return Colors.grey;
             }
             if (states.contains(WidgetState.selected)) {
-              return const Color(0xff2455FF);
+              return const Color(0xffFFCD01);
             }
             return Colors.white;
           }),

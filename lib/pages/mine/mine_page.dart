@@ -1,0 +1,375 @@
+import 'package:boss_im/getX/user_logic.dart';
+import 'package:boss_im/routes/app_pages.dart';
+import 'package:boss_im/utils/public.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+final List<Map<String, dynamic>> vipList = [
+  {
+    'icon': 'mine_team',
+    'title': '我的团队',
+    'page': AppRoutes.teamPage,
+  },
+  {
+    'icon': 'mine_invite_friend',
+    'title': '邀请好友',
+    'page': AppRoutes.invitePage,
+  },
+  {
+    'icon': 'mine_task',
+    'title': '任务中心',
+    'page': AppRoutes.taskPage,
+  },
+];
+final List<Map<String, dynamic>> rightsList = [
+  {
+    'icon': 'mine_order_shopping',
+    'title': '淘喜自营',
+    'page': AppRoutes.orderPage,
+  },
+  {
+    'icon': 'mine_order_points',
+    'title': '兑换订单',
+    'page': AppRoutes.orderPage,
+  },
+];
+final List<Map<String, dynamic>> systemList = [
+  {
+    'icon': 'mine_mall',
+    'title': '喜豆商城',
+    'page': AppRoutes.shopPointPage,
+  },
+  {
+    'icon': 'mine_address',
+    'title': '地址管理',
+    'page': AppRoutes.addressPage,
+  },
+  {
+    'icon': 'mine_feedback',
+    'title': '意见反馈',
+    'page': AppRoutes.feedbackPage,
+  },
+  {
+    'icon': 'mine_question',
+    'title': '常见问题',
+    'page': '',
+  },
+  {
+    'icon': 'mine_setting',
+    'title': '设置',
+    'page': AppRoutes.settingsPage,
+  },
+  {
+    'icon': 'mine_about_us',
+    'title': '关于我们',
+    'page': AppRoutes.versionPage,
+  },
+];
+
+class MinePage extends StatelessWidget {
+  final user = Get.find<UserLogic>();
+  MinePage({super.key});
+
+  final refreshController = RefreshController(initialRefresh: false);
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xffFCF3B1),
+              Color(0xfff5f5f5),
+            ],
+            stops: [0.0, 0.3],
+          ),
+        ),
+        padding: EdgeInsets.only(top: 20.h),
+        child: SafeArea(
+          child: SmartRefresher(
+            controller: refreshController,
+            onRefresh: () {
+              user.getGrade();
+              refreshController.refreshCompleted();
+            },
+            header: const WaterDropHeader(complete: Text('刷新成功')),
+            child: ListView(
+              children: [
+                userInfo(),
+                SizedBox(height: 15.h),
+                member(),
+                services(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget userInfo() {
+    return Obx(
+      () => GestureDetector(
+        onTap: () => Get.toNamed(AppRoutes.infoPage),
+        behavior: HitTestBehavior.translucent,
+        child: Container(
+          padding: EdgeInsets.fromLTRB(15.w, 15.h, 15.w, 15.h),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 30.w,
+                backgroundColor: Colors.transparent,
+                backgroundImage: NetworkImage(user.userModel.value!.avatar),
+              ),
+              SizedBox(width: 13.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      user.infoModel.value!.org.title,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 20.w,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    GestureDetector(
+                      onTap: () => copy(user.userModel.value!.referralCode),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 8.w, vertical: 2.h),
+                        decoration: BoxDecoration(
+                          color: Color(0x80ffffff),
+                          borderRadius: BorderRadius.circular(12.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.grey.withOpacity(0.1),
+                              spreadRadius: 3,
+                              blurRadius: 7,
+                              offset: Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '邀请码：${user.userModel.value?.referralCode ?? ""}',
+                              style: TextStyle(
+                                color: Color(0xff666666),
+                                fontSize: 12.w,
+                              ),
+                            ),
+                            SizedBox(width: 4.w),
+                            Icon(
+                              Icons.copy,
+                              size: 12.w,
+                              color: Color(0xff666666),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget member() {
+    return Obx(
+      () {
+        final nextGrade = user.infoModel.value!.nextGrade;
+        final rate = double.parse(nextGrade.rate.replaceAll('%', '')) / 100;
+        final currentProgress = rate * nextGrade.nextNum;
+        return Container(
+          margin: EdgeInsets.symmetric(horizontal: 15.w),
+          padding: EdgeInsets.fromLTRB(84.w, 15.h, 15.w, 15.h),
+          height: 72.h,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(
+                'assets/images/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+              ),
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+            ),
+          ),
+          child: InkWell(
+            onTap: () async {
+              user.gradeIndex.value = 0;
+              await user.getGradeData();
+              await user.changeGrade(user.swiperData[0].uuid);
+              Get.toNamed(AppRoutes.memberPage);
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '会员等级越高，奖励越多哦',
+                  style: TextStyle(color: Colors.white),
+                ),
+                Row(
+                  children: [
+                    Text(
+                      '我的等级 ',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    Image.asset(
+                      'assets/images/icons/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+                      height: 11.h,
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 8.w),
+                      width: 60.w,
+                      height: 1.5.h,
+                      child: LinearProgressIndicator(
+                        value: double.parse(user.infoModel.value!.nextGrade.rate
+                                .replaceAll('%', '')) /
+                            100,
+                        backgroundColor: Colors.grey,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          Colors.white,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '${formatNumber(currentProgress.toString())}/${formatNumber(nextGrade.nextNum.toString())}',
+                      style: TextStyle(color: Colors.white, fontSize: 12.w),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget services() {
+    return Transform.translate(
+      offset: Offset(0, -12.h),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 15.w),
+        child: Column(
+          children: [
+            menuGrid(title: '我的喜豆', list: vipList, count: 3, num: '223万'),
+            menuGrid(title: '我的订单', list: rightsList),
+            menuGrid(title: '服务与工具', list: systemList),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget menuGrid({
+    required String title,
+    int? count,
+    String? num,
+    required List<Map<String, dynamic>> list,
+  }) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 10.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: EdgeInsets.fromLTRB(15.w, 15.h, 6.w, 0),
+            child: Row(
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 14.w,
+                    color: Color(0xff1E242E),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Spacer(),
+                if (num != null)
+                  GestureDetector(
+                    onTap: () => Get.toNamed(AppRoutes.pointsPage),
+                    child: Row(
+                      children: [
+                        Text(
+                          num,
+                          style: TextStyle(
+                            fontSize: 14.w,
+                            color: Color(0xff1E242E),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Icon(Icons.arrow_right_rounded, size: 28.w),
+                      ],
+                    ),
+                  )
+              ],
+            ),
+          ),
+          GridView.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: count ?? 4,
+              childAspectRatio: count == 3 ? 1.5 : 1.2,
+            ),
+            padding: EdgeInsets.fromLTRB(0, 4.h, 0, 4.h),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: list.length,
+            itemBuilder: (context, index) {
+              final item = list[index];
+              return InkWell(
+                onTap: () async {
+                  switch (item['title']) {
+                    case '常见问题':
+                      launchUrl(Uri.parse(
+                          'https://oxmqoq88f0.feishu.cn/docx/U5X7dskLEo4LYWxwb4wcYGTon7e?from=from_copylink'));
+                      break;
+                    default:
+                      user.index.value = index;
+                      Get.toNamed(item['page']);
+                  }
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      'assets/images/icons/${item['icon']}.png',
+                      width: count == 3 ? 32.w : 37.w,
+                    ),
+                    if (count == 3) SizedBox(height: 6.h),
+                    Text(
+                      item['title'],
+                      style: TextStyle(
+                        fontSize: 12.w,
+                        color:
+                            Color(systemList != list ? 0xff1E242E : 0x901E242E),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

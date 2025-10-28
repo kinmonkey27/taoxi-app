@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:boss_im/components/toast.dart';
+import 'package:boss_im/widget/toast.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:dio/dio.dart';
 import 'package:sp_util/sp_util.dart';

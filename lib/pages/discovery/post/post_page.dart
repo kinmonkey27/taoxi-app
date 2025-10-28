@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:html/parser.dart' show parse;
 import 'package:get/get.dart';
-import 'package:boss_im/components/list.dart'; // ✅ 导入 RefreshList
+import 'package:boss_im/widget/list.dart'; // ✅ 导入 RefreshList
 
 class PostPage extends StatelessWidget {
   final logic = Get.find<PostLogic>();

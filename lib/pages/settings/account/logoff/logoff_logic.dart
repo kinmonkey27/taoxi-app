@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:boss_im/api/auth.dart';
-import 'package:boss_im/components/toast.dart';
+import 'package:boss_im/widget/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -11,6 +11,8 @@ class LogoffLogic extends GetxController {
   var code = ''.obs;
   var countdown = 60.obs;
   var isEnabled = true.obs;
+  var isChecked = false.obs;
+
   Timer? _timer;
   Future<void> countDown() async {
     isEnabled.value = false;

@@ -1,47 +1,28 @@
-import 'package:boss_im/components/scan_page.dart';
+import 'package:boss_im/pages/mine/address/address_binding.dart';
+import 'package:boss_im/pages/mine/address/address_detail_page.dart';
+import 'package:boss_im/pages/mine/address/address_page.dart';
+import 'package:boss_im/pages/mine/member/member_binding.dart';
+import 'package:boss_im/pages/mine/member/member_page.dart';
+import 'package:boss_im/pages/mine/order/order_binding.dart';
+import 'package:boss_im/pages/mine/order/order_detail_page.dart';
+import 'package:boss_im/pages/mine/order/order_page.dart';
+import 'package:boss_im/pages/mine/points/points_binding.dart';
+import 'package:boss_im/pages/mine/points/points_page.dart';
+import 'package:boss_im/pages/mine/shop/shop_points_binding.dart';
+import 'package:boss_im/pages/mine/shop/shop_points_page.dart';
+import 'package:boss_im/pages/mine/team/team_binding.dart';
+import 'package:boss_im/pages/mine/team/team_page.dart';
 import 'package:boss_im/pages/settings/account/account_page.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_account_page.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_binding.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_detail_page.dart';
-import 'package:boss_im/pages/tribe/tribe_create_page.dart';
-import 'package:boss_im/pages/tribe/tribe_page.dart';
-import 'package:boss_im/pages/work/license/license_page.dart';
-import 'package:boss_im/pages/work/rights/BTT_trade/BTT_trade_binding.dart';
-import 'package:boss_im/pages/work/rights/BTT_trade/BTT_trade_page.dart';
-import 'package:boss_im/pages/work/rights/points_bao/points_bao_binding.dart';
-import 'package:boss_im/pages/work/rights/points_bao/points_bao_trade_page.dart';
-import 'package:boss_im/pages/work/rights/points_binding.dart';
-import 'package:boss_im/pages/work/rights/points_btt/points_BTT_binding.dart';
-import 'package:boss_im/pages/work/rights/points_btt/points_BTT_page.dart';
-import 'package:boss_im/pages/work/rights/points_consume/points_consume_binding.dart';
-import 'package:boss_im/pages/work/rights/points_consume/points_consume_page.dart';
-import 'package:boss_im/pages/work/rights/points_trade/points_payment_page.dart';
-import 'package:boss_im/pages/work/rights/points_bao/points_rights_page.dart';
-import 'package:boss_im/pages/work/rights/points_trade/points_trade_binding.dart';
-import 'package:boss_im/pages/work/rights/points_page.dart';
-import 'package:boss_im/pages/work/rights/points_trade/points_trade_page.dart';
 import 'package:boss_im/pages/auth/login/login_binding.dart';
 import 'package:boss_im/pages/auth/register/register_binding.dart';
 import 'package:boss_im/pages/boss/bulletin_detail_page.dart';
 import 'package:boss_im/pages/boss/boss_page.dart';
-import 'package:boss_im/pages/work/work_page.dart';
+import 'package:boss_im/pages/mine/mine_page.dart';
 import 'package:boss_im/pages/auth/register/register_page.dart';
 import 'package:boss_im/pages/auth/login/login_page.dart';
-import 'package:boss_im/pages/business/business_page.dart';
-import 'package:boss_im/pages/business/module/business_amount_page.dart';
-import 'package:boss_im/pages/business/module/business_apply_page.dart';
-import 'package:boss_im/pages/business/module/business_detail_page.dart';
-import 'package:boss_im/pages/business/module/business_mine_page.dart';
-import 'package:boss_im/pages/business/module/business_pay_page.dart';
-import 'package:boss_im/pages/business/module/business_result_page.dart';
-import 'package:boss_im/pages/business/module/business_settlement_page.dart';
-import 'package:boss_im/pages/discovery/partner/partner_page.dart';
-import 'package:boss_im/pages/discovery/partner/partner_binding.dart';
-import 'package:boss_im/pages/discovery/partner/create_success_page.dart';
-import 'package:boss_im/pages/discovery/partner/partner_create_page.dart';
-import 'package:boss_im/pages/discovery/events/events_detail_page.dart';
-import 'package:boss_im/pages/discovery/events/events_page.dart';
-import 'package:boss_im/pages/discovery/events/events_binding.dart';
 import 'package:boss_im/pages/discovery/materials/materials_page.dart';
 import 'package:boss_im/pages/discovery/materials/materials_binding.dart';
 import 'package:boss_im/pages/discovery/news/news_page.dart';
@@ -52,35 +33,29 @@ import 'package:boss_im/pages/discovery/post/post_binding.dart';
 import 'package:boss_im/pages/discovery/post/post_detail_page.dart';
 import 'package:boss_im/pages/home/home_binding.dart';
 import 'package:boss_im/pages/home/home_view.dart';
+import 'package:boss_im/pages/shop/order/order_create_binding.dart';
+import 'package:boss_im/pages/shop/order/order_create_page.dart';
+import 'package:boss_im/pages/shop/order/order_result_page.dart';
+import 'package:boss_im/pages/shop/search/search_binding.dart';
+import 'package:boss_im/pages/shop/search/search_page.dart';
+import 'package:boss_im/pages/shop/search/search_result_page.dart';
+import 'package:boss_im/pages/shop/shop_binding.dart';
+import 'package:boss_im/pages/shop/shop_detail/shop_detail_binding.dart';
+import 'package:boss_im/pages/shop/shop_detail/shop_detail_page.dart';
+import 'package:boss_im/pages/shop/shop_page.dart';
 import 'package:boss_im/pages/splash/ad_view.dart';
 import 'package:boss_im/pages/splash/splash_binding.dart';
 import 'package:boss_im/pages/splash/splash_view.dart';
 import 'package:boss_im/pages/discovery/discovery_page.dart';
-
-import 'package:boss_im/pages/work/BT_task/BT_task_binding.dart';
-import 'package:boss_im/pages/work/BT_task/BT_task_page.dart';
-import 'package:boss_im/pages/work/customer/customer_page.dart';
-import 'package:boss_im/pages/work/feedback/feedback_page.dart';
-import 'package:boss_im/pages/work/grade/contribution_page.dart';
 import 'package:boss_im/pages/settings/info/info_binding.dart';
-import 'package:boss_im/pages/work/invite_commissions/invite_commissions_page.dart';
-import 'package:boss_im/pages/work/invite_commissions/invite_commissions_binding.dart';
-import 'package:boss_im/pages/work/grade/vip_grade_page.dart';
-import 'package:boss_im/pages/settings/info/module/auth_page.dart';
+import 'package:boss_im/pages/mine/task/task_binding.dart';
+import 'package:boss_im/pages/mine/task/task_page.dart';
+import 'package:boss_im/pages/mine/feedback/feedback_page.dart';
+import 'package:boss_im/pages/mine/invite/invite_page.dart';
 import 'package:boss_im/pages/settings/info/module/avatar_page.dart';
-import 'package:boss_im/pages/settings/info/module/mycode_page.dart';
 import 'package:boss_im/pages/settings/info/module/nickname_page.dart';
 import 'package:boss_im/pages/settings/info/info_page.dart';
-import 'package:boss_im/pages/work/invite_friend/invite_friend_page.dart';
-import 'package:boss_im/pages/work/products/module/market_detail_page.dart';
-import 'package:boss_im/pages/work/products/module/products_detail_page.dart';
-import 'package:boss_im/pages/work/products/products_binding.dart';
-import 'package:boss_im/pages/work/products/products_page.dart';
-import 'package:boss_im/pages/settings/pay_settings/pay_password/get_pay_code_page.dart';
 import 'package:boss_im/pages/settings/language/language_page.dart';
-import 'package:boss_im/pages/settings/pay_settings/pay_password/pay_password_page.dart';
-import 'package:boss_im/pages/settings/pay_settings/pay_settings_binding.dart';
-import 'package:boss_im/pages/settings/pay_settings/pay_settings_page.dart';
 import 'package:boss_im/pages/settings/protocol/protocol_binding.dart';
 import 'package:boss_im/pages/settings/protocol/protocol_detail_page.dart';
 import 'package:boss_im/pages/settings/protocol/protocol_page.dart';
@@ -114,10 +89,10 @@ class AppPages {
       page: () => SplashPage(),
       binding: SplashBinding(),
     ),
-    _pageBuilder(
-      name: AppRoutes.ad,
-      page: () => const AdView(),
-    ),
+    // _pageBuilder(
+    //   name: AppRoutes.ad,
+    //   page: () => const AdView(),
+    // ),
     _pageBuilder(
       name: AppRoutes.loginPage,
       page: () => LoginPage(),
@@ -134,106 +109,34 @@ class AppPages {
       binding: HomeBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.bossPage,
-      page: () => BossPage(),
+      name: AppRoutes.shopPage,
+      page: () => ShopPage(),
+      binding: ShopBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.businessPage,
-      page: () => BusinessPage(),
+      name: AppRoutes.searchPage,
+      page: () => SearchPage(),
+      binding: SearchBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.searchResultPage,
+      page: () => SearchResultPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.bossPage,
+      page: () => BossPage(),
     ),
     _pageBuilder(
       name: AppRoutes.discoveryPage,
       page: () => DiscoveryPage(),
     ),
     _pageBuilder(
-      name: AppRoutes.workPage,
-      page: () => WorkPage(),
+      name: AppRoutes.minePage,
+      page: () => MinePage(),
     ),
     _pageBuilder(
       name: AppRoutes.bulletinDetailPage,
       page: () => BulletinDetailPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.pointsPaymentPage,
-      page: () => PointsPaymentPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.businessDetailPage,
-      page: () => BusinessDetailPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.businessSettlementPage,
-      page: () => BusinessSettlementPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.businessMinePage,
-      page: () => BusinessMinePage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.businessResultPage,
-      page: () => BusinessResultPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.businessApplyPage,
-      page: () => BusinessApplyPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.businessAmountPage,
-      page: () => BusinessAmountPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.businessPayPage,
-      page: () => BusinessPayPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.tribePage,
-      page: () => TribePage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.tribeCreatePage,
-      page: () => const TribeCreatePage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.pointsPage,
-      page: () => PointsPage(),
-      binding: PointsBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.pointsTradePage,
-      page: () => const PointsTradePage(),
-      binding: PointsTradeBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.pointsRightsPage,
-      page: () => PointsRightsPage(),
-      binding: PointsBaoBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.pointsBaoTradePage,
-      page: () => const PointsBaoTradePage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.pointsConsumePage,
-      page: () => const PointsConsumePage(),
-      binding: PointsConsumeBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.pointsBTTPage,
-      page: () => const PointsBttPage(),
-      binding: PointsBttBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.bttTradePage,
-      page: () => const BttTradePage(),
-      binding: BttTradeBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.authPage,
-      page: () => AuthPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.myCodePage,
-      page: () => MyCodePage(),
     ),
     _pageBuilder(
       name: AppRoutes.infoPage,
@@ -272,29 +175,8 @@ class AppPages {
       binding: WebViewBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.customerPage,
-      page: () => const CustomerPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.licensePage,
-      page: () => const LicensePage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.paySettingsPage,
-      page: () => PaySettingsPage(),
-    ),
-    _pageBuilder(
       name: AppRoutes.versionPage,
       page: () => VersionPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.getPayCodePage,
-      page: () => GetPayCodePage(),
-      binding: PaySettingsBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.payPasswordPage,
-      page: () => PayPasswordPage(),
     ),
     _pageBuilder(
       name: AppRoutes.logoffAccountPage,
@@ -306,33 +188,13 @@ class AppPages {
       page: () => const LogoffDetailPage(),
     ),
     _pageBuilder(
-      name: AppRoutes.vipGradePage,
-      page: () => VipGradePage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.contributionPage,
-      page: () => ContributionPage(),
+      name: AppRoutes.memberPage,
+      page: () => MemberPage(),
+      binding: MemberBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.feedbackPage,
       page: () => const FeedbackPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.customerPage,
-      page: () => const CustomerPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.partnerPage,
-      page: () => const PartnerPage(),
-      binding: PartnerBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.partnerCreatePage,
-      page: () => const PartnerCreatePage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.createSuccessPage,
-      page: () => CreateSuccessPage(),
     ),
     _pageBuilder(
       name: AppRoutes.postPage,
@@ -358,44 +220,65 @@ class AppPages {
       binding: MaterialsBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.eventsPage,
-      page: () => EventsPage(),
-      binding: EventsBinding(),
+      name: AppRoutes.teamPage,
+      page: () => TeamPage(),
+      binding: TeamBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.eventsDetailPage,
-      page: () => EventsDetailPage(),
+      name: AppRoutes.orderPage,
+      page: () => OrderPage(),
+      binding: OrderBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.productsPage,
-      page: () => ProductsPage(),
-      binding: ProductsBinding(),
+      name: AppRoutes.orderDetailPage,
+      page: () => OrderDetailPage(),
     ),
     _pageBuilder(
-      name: AppRoutes.marketDetailPage,
-      page: () => MarketDetailPage(),
+      name: AppRoutes.invitePage,
+      page: () => InvitePage(),
     ),
     _pageBuilder(
-      name: AppRoutes.productsDetailPage,
-      page: () => const ProductsDetailPage(),
+      name: AppRoutes.taskPage,
+      page: () => TaskPage(),
+      binding: TaskBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.inviteCommissionsPage,
-      page: () => InviteCommissionsPage(),
-      binding: InviteCommissionsBinding(),
+      name: AppRoutes.shopPointPage,
+      page: () => ShopPointsPage(),
+      binding: ShopPointsBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.inviteFriendPage,
-      page: () => InviteFriendPage(),
+      name: AppRoutes.shopDetailPage,
+      page: () => ShopDetailPage(),
+      binding: ShopDetailBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.btTaskPage,
-      page: () => BtTaskPage(),
-      binding: BtTaskBinding(),
+      name: AppRoutes.orderCreatePage,
+      page: () => OrderCreatePage(),
+      binding: OrderCreateBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.scan,
-      page: () => ScanPage(),
+      name: AppRoutes.orderResultPage,
+      page: () => OrderResultPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.shopDetailPage,
+      page: () => ShopDetailPage(),
+      binding: ShopDetailBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.addressPage,
+      page: () => AddressPage(),
+      binding: AddressBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.pointsPage,
+      page: () => PointsPage(),
+      binding: PointsBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.addressDetailPage,
+      page: () => AddressDetailPage(),
     ),
     _pageBuilder(
       name: AppRoutes.settingsPage,

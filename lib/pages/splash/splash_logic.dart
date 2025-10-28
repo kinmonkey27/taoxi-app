@@ -1,4 +1,4 @@
-import 'package:boss_im/components/dialog.dart';
+import 'package:boss_im/widget/dialog.dart';
 import 'package:get/get.dart';
 
 class SplashLogic extends GetxController {

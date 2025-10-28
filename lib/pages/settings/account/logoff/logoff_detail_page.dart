@@ -1,5 +1,5 @@
-import 'package:boss_im/components/button.dart';
-import 'package:boss_im/components/divider.dart';
+import 'package:boss_im/widget/button.dart';
+import 'package:boss_im/widget/divider.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'logoff_logic.dart';
 import 'package:get/get.dart';
@@ -25,7 +25,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
       body: Column(
         children: [
           Image.asset(
-            'assets/images/icons/logoff_detail.png',
+            'assets/images/logoff_detail.png',
             width: 84.w,
           ),
           SizedBox(height: 8.h),
@@ -42,17 +42,6 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
                 children: [
                   ListTile(
                     tileColor: const Color(0xffffffff),
-                    leading: Container(
-                      decoration: BoxDecoration(
-                        border: Border(right: BorderSide(width: .1)),
-                      ),
-                      width: 40,
-                      child: const Text(
-                        '+86',
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.normal),
-                      ),
-                    ),
                     title: Text(
                       user.userModel.value!.mobile.replaceRange(3, 7, '****'),
                     ),
@@ -93,7 +82,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
                             logic.isEnabled.value
                                 ? 'getCode'.tr
                                 : '${logic.countdown.value} s',
-                            style: TextStyle(color: Color(0xff2455FF)),
+                            style: TextStyle(color: Color(0xffF9C800)),
                           ),
                         ),
                       ),
@@ -112,7 +101,6 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
         ],
       ),
       bottomNavigationBar: Container(
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
         decoration: const BoxDecoration(
           color: Color(0xffffffff),
           boxShadow: [
@@ -122,11 +110,9 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
             ),
           ],
         ),
-        child: SafeArea(
-          child: AuthButton(
-            text: 'confirmDeactivation'.tr,
-            onPressed: logic.logoff,
-          ),
+        child: ConfirmButton(
+          text: 'confirmDeactivation'.tr,
+          onPressed: logic.logoff,
         ),
       ),
     );

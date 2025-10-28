@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:boss_im/api/auth.dart';
 import 'package:boss_im/api/common.dart';
 import 'package:boss_im/api/settings.dart';
-import 'package:boss_im/components/toast.dart';
+import 'package:boss_im/widget/toast.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';

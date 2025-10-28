@@ -1,6 +1,6 @@
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/components/divider.dart';
-import 'package:boss_im/components/rowTile.dart';
+import 'package:boss_im/widget/divider.dart';
+import 'package:boss_im/widget/rowTile.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +44,7 @@ class InfoPage extends StatelessWidget {
               ),
               const DividerLine(),
               RowTile(
-                title: '个人BOSS号',
+                title: '账号ID',
                 subtitle: user.userModel.value?.numberId.toString(),
                 icon: Icon(Icons.copy, color: Color(0xff999999), size: 14.w),
                 onTap: () => copy(user.userModel.value!.numberId.toString()),
@@ -55,15 +55,6 @@ class InfoPage extends StatelessWidget {
                 subtitle: user.userModel.value?.referralCode ?? '',
                 icon: Icon(Icons.copy, color: Color(0xff999999), size: 14.w),
                 onTap: () => copy(user.userModel.value?.referralCode ?? ''),
-              ),
-              const DividerLine(),
-              RowTile(
-                title: '我的二维码',
-                img: Image.asset(
-                  'assets/images/icons/qrcode.png',
-                  width: 20,
-                ),
-                onTap: () => Get.toNamed(AppRoutes.myCodePage),
               ),
             ],
           ),

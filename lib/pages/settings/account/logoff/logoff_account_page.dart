@@ -1,8 +1,8 @@
-import 'package:boss_im/components/button.dart';
-import 'package:boss_im/components/dialog.dart';
+import 'package:boss_im/utils/public.dart';
+import 'package:boss_im/widget/button.dart';
+import 'package:boss_im/widget/dialog.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'logoff_logic.dart';
-import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -63,22 +63,73 @@ class LogoffAccountPage extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: Container(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
-          decoration: const BoxDecoration(
-            color: Color(0xffffffff),
-            boxShadow: [
-              BoxShadow(
-                color: Color(0xffDFDFDF),
-                spreadRadius: .2,
-              ),
-            ],
-          ),
-          child: SafeArea(
-            child: AuthButton(
+        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 36.h),
+        decoration: const BoxDecoration(
+          color: Color(0xffffffff),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0xffDFDFDF),
+              spreadRadius: .2,
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ConfirmButton(
+              isPadding: false,
               text: 'confirmDeactivation'.tr,
               onPressed: logoffDialog,
             ),
-          )),
+            SizedBox(height: 8.h),
+            bottomNavigation()
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget bottomNavigation() {
+    return Obx(
+      () => GestureDetector(
+        onTap: () {
+          logic.isChecked.value = !logic.isChecked.value;
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              logic.isChecked.value
+                  ? 'assets/images/icons/check_true.png'
+                  : 'assets/images/icons/check_false.png',
+              width: 14.w,
+            ),
+            SizedBox(width: 4.w),
+            RichText(
+              text: TextSpan(
+                style: TextStyle(
+                  fontSize: 12.w,
+                  color: const Color(0xff999999),
+                ),
+                children: [
+                  TextSpan(text: 'agree.readAndAccept'.tr),
+                  buildProtocolLink('agreement.user'.tr, 'user_agreet'),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget textLink(String text, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Text(
+        text,
+        style: TextStyle(color: const Color(0xff7C7C7C), fontSize: 13.w),
+      ),
     );
   }
 }

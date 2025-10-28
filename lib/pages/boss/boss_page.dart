@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:boss_im/components/list.dart'; // ✅ 导入 RefreshList
+import 'package:boss_im/widget/list.dart'; // ✅ 导入 RefreshList
 
 class BossPage extends StatelessWidget {
   BossPage({super.key});
