@@ -52,15 +52,15 @@ class UserModel {
 }
 
 class ValueModel {
-  final int uuid;
-  final int gradeUuid;
-  final int balance;
-  final int freeze;
-  final int myGmv;
-  final int gmv;
-  final int sonGmv;
-  final int growthTotal;
-  final int growthPrevMonth;
+  final dynamic uuid;
+  final dynamic gradeUuid;
+  final dynamic balance;
+  final dynamic freeze;
+  final dynamic myGmv;
+  final dynamic gmv;
+  final dynamic sonGmv;
+  final dynamic growthTotal;
+  final dynamic growthPrevMonth;
 
   ValueModel({
     required this.uuid,
@@ -90,9 +90,8 @@ class ValueModel {
 }
 
 class GradeModel {
-  final String title;
-  final String titleCode;
-  final String? thumb;
+  final dynamic title;
+  final dynamic titleCode;
   final dynamic sonRate;
   final dynamic grandsonRate;
   final dynamic growthNum;
@@ -102,7 +101,6 @@ class GradeModel {
   GradeModel({
     required this.title,
     required this.titleCode,
-    this.thumb,
     required this.sonRate,
     required this.grandsonRate,
     required this.growthNum,
@@ -114,7 +112,6 @@ class GradeModel {
     return GradeModel(
       title: json['title'],
       titleCode: json['title_code'],
-      thumb: json['thumb'],
       sonRate: json['son_rate'],
       grandsonRate: json['grandson_rate'],
       growthNum: json['growth_num'],
@@ -125,13 +122,13 @@ class GradeModel {
 }
 
 class GrowthModel {
-  final int myGrowthNum;
-  final int nextStepNum;
-  final String nextStepTitle;
-  final String nextStepTitleCode;
-  final int nextStepNeedNum;
-  final int nextStepNeedDay;
-  final String countDate;
+  final dynamic myGrowthNum;
+  final dynamic nextStepNum;
+  final dynamic nextStepTitle;
+  final dynamic nextStepTitleCode;
+  final dynamic nextStepNeedNum;
+  final dynamic nextStepNeedDay;
+  final dynamic countDate;
 
   GrowthModel({
     required this.myGrowthNum,

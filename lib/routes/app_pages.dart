@@ -19,19 +19,9 @@ import 'package:boss_im/pages/settings/account/logoff/logoff_binding.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_detail_page.dart';
 import 'package:boss_im/pages/auth/login/login_binding.dart';
 import 'package:boss_im/pages/auth/register/register_binding.dart';
-import 'package:boss_im/pages/boss/bulletin_detail_page.dart';
-import 'package:boss_im/pages/boss/boss_page.dart';
 import 'package:boss_im/pages/mine/mine_page.dart';
 import 'package:boss_im/pages/auth/register/register_page.dart';
 import 'package:boss_im/pages/auth/login/login_page.dart';
-import 'package:boss_im/pages/discovery/materials/materials_page.dart';
-import 'package:boss_im/pages/discovery/materials/materials_binding.dart';
-import 'package:boss_im/pages/discovery/news/news_page.dart';
-import 'package:boss_im/pages/discovery/news/news_binding.dart';
-import 'package:boss_im/pages/discovery/news/news_detail_page.dart';
-import 'package:boss_im/pages/discovery/post/post_page.dart';
-import 'package:boss_im/pages/discovery/post/post_binding.dart';
-import 'package:boss_im/pages/discovery/post/post_detail_page.dart';
 import 'package:boss_im/pages/home/home_binding.dart';
 import 'package:boss_im/pages/home/home_view.dart';
 import 'package:boss_im/pages/mine/order/order_create_page.dart';
@@ -129,10 +119,6 @@ class AppPages {
       page: () => MinePage(),
     ),
     _pageBuilder(
-      name: AppRoutes.bulletinDetailPage,
-      page: () => BulletinDetailPage(),
-    ),
-    _pageBuilder(
       name: AppRoutes.infoPage,
       page: () => InfoPage(),
       binding: InfoBinding(),
@@ -189,29 +175,6 @@ class AppPages {
     _pageBuilder(
       name: AppRoutes.feedbackPage,
       page: () => const FeedbackPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.postPage,
-      page: () => PostPage(),
-      binding: PostBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.newsPage,
-      page: () => NewsPage(),
-      binding: NewsBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.newsDetailPage,
-      page: () => NewsDetailPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.postDetailPage,
-      page: () => PostDetailPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.materialsPage,
-      page: () => const MaterialsPage(),
-      binding: MaterialsBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.teamPage,

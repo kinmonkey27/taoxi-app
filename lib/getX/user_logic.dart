@@ -1,9 +1,7 @@
-import 'package:boss_im/api/commission.dart';
 import 'package:boss_im/api/user.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:get/get.dart';
 import 'package:sp_util/sp_util.dart';
-import 'package:boss_im/models/org.dart';
 import 'package:boss_im/models/user.dart';
 
 class UserLogic extends GetxController {

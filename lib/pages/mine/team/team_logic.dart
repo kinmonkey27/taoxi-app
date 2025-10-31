@@ -1,6 +1,6 @@
 import 'package:boss_im/api/commission.dart';
 import 'package:boss_im/widget/list.dart';
-import 'package:boss_im/models/commission.dart';
+import 'package:boss_im/models/team.dart';
 import 'package:get/get.dart';
 
 class TeamLogic extends GetxController {

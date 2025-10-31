@@ -13,19 +13,16 @@ class DiscoveryPage extends StatelessWidget {
         "icon": "assets/images/icons/discovery_post.png",
         "title": "post".tr,
         "trailing": "",
-        "page": AppRoutes.postPage
       },
       {
         "icon": "assets/images/icons/discovery_news.png",
         "title": "news".tr,
         "trailing": "",
-        "page": AppRoutes.newsPage
       },
       {
         "icon": "assets/images/icons/discovery_materials.png",
         "title": "materials".tr,
         "trailing": "",
-        "page": AppRoutes.materialsPage
       },
     ];
 
@@ -46,8 +43,6 @@ class DiscoveryPage extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = pageList[index];
             return GestureDetector(
-              onTap: () => Get.toNamed(item['page']),
-              behavior: HitTestBehavior.translucent,
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
                 child: Row(

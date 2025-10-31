@@ -12,19 +12,11 @@ abstract class AppRoutes {
   static const discoveryPage = '/discovery_page';
   static const minePage = '/mine_page';
 
-  /// home页
-  static const bulletinDetailPage = '/bulletin_detail_page';
-
   static const tribePage = '/tribe_page';
   static const tribeCreatePage = '/tribe_create_page';
   static const myTribePage = '/my_tribe_page';
 
   /// discovery页
-  static const materialsPage = '/materials_page';
-  static const newsPage = '/news_page';
-  static const newsDetailPage = '/news_detail_page';
-  static const postPage = '/post_page';
-  static const postDetailPage = '/post_detail_page';
 
   /// mine页
   static const feedbackPage = '/feedback_page';
