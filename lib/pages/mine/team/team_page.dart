@@ -1,5 +1,4 @@
 import 'package:boss_im/widget/button.dart';
-import 'package:boss_im/widget/divider.dart';
 import 'package:boss_im/widget/list.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
@@ -61,7 +60,7 @@ class _ContentState extends State<Content> {
       return RefreshList(
         controller: logic.baseLogic.refreshController,
         onRefresh: () {
-          user.getGrade();
+          // user.getGrade();
           logic.baseLogic.onRefresh();
         },
         onLoading: logic.baseLogic.onLoading,
@@ -80,50 +79,50 @@ class _ContentState extends State<Content> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Row(
-                    children: [
-                      inviteTile(
-                        user.infoModel.value?.communityInvite ?? '',
-                        '团队总数'.tr,
-                      ),
-                      inviteTile(
-                        double.parse(user.infoModel.value!.income)
-                            .toStringAsFixed(2),
-                        '直接成员'.tr,
-                      ),
-                      inviteTile(
-                        double.parse(user.infoModel.value!.income)
-                            .toStringAsFixed(2),
-                        '间接成员'.tr,
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      inviteTile(
-                        user.infoModel.value?.communityInvite ?? '',
-                        '团队总消费额'.tr,
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      inviteTile(
-                        user.infoModel.value?.communityInvite ?? '',
-                        '我的消费额'.tr,
-                      ),
-                      inviteTile(
-                        double.parse(user.infoModel.value!.income)
-                            .toStringAsFixed(2),
-                        '直接消费额'.tr,
-                      ),
-                      inviteTile(
-                        double.parse(user.infoModel.value!.income)
-                            .toStringAsFixed(2),
-                        '间接消费额'.tr,
-                      ),
-                    ],
-                  )
+                  // Row(
+                  //   children: [
+                  //     inviteTile(
+                  //       user.infoModel.value?.communityInvite ?? '',
+                  //       '团队总数'.tr,
+                  //     ),
+                  //     inviteTile(
+                  //       double.parse(user.infoModel.value!.income)
+                  //           .toStringAsFixed(2),
+                  //       '直接成员'.tr,
+                  //     ),
+                  //     inviteTile(
+                  //       double.parse(user.infoModel.value!.income)
+                  //           .toStringAsFixed(2),
+                  //       '间接成员'.tr,
+                  //     ),
+                  //   ],
+                  // ),
+                  // Row(
+                  //   children: [
+                  //     inviteTile(
+                  //       user.infoModel.value?.communityInvite ?? '',
+                  //       '团队总消费额'.tr,
+                  //     ),
+                  //   ],
+                  // ),
+                  // Row(
+                  //   children: [
+                  //     inviteTile(
+                  //       user.infoModel.value?.communityInvite ?? '',
+                  //       '我的消费额'.tr,
+                  //     ),
+                  //     inviteTile(
+                  //       double.parse(user.infoModel.value!.income)
+                  //           .toStringAsFixed(2),
+                  //       '直接消费额'.tr,
+                  //     ),
+                  //     inviteTile(
+                  //       double.parse(user.infoModel.value!.income)
+                  //           .toStringAsFixed(2),
+                  //       '间接消费额'.tr,
+                  //     ),
+                  //   ],
+                  // )
                 ],
               ),
             ),

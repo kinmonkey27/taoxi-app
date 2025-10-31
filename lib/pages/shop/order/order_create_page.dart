@@ -51,7 +51,7 @@ class OrderCreatePage extends StatelessWidget {
       child: Row(
         children: [
           Image.asset(
-            'assets/images/icons/address.png',
+            'assets/images/icons/location.png',
             width: 16.w,
           ),
           SizedBox(width: 12.w),
@@ -79,7 +79,7 @@ class OrderCreatePage extends StatelessWidget {
           Row(
             children: [
               Image.asset(
-                'assets/images/icons/address.png',
+                'assets/images/icons/location.png',
                 width: 16.w,
               ),
               SizedBox(width: 12.w),

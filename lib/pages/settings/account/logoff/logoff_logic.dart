@@ -29,17 +29,17 @@ class LogoffLogic extends GetxController {
 
   void getCode() async {
     try {
-      await loginOutCode({'mobile': user.userModel.value!.mobile});
+      await getDeleteCode({'mobile': user.userModel.value!.mobile});
       await countDown();
     } catch (e) {
       print('Error parsing JSON: $e');
     }
   }
 
-  Future<void> logoff() async {
+  Future<void> confirm() async {
     if (formKey.currentState!.validate()) {
       try {
-        await loginOut(
+        await deleteAccount(
             {'mobile': user.userModel.value!.mobile, 'sms_code': code.value});
         ToastTitle.showToast('注销申请提交成功，7天后账号将自动注销，期间将无法登录');
         user.logout();

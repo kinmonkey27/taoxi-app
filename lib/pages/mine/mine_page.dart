@@ -48,11 +48,6 @@ final List<Map<String, dynamic>> systemList = [
     'page': AppRoutes.addressPage,
   },
   {
-    'icon': 'mine_feedback',
-    'title': '意见反馈',
-    'page': AppRoutes.feedbackPage,
-  },
-  {
     'icon': 'mine_question',
     'title': '常见问题',
     'page': '',
@@ -61,6 +56,11 @@ final List<Map<String, dynamic>> systemList = [
     'icon': 'mine_setting',
     'title': '设置',
     'page': AppRoutes.settingsPage,
+  },
+  {
+    'icon': 'mine_feedback',
+    'title': '意见反馈',
+    'page': AppRoutes.feedbackPage,
   },
   {
     'icon': 'mine_about_us',
@@ -94,7 +94,7 @@ class MinePage extends StatelessWidget {
           child: SmartRefresher(
             controller: refreshController,
             onRefresh: () {
-              user.getGrade();
+              // user.getGrade();
               refreshController.refreshCompleted();
             },
             header: const WaterDropHeader(complete: Text('刷新成功')),
@@ -132,7 +132,7 @@ class MinePage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      user.infoModel.value!.org.title,
+                      user.userModel.value!.nickname,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 20.w,
@@ -190,9 +190,8 @@ class MinePage extends StatelessWidget {
   Widget member() {
     return Obx(
       () {
-        final nextGrade = user.infoModel.value!.nextGrade;
-        final rate = double.parse(nextGrade.rate.replaceAll('%', '')) / 100;
-        final currentProgress = rate * nextGrade.nextNum;
+        double progress = user.userModel.value!.growth.myGrowthNum /
+            user.userModel.value!.growth.nextStepNeedNum;
         return Container(
           margin: EdgeInsets.symmetric(horizontal: 15.w),
           padding: EdgeInsets.fromLTRB(84.w, 15.h, 15.w, 15.h),
@@ -201,53 +200,55 @@ class MinePage extends StatelessWidget {
           decoration: BoxDecoration(
             image: DecorationImage(
               image: AssetImage(
-                'assets/images/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+                'assets/images/mine_${user.userModel.value!.grade.titleCode}.png',
               ),
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
             ),
           ),
           child: InkWell(
-            onTap: () async {
-              user.gradeIndex.value = 0;
-              await user.getGradeData();
-              await user.changeGrade(user.swiperData[0].uuid);
-              Get.toNamed(AppRoutes.memberPage);
-            },
+            onTap: () => Get.toNamed(AppRoutes.memberPage),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   '会员等级越高，奖励越多哦',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Colors.white, fontSize: 12.w),
                 ),
                 Row(
                   children: [
                     Text(
                       '我的等级 ',
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: Colors.white, fontSize: 12.w),
                     ),
                     Image.asset(
-                      'assets/images/icons/mine_${user.infoModel.value?.gradeInfo.grade}.png',
+                      'assets/images/icons/mine_${user.userModel.value!.grade.titleCode}.png',
                       height: 11.h,
                     ),
                     Container(
-                      margin: EdgeInsets.symmetric(horizontal: 8.w),
+                      margin: EdgeInsets.all(4.h),
                       width: 60.w,
                       height: 1.5.h,
-                      child: LinearProgressIndicator(
-                        value: double.parse(user.infoModel.value!.nextGrade.rate
-                                .replaceAll('%', '')) /
-                            100,
-                        backgroundColor: Colors.grey,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          Colors.white,
-                        ),
+                      decoration: BoxDecoration(
+                        color: Colors.white54,
+                        borderRadius: BorderRadius.circular(.8.r),
+                      ),
+                      child: Stack(
+                        children: [
+                          Container(
+                            width: 268.w * progress,
+                            height: 1.5.h,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(.8.r),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     Text(
-                      '${formatNumber(currentProgress.toString())}/${formatNumber(nextGrade.nextNum.toString())}',
+                      '${user.userModel.value!.growth.myGrowthNum}/${user.userModel.value!.growth.nextStepNeedNum}',
                       style: TextStyle(color: Colors.white, fontSize: 12.w),
                     ),
                   ],
@@ -261,16 +262,23 @@ class MinePage extends StatelessWidget {
   }
 
   Widget services() {
-    return Transform.translate(
-      offset: Offset(0, -12.h),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 15.w),
-        child: Column(
-          children: [
-            menuGrid(title: '我的喜豆', list: vipList, count: 3, num: '223万'),
-            menuGrid(title: '我的订单', list: rightsList),
-            menuGrid(title: '服务与工具', list: systemList),
-          ],
+    return Obx(
+      () => Transform.translate(
+        offset: Offset(0, -12.h),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          child: Column(
+            children: [
+              menuGrid(
+                title: '我的喜豆',
+                list: vipList,
+                count: 3,
+                num: user.userModel.value!.value.balance.toString(),
+              ),
+              menuGrid(title: '我的订单', list: rightsList),
+              menuGrid(title: '服务与工具', list: systemList),
+            ],
+          ),
         ),
       ),
     );
@@ -343,7 +351,6 @@ class MinePage extends StatelessWidget {
                           'https://oxmqoq88f0.feishu.cn/docx/U5X7dskLEo4LYWxwb4wcYGTon7e?from=from_copylink'));
                       break;
                     default:
-                      user.index.value = index;
                       Get.toNamed(item['page']);
                   }
                 },

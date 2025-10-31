@@ -28,7 +28,7 @@ class ShopPointsPage extends StatelessWidget {
         child: SmartRefresher(
           controller: refreshController,
           onRefresh: () {
-            user.getGrade();
+            // user.getGrade();
             refreshController.refreshCompleted();
           },
           header: const WaterDropHeader(complete: Text('刷新成功')),
@@ -52,8 +52,7 @@ class ShopPointsPage extends StatelessWidget {
                       children: [
                         Obx(
                           () => Text(
-                            double.parse(user.infoModel.value!.valueOrg.total)
-                                .toStringAsFixed(2),
+                            user.userModel.value!.value.balance.toString(),
                             style: TextStyle(
                                 fontSize: 32.w, fontWeight: FontWeight.w500),
                           ),

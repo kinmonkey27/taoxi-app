@@ -1,5 +1,3 @@
-import 'package:boss_im/pages/boss/boss_logic.dart';
-import 'package:boss_im/pages/discovery/discovery_page.dart';
 import 'package:boss_im/pages/mine/mine_page.dart';
 import 'package:boss_im/pages/shop/shop_page.dart';
 import 'package:flutter/material.dart';

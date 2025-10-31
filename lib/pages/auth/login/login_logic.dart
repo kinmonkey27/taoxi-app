@@ -30,18 +30,19 @@ class LoginLogic extends GetxController {
     password.value.addListener(password.refresh);
   }
 
-  Future<void> login() async {
+  Future<void> confirm() async {
     FocusScope.of(Get.context!).unfocus();
     if (!loginKey.currentState!.validate()) return;
     if (!isChecked.value) return ToastTitle.showToast('msg.agreeTerms'.tr);
 
     ToastTitle.showLoadingToast('msg.loggingIn'.tr);
     try {
-      final data = await loginPhone({
+      final data = await login({
         "mobile": phone.value.text,
         "password": password.value.text,
-        "client_type": 'ANDROID',
       });
+      print(data);
+      print(data['access_token']);
       await SpUtil.putString('token', data['access_token']);
       SpUtil.putBool('loginState', true);
       if (isRemember.value) {

@@ -25,32 +25,25 @@ class AddressDetailPage extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _buildInput(
+                  input(
                     '联系人',
                     'name',
                     logic.name.value,
                     logic.nameFocus.value,
                   ),
                   DividerLine(),
-                  _buildInput(
+                  input(
                     '联系电话',
                     'phone',
-                    logic.phone.value,
-                    logic.phoneFocus.value,
+                    logic.mobile.value,
+                    logic.mobileFocus.value,
                   ),
                   DividerLine(),
-                  _buildInput(
-                    '所在地区',
+                  input(
+                    '详细地址',
                     'address',
                     logic.address.value,
                     logic.addressFocus.value,
-                  ),
-                  DividerLine(),
-                  _buildInput(
-                    '详细地址',
-                    'addressDetail',
-                    logic.addressDetail.value,
-                    logic.addressDetailFocus.value,
                   ),
                 ],
               ),
@@ -66,13 +59,19 @@ class AddressDetailPage extends StatelessWidget {
                 children: [
                   Text(
                     '是否设为默认地址',
-                    style: TextStyle(fontSize: 15.w, color: Color(0xff333333)),
+                    style: TextStyle(fontSize: 15.w),
                   ),
                   Spacer(),
-                  Image.asset(
-                    'assets/images/icons/address_true.png',
-                    width: 44.w,
-                  ),
+                  GestureDetector(
+                    onTap: () {
+                      logic.isCommon.value = 1 - logic.isCommon.value;
+                      print(logic.isCommon.value);
+                    },
+                    child: Image.asset(
+                      'assets/images/icons/address_${logic.isCommon.value == 1 ? 'true' : 'false'}.png',
+                      width: 44.w,
+                    ),
+                  )
                 ],
               ),
             ),
@@ -80,19 +79,23 @@ class AddressDetailPage extends StatelessWidget {
         ),
         bottomNavigationBar: Material(
           elevation: 16,
-          child: ConfirmButton(text: '保存', onPressed: () {}),
+          child: ConfirmButton(
+            text: '保存',
+            onPressed: logic.confirm,
+            isEnabled: logic.name.value.text.isNotEmpty &&
+                logic.mobile.value.text.isNotEmpty &&
+                logic.address.value.text.isNotEmpty,
+          ),
         ),
       ),
     );
   }
 
 // 统一构建方法
-  Widget _buildInput(
-      String label, String hintText, TextEditingController controller,
+  Widget input(String label, String hintText, TextEditingController controller,
       [FocusNode? focusNode]) {
     final hasText = controller.text.isNotEmpty;
     final focused = focusNode?.hasFocus ?? false;
-
     return TextFormField(
       controller: controller,
       focusNode: focusNode,

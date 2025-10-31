@@ -3,15 +3,14 @@ import 'package:boss_im/getX/download_logic.dart';
 import 'package:boss_im/pages/shop/shop_logic.dart';
 import 'package:get/get.dart';
 import 'home_logic.dart';
-import 'package:boss_im/pages/boss/boss_logic.dart';
 
 class HomeBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put(UserLogic());
+    // Get.put(UserLogic());
+    Get.put(UserLogic()..getInfo());
     Get.put(DownloadLogic());
     Get.lazyPut(() => HomeLogic());
-    // Get.lazyPut(() => BossLogic());
     Get.lazyPut(() => ShopLogic());
   }
 }

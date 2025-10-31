@@ -1,5 +1,6 @@
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/widget/divider.dart';
+import 'package:boss_im/widget/image_view.dart';
 import '../info_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,83 +18,64 @@ class AvatarPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xffffffff),
+        backgroundColor: Colors.white,
         title: Text('personalAvatar'.tr),
         actions: <Widget>[
-          IconButton(
-            onPressed: () {
-              showModalBottomSheet<void>(
-                context: context,
-                builder: (BuildContext context) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      color: const Color(0xffffffff),
-                    ),
-                    height: 180.h,
-                    child: SafeArea(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          ListTile(
-                            contentPadding: EdgeInsets.symmetric(vertical: 2.h),
-                            title: Center(
-                                child: Text(
-                              'takePhoto'.tr,
-                            )),
-                            onTap: () {
-                              Navigator.pop(context);
-                              logic.pickImage(ImageSource.camera);
-                            },
-                          ),
-                          DividerLine(),
-                          ListTile(
-                            contentPadding: EdgeInsets.symmetric(vertical: 2.h),
-                            title: Center(child: Text('selectFromGallery'.tr)),
-                            onTap: () {
-                              Navigator.pop(context);
-                              logic.pickImage(ImageSource.gallery);
-                            },
-                          ),
-                          Container(color: Color(0xfff2f3f7), height: 8.h),
-                          Expanded(
-                            child: ListTile(
-                              title: Text('cancel'.tr,
-                                  textAlign: TextAlign.center),
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              );
-            },
-            icon: const Icon(Icons.more_horiz),
-            iconSize: 30,
-          ),
+          menu(),
         ],
       ),
       body: Center(
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Obx(() {
-              return AspectRatio(
-                aspectRatio: 1,
-                child: Image.network(
-                  user.userModel.value!.avatar,
-                  fit: BoxFit.cover,
-                ),
-              );
-            }),
-            if (logic.isLoading.value) CircularProgressIndicator()
-          ],
-        ),
+        child: Obx(() {
+          return AspectRatio(
+            aspectRatio: 1,
+            child: Image.network(logic.avatar.value, fit: BoxFit.cover),
+          );
+        }),
       ),
+    );
+  }
+
+  Widget menu() {
+    return IconButton(
+      onPressed: () {
+        Get.bottomSheet(
+          SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  title: Text('takePhoto'.tr, textAlign: TextAlign.center),
+                  onTap: () async {
+                    Get.back();
+                    logic.avatar.value =
+                        await pickImage(ImageSource.camera) ?? '';
+                    logic.confirm();
+                  },
+                ),
+                const DividerLine(),
+                ListTile(
+                  title:
+                      Text('selectFromGallery'.tr, textAlign: TextAlign.center),
+                  onTap: () async {
+                    Get.back();
+                    logic.avatar.value =
+                        await pickImage(ImageSource.gallery) ?? '';
+                    logic.confirm();
+                  },
+                ),
+                Container(color: const Color(0xfff2f3f7), height: 8.h),
+                ListTile(
+                  title: Text('cancel'.tr, textAlign: TextAlign.center),
+                  onTap: Get.back,
+                ),
+              ],
+            ),
+          ),
+          isScrollControlled: false, // 是否可滚动
+          backgroundColor: Colors.white, // 背景透明，保留圆角
+        );
+      },
+      icon: Icon(Icons.more_horiz, size: 26.w),
     );
   }
 }

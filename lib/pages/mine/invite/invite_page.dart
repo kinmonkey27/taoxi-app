@@ -72,7 +72,7 @@ class InvitePage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          user.infoModel.value!.org.title,
+                          user.userModel.value!.nickname,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 15.w,

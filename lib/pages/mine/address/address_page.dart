@@ -1,5 +1,4 @@
 import 'package:boss_im/pages/mine/address/address_logic.dart';
-import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/widget/divider.dart';
 import 'package:flutter/material.dart';
@@ -8,14 +7,33 @@ import 'package:get/get.dart';
 
 class AddressPage extends StatelessWidget {
   AddressPage({super.key});
+
   final logic = Get.find<AddressLogic>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('收货地址')),
-      body: ListView(
-        children: [
-          Container(
+      appBar: AppBar(title: Text('收货地址'.tr)),
+      body: addressList(),
+      bottomNavigationBar: Material(
+        elevation: 16,
+        child: ConfirmButton(
+          text: '新增收货地址',
+          onPressed: () => logic.goEdit(),
+        ),
+      ),
+    );
+  }
+
+  Widget addressList() {
+    return Obx(
+      () => ListView.separated(
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
+        itemCount: logic.list.length,
+        separatorBuilder: (context, index) => SizedBox(height: 10.h),
+        itemBuilder: (BuildContext context, int index) {
+          final item = logic.list[index];
+          return Container(
             padding: EdgeInsets.fromLTRB(15.w, 16.h, 15.w, 12.h),
             decoration: BoxDecoration(
               color: Colors.white,
@@ -26,19 +44,17 @@ class AddressPage extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '大炮',
+                      item.name,
                       style: TextStyle(
                         fontSize: 16.w,
-                        color: Color(0xff333333),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Spacer(),
                     Text(
-                      '1313141414',
+                      item.mobile,
                       style: TextStyle(
                         fontSize: 16.w,
-                        color: Color(0xff333333),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -50,30 +66,34 @@ class AddressPage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'ddatadatadatadatadatadatadatadatadatadatadatadatadataata',
-                        style: TextStyle(
-                          color: Color(0xff666666),
-                        ),
+                        item.address,
+                        style: TextStyle(color: Colors.grey[600]),
                       ),
                     ),
                     SizedBox(width: 44.w),
                   ],
                 ),
                 SizedBox(height: 10.h),
-                DividerLine(padding: 0),
+                const DividerLine(padding: 0),
                 SizedBox(height: 10.h),
                 Row(
                   children: [
-                    Image.asset(
-                      'assets/images/icons/address_true.png',
-                      width: 35.w,
+                    GestureDetector(
+                      onTap: () => logic.setCommon(item.uuid),
+                      child: Image.asset(
+                        'assets/images/icons/address_${item.isCommon == 1 ? 'true' : 'false'}.png',
+                        width: 35.w,
+                      ),
                     ),
                     SizedBox(width: 6.w),
-                    Text('已设为默认地址'),
-                    Spacer(),
-                    Image.asset(
-                      'assets/images/icons/address_delete.png',
-                      width: 16.w,
+                    Text('已设为默认地址'.tr),
+                    const Spacer(),
+                    GestureDetector(
+                      child: Image.asset(
+                        'assets/images/icons/address_delete.png',
+                        width: 16.w,
+                      ),
+                      onTap: () => logic.delete(item.uuid),
                     ),
                     SizedBox(width: 20.w),
                     GestureDetector(
@@ -81,22 +101,15 @@ class AddressPage extends StatelessWidget {
                         'assets/images/icons/address_edit.png',
                         width: 16.w,
                       ),
-                      onTap: () => logic.goEdit('edit'),
+                      onTap: () => logic.goEdit(uuid: item.uuid),
                     ),
                     SizedBox(width: 10.w),
                   ],
                 )
               ],
             ),
-          )
-        ],
-      ),
-      bottomNavigationBar: Material(
-        elevation: 16,
-        child: ConfirmButton(
-          text: '新增收货地址',
-          onPressed: () => logic.goEdit('add'),
-        ),
+          );
+        },
       ),
     );
   }

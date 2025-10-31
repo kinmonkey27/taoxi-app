@@ -130,16 +130,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Color(0xffffffff),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xffDFDFDF),
-              spreadRadius: .2,
-            ),
-          ],
-        ),
+      bottomNavigationBar: Material(
+        elevation: 16,
         child: ConfirmButton(
           text: 'submit'.tr,
           onPressed: () async {
@@ -148,10 +140,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   'cannotBeEmpty'.trArgs(['problemDescription'.tr]));
             }
             try {
-              await uploadFeedback({
-                'desc': desc.text,
-                'images': imageList,
-              });
+              await uploadFeedback({'desc': desc.text, 'images': imageList});
               ToastTitle.showToast('success'.trArgs(['submit'.tr]));
               Get.back();
             } catch (e) {

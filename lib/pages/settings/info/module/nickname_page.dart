@@ -13,25 +13,25 @@ class NicknamePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xffffffff),
+        backgroundColor: Colors.white,
         title: Text('nickname'.tr),
         actions: <Widget>[
           SaveButton(
             text: 'save'.tr,
-            onPressed: logic.updateInfo,
+            onPressed: logic.confirm,
           ),
         ],
       ),
       body: Container(
-        padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 16.h), // 调整内边距
-        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 4.h),
+        margin: EdgeInsets.symmetric(horizontal: 15.w, vertical: 12.h),
         decoration: BoxDecoration(
-            color: const Color(0xffffffff),
-            borderRadius: BorderRadius.circular(8.r)),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10.r),
+        ),
         child: TextFormField(
+          controller: logic.nickName,
           decoration: const InputDecoration(border: InputBorder.none),
-          onChanged: (value) => logic.nickName.value = value,
-          initialValue: logic.nickName.value,
         ),
       ),
     );

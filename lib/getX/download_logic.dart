@@ -22,7 +22,7 @@ class DownloadLogic extends GetxController {
 
   @override
   void onInit() {
-    getVersion();
+    // getVersion();
     super.onInit();
   }
 

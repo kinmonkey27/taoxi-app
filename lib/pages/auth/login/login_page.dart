@@ -50,7 +50,7 @@ class LoginPage extends StatelessWidget {
                   SizedBox(height: 32.h),
                   ConfirmButton(
                     text: 'btn.login'.tr,
-                    onPressed: logic.login,
+                    onPressed: logic.confirm,
                     isPadding: false,
                     isEnabled: logic.phone.value.text.isNotEmpty &&
                         logic.password.value.text.isNotEmpty,

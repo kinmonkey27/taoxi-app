@@ -14,6 +14,7 @@ class PointsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final value = user.userModel.value!.value;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -56,12 +57,11 @@ class PointsPage extends StatelessWidget {
                             children: [
                               Obx(
                                 () => Text(
-                                  double.parse(
-                                          user.infoModel.value!.valueOrg.total)
-                                      .toStringAsFixed(2),
+                                  '${value.balance}',
                                   style: TextStyle(
-                                      fontSize: 32.w,
-                                      fontWeight: FontWeight.w500),
+                                    fontSize: 32.w,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ),
                               Image.asset(

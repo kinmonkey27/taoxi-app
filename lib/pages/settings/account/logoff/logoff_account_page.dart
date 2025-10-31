@@ -28,16 +28,15 @@ class LogoffAccountPage extends StatelessWidget {
               width: 80.w,
             ),
           ),
-          if (user.userModel.value!.idAuthStatus == 1)
-            Container(
-              alignment: Alignment.center,
-              padding: EdgeInsets.symmetric(vertical: 12.h),
-              child: Text(
-                'boundAccounts'
-                    .trArgs([user.userModel.value?.mobile.toString() ?? '']),
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-              ),
+          Container(
+            alignment: Alignment.center,
+            padding: EdgeInsets.symmetric(vertical: 12.h),
+            child: Text(
+              'boundAccounts'
+                  .trArgs([user.userModel.value?.mobile.toString() ?? '']),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
+          ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             decoration: const BoxDecoration(

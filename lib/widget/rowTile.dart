@@ -39,7 +39,7 @@ class RowTile extends StatelessWidget {
         if (subtitle != null)
           Text(
             subtitle!,
-            style: TextStyle(fontSize: 14.w, color: Color(0xff666666)),
+            style: TextStyle(color: Colors.grey[600]),
           ),
         if (img != null)
           Container(

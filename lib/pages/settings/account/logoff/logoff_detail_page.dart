@@ -112,7 +112,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
         ),
         child: ConfirmButton(
           text: 'confirmDeactivation'.tr,
-          onPressed: logic.logoff,
+          onPressed: logic.confirm,
         ),
       ),
     );

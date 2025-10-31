@@ -1,8 +1,5 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
 import 'package:boss_im/api/auth.dart';
-import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/routes/app_navigator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -10,7 +7,6 @@ import 'package:get/get_rx/src/rx_workers/utils/debouncer.dart';
 import 'package:boss_im/widget/toast.dart';
 import 'package:flutter/material.dart';
 import 'dart:io';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RegisterLogic extends GetxController {
   final registerKey = GlobalKey<FormState>();
@@ -72,11 +68,12 @@ class RegisterLogic extends GetxController {
   Future<void> getCode() async {
     try {
       if (type.value == 1) {
-        await sendRegisterPhoneCode({"mobile": phone.value.text});
+        await getRegisterCode({"mobile": phone.value.text});
+        await countDown();
       } else {
-        await sendForgotPwdPhoneCode({'mobile': phone.value.text});
+        await getForgetCode({'mobile': phone.value.text});
+        await countDown();
       }
-      await countDown();
     } catch (e) {
       print('Error parsing JSON: $e');
     }
@@ -86,19 +83,17 @@ class RegisterLogic extends GetxController {
     FocusScope.of(Get.context!).unfocus();
     if (!registerKey.currentState!.validate()) return;
     try {
-      if (!isChecked.value) return ToastTitle.showToast('msg.agreeTerms'.tr);
       if (type.value == 1) {
-        await registerPhone({
+        if (!isChecked.value) return ToastTitle.showToast('msg.agreeTerms'.tr);
+        await register({
           'mobile': phone.value.text,
           'code': verificationCode.value.text,
           'password': password.value.text,
           'referrer_code': invitationCode.value.text,
-          'platform_uuid': '9999',
-          'client_type': Platform.isAndroid ? 'ANDROID' : 'IOS',
         });
         ToastTitle.showToast('msg.registerSuccess'.tr);
       } else {
-        await forgotPhonePassword({
+        await resetPassword({
           'mobile': phone.value.text,
           'code': verificationCode.value.text,
           'password': password.value.text,
