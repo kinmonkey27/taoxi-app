@@ -1,15 +1,15 @@
 import 'package:boss_im/getX/user_logic.dart';
-import 'shop_points_logic.dart';
+import 'goods_points_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class ShopPointsPage extends StatelessWidget {
+class GoodsPointsPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
-  final logic = Get.find<ShopPointsLogic>();
+  final logic = Get.find<GoodsPointsLogic>();
   final refreshController = RefreshController(initialRefresh: false);
-  ShopPointsPage({super.key});
+  GoodsPointsPage({super.key});
 
   @override
   Widget build(BuildContext context) {

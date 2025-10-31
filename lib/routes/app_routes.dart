@@ -8,7 +8,7 @@ abstract class AppRoutes {
 
   /// 主要入口
   static const home = '/home';
-  static const bossPage = '/boss_page';
+  static const goodsPage = '/goods_page';
   static const discoveryPage = '/discovery_page';
   static const minePage = '/mine_page';
 
@@ -44,9 +44,8 @@ abstract class AppRoutes {
   static const orderCreatePage = '/order_create_page';
   static const orderResultPage = '/order_result_page';
 
-  static const shopPage = '/shop_page';
-  static const shopPointPage = '/shop_points_page';
-  static const shopDetailPage = '/shop_detail_page';
+  static const goodsPointPage = '/goods_points_page';
+  static const goodsDetailPage = '/goods_detail_page';
   static const searchPage = '/search_page';
   static const searchResultPage = '/search_result_page';
 

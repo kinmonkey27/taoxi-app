@@ -40,7 +40,7 @@ final List<Map<String, dynamic>> systemList = [
   {
     'icon': 'mine_mall',
     'title': '喜豆商城',
-    'page': AppRoutes.shopPointPage,
+    'page': AppRoutes.goodsPointPage,
   },
   {
     'icon': 'mine_address',

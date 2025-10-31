@@ -1,5 +1,5 @@
 import 'package:boss_im/getX/user_logic.dart';
-import 'package:boss_im/pages/shop/order/order_create_logic.dart';
+import 'order_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
 import 'package:boss_im/widget/button.dart';
@@ -10,7 +10,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class OrderResultPage extends StatelessWidget {
   // final user = Get.find<UserLogic>();
-  final logic = Get.find<OrderCreateLogic>();
+  final logic = Get.find<OrderLogic>();
   final refreshController = RefreshController(initialRefresh: false);
   OrderResultPage({super.key});
 
@@ -91,7 +91,7 @@ class OrderResultPage extends StatelessWidget {
       itemBuilder: (context, index) {
         // final item = list[index];
         return InkWell(
-          onTap: () => Get.toNamed(AppRoutes.shopDetailPage),
+          onTap: () => Get.toNamed(AppRoutes.goodsDetailPage),
           child: Container(
             decoration: BoxDecoration(
               color: Color(0xffFAFAFA),

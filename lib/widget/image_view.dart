@@ -51,7 +51,7 @@ Future<String?> pickImage([ImageSource source = ImageSource.gallery]) async {
   try {
     final pickedFile = await ImagePicker().pickImage(source: source);
     if (pickedFile == null) return null;
-    final url = await uploadFileToOSS(pickedFile.path);
+    final url = await upload(pickedFile.path);
     return url;
   } catch (e) {
     print("图片选择或上传失败: $e");
@@ -70,7 +70,7 @@ Future<void> pickImages(List<String> imageList) async {
     // 并发上传：所有上传任务同时进行
     final uploadFutures = pickedImages.map((imageFile) async {
       final file = File(imageFile.path);
-      final url = await uploadFileToOSS(file.path);
+      final url = await upload(file.path);
       return url;
     }).toList();
 
@@ -90,7 +90,7 @@ final Client ossClient = Client.init(
   bucketName: "taoxi-prod",
 );
 
-Future<String?> uploadFileToOSS(String filePath, {String? objectKey}) async {
+Future<String?> upload(String filePath, {String? objectKey}) async {
   try {
     final file = File(filePath);
     if (!await file.exists()) {

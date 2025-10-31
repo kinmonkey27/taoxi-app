@@ -1,3 +1,4 @@
+import 'package:boss_im/pages/goods/goods_detail_page.dart';
 import 'package:boss_im/pages/mine/address/address_binding.dart';
 import 'package:boss_im/pages/mine/address/address_detail_page.dart';
 import 'package:boss_im/pages/mine/address/address_page.dart';
@@ -8,8 +9,8 @@ import 'package:boss_im/pages/mine/order/order_detail_page.dart';
 import 'package:boss_im/pages/mine/order/order_page.dart';
 import 'package:boss_im/pages/mine/points/points_binding.dart';
 import 'package:boss_im/pages/mine/points/points_page.dart';
-import 'package:boss_im/pages/mine/shop/shop_points_binding.dart';
-import 'package:boss_im/pages/mine/shop/shop_points_page.dart';
+import 'package:boss_im/pages/mine/goods/goods_points_binding.dart';
+import 'package:boss_im/pages/mine/goods/goods_points_page.dart';
 import 'package:boss_im/pages/mine/team/team_binding.dart';
 import 'package:boss_im/pages/mine/team/team_page.dart';
 import 'package:boss_im/pages/settings/account/account_page.dart';
@@ -33,16 +34,13 @@ import 'package:boss_im/pages/discovery/post/post_binding.dart';
 import 'package:boss_im/pages/discovery/post/post_detail_page.dart';
 import 'package:boss_im/pages/home/home_binding.dart';
 import 'package:boss_im/pages/home/home_view.dart';
-import 'package:boss_im/pages/shop/order/order_create_binding.dart';
-import 'package:boss_im/pages/shop/order/order_create_page.dart';
-import 'package:boss_im/pages/shop/order/order_result_page.dart';
-import 'package:boss_im/pages/shop/search/search_binding.dart';
-import 'package:boss_im/pages/shop/search/search_page.dart';
-import 'package:boss_im/pages/shop/search/search_result_page.dart';
-import 'package:boss_im/pages/shop/shop_binding.dart';
-import 'package:boss_im/pages/shop/shop_detail/shop_detail_binding.dart';
-import 'package:boss_im/pages/shop/shop_detail/shop_detail_page.dart';
-import 'package:boss_im/pages/shop/shop_page.dart';
+import 'package:boss_im/pages/mine/order/order_create_page.dart';
+import 'package:boss_im/pages/mine/order/order_result_page.dart';
+import 'package:boss_im/pages/goods/search/search_binding.dart';
+import 'package:boss_im/pages/goods/search/search_page.dart';
+import 'package:boss_im/pages/goods/search/search_result_page.dart';
+import 'package:boss_im/pages/goods/goods_binding.dart';
+import 'package:boss_im/pages/goods/goods_page.dart';
 import 'package:boss_im/pages/splash/ad_view.dart';
 import 'package:boss_im/pages/splash/splash_binding.dart';
 import 'package:boss_im/pages/splash/splash_view.dart';
@@ -109,9 +107,9 @@ class AppPages {
       binding: HomeBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.shopPage,
-      page: () => ShopPage(),
-      binding: ShopBinding(),
+      name: AppRoutes.goodsPage,
+      page: () => GoodsPage(),
+      binding: GoodsBinding(),
     ),
     _pageBuilder(
       name: AppRoutes.searchPage,
@@ -121,10 +119,6 @@ class AppPages {
     _pageBuilder(
       name: AppRoutes.searchResultPage,
       page: () => SearchResultPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.bossPage,
-      page: () => BossPage(),
     ),
     _pageBuilder(
       name: AppRoutes.discoveryPage,
@@ -234,6 +228,15 @@ class AppPages {
       page: () => OrderDetailPage(),
     ),
     _pageBuilder(
+      name: AppRoutes.orderCreatePage,
+      page: () => OrderCreatePage(),
+      binding: OrderBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.orderResultPage,
+      page: () => OrderResultPage(),
+    ),
+    _pageBuilder(
       name: AppRoutes.invitePage,
       page: () => InvitePage(),
     ),
@@ -243,29 +246,15 @@ class AppPages {
       binding: TaskBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.shopPointPage,
-      page: () => ShopPointsPage(),
-      binding: ShopPointsBinding(),
+      name: AppRoutes.goodsPointPage,
+      page: () => GoodsPointsPage(),
+      binding: GoodsPointsBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.shopDetailPage,
-      page: () => ShopDetailPage(),
-      binding: ShopDetailBinding(),
+      name: AppRoutes.goodsDetailPage,
+      page: () => GoodsDetailPage(),
     ),
-    _pageBuilder(
-      name: AppRoutes.orderCreatePage,
-      page: () => OrderCreatePage(),
-      binding: OrderCreateBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.orderResultPage,
-      page: () => OrderResultPage(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.shopDetailPage,
-      page: () => ShopDetailPage(),
-      binding: ShopDetailBinding(),
-    ),
+
     _pageBuilder(
       name: AppRoutes.addressPage,
       page: () => AddressPage(),

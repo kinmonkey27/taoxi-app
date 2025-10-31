@@ -13,7 +13,7 @@ class UserLogic extends GetxController {
 
   @override
   void onInit() {
-    // getInfo();
+    getInfo();
     super.onInit();
   }
 

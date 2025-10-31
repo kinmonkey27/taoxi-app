@@ -1,17 +1,17 @@
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/public.dart';
-import 'shop_logic.dart';
+import 'goods_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class ShopPage extends StatelessWidget {
+class GoodsPage extends StatelessWidget {
   // final user = Get.find<UserLogic>();
-  // final logic = Get.find<ShopLogic>();
+  final logic = Get.find<GoodsLogic>();
   final refreshController = RefreshController(initialRefresh: false);
-  ShopPage({super.key});
+  GoodsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,81 +46,68 @@ class ShopPage extends StatelessWidget {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            // alignment: Alignment.topCenter,
             image: AssetImage('assets/images/shop_bg.png'),
             fit: BoxFit.fill,
           ),
         ),
         child: SafeArea(
-          child: SmartRefresher(
-            controller: refreshController,
-            onRefresh: () {
-              // user.getGrade();
-              refreshController.refreshCompleted();
-            },
-            header: const WaterDropHeader(complete: Text('刷新成功')),
-            child: Column(
-              children: [
-                Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Image.asset('assets/images/shop_banner.png'),
+          child: DefaultTabController(
+            length: 7,
+            child: NestedScrollView(
+              headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                SliverToBoxAdapter(
+                  child: Container(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: Image.asset('assets/images/shop_banner.png'),
+                    ),
                   ),
                 ),
-                // TabBar和TabBarView部分
-                Expanded(
-                  child: DefaultTabController(
-                    length: 7,
-                    child: Column(
-                      children: [
-                        Container(
-                          margin: EdgeInsets.symmetric(horizontal: 10.w),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          child: TabBar(
-                            splashFactory: NoSplash.splashFactory,
-                            tabAlignment: TabAlignment.start,
-                            isScrollable: true,
-                            indicatorColor: Color(0xffFFCD01),
-                            dividerHeight: 0,
-                            labelStyle: TextStyle(
-                              fontSize: 15.w,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            labelColor: const Color(0xff333333),
-                            tabs: const <Widget>[
-                              Tab(text: '全部'),
-                              Tab(text: '食品'),
-                              Tab(text: '日用'),
-                              Tab(text: '百货'),
-                              Tab(text: '数码'),
-                              Tab(text: '美妆'),
-                              Tab(text: '珠宝'),
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: TabBarView(
-                            children: [
-                              list(),
-                              list(),
-                              list(),
-                              list(),
-                              list(),
-                              list(),
-                              list(),
-                            ],
-                          ),
-                        ),
+                SliverAppBar(
+                  pinned: true,
+                  flexibleSpace: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 10.w),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: TabBar(
+                      splashFactory: NoSplash.splashFactory,
+                      tabAlignment: TabAlignment.start,
+                      isScrollable: true,
+                      indicatorColor: Color(0xffFFCD01),
+                      dividerHeight: 0,
+                      labelStyle: TextStyle(
+                        fontSize: 15.w,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      labelColor: const Color(0xff333333),
+                      tabs: const <Widget>[
+                        Tab(text: '全部'),
+                        Tab(text: '食品'),
+                        Tab(text: '日用'),
+                        Tab(text: '百货'),
+                        Tab(text: '数码'),
+                        Tab(text: '美妆'),
+                        Tab(text: '珠宝'),
                       ],
                     ),
                   ),
                 ),
               ],
+              body: TabBarView(
+                children: [
+                  list(),
+                  list(),
+                  list(),
+                  list(),
+                  list(),
+                  list(),
+                  list(),
+                ],
+              ),
             ),
           ),
         ),
@@ -129,10 +116,10 @@ class ShopPage extends StatelessWidget {
   }
 
   Widget list() {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15.r),
-      ),
+    return SmartRefresher(
+      controller: refreshController,
+      onRefresh: () => refreshController.refreshCompleted(),
+      header: const WaterDropHeader(complete: Text('刷新成功')),
       child: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
@@ -147,7 +134,7 @@ class ShopPage extends StatelessWidget {
         itemBuilder: (context, index) {
           // final item = list[index];
           return InkWell(
-            onTap: () => Get.toNamed(AppRoutes.shopDetailPage),
+            onTap: () => Get.toNamed(AppRoutes.goodsDetailPage),
             child: Container(
               decoration: BoxDecoration(
                 color: Color(0xffffffff),

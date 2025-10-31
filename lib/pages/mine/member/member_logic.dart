@@ -62,7 +62,7 @@ class MemberLogic extends GetxController {
 
   Future<void> getInfo() async {
     try {
-      final data = await getTeamData();
+      final data = await getMonthData();
       monthModel.value = MonthModel.fromJson(data);
     } catch (e) {
       print(e);

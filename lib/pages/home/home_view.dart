@@ -1,5 +1,5 @@
+import 'package:boss_im/pages/goods/goods_page.dart';
 import 'package:boss_im/pages/mine/mine_page.dart';
-import 'package:boss_im/pages/shop/shop_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -19,7 +19,7 @@ class HomePage extends StatelessWidget {
             'icon': 'assets/images/icons/tabBar_home.png',
             'activeIcon': 'assets/images/icons/tabBar_home_change.png',
             'label': 'bottomBar.home'.tr,
-            'page': ShopPage(),
+            'page': GoodsPage(),
             'badgeCount': 0,
           },
           // {
