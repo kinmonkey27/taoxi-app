@@ -1,24 +1,54 @@
-import 'package:boss_im/api/commission.dart';
-import 'package:boss_im/widget/list.dart';
+import 'package:boss_im/api/user.dart';
 import 'package:boss_im/models/team.dart';
+import 'package:boss_im/widget/list.dart';
 import 'package:get/get.dart';
 
 class TeamLogic extends GetxController {
-  late final BaseListLogic<InviteCommissionsModel> baseLogic;
-  int page = 1;
-  int size = 10;
+  late final BaseListLogic<TeamMemberModel> sonLogic;
+  late final BaseListLogic<TeamMemberModel> grandsonLogic;
+
+  final teamModel = Rx<TeamModel?>(null);
+  final hasLoaded = {'son': false.obs, 'grandson': false.obs};
+
   @override
   void onInit() {
-    baseLogic = BaseListLogic<InviteCommissionsModel>(fetchData: getList);
-    baseLogic.onRefresh();
+    sonLogic = BaseListLogic(fetchData: (p, s) => _getList('son', p, s));
+    grandsonLogic =
+        BaseListLogic(fetchData: (p, s) => _getList('grandson', p, s));
+
+    // 默认加载直接成员
+    loadTab('son');
     super.onInit();
   }
 
-  Future<List<InviteCommissionsModel>> getList(int page, int size) async {
-    final Map<String, dynamic> params = {'page': page, 'size': size};
-    final List<dynamic> response = await getInviteList(params);
-    return response
-        .map((item) => InviteCommissionsModel.fromJson(item))
-        .toList();
+  /// 统一加载逻辑
+  void loadTab(String type) {
+    if (hasLoaded[type]?.value == true) return;
+    if (type == 'son') {
+      sonLogic.onRefresh();
+    } else {
+      grandsonLogic.onRefresh();
+    }
+    hasLoaded[type]?.value = true;
+  }
+
+  /// 获取团队数据
+  Future<List<TeamMemberModel>> _getList(
+      String type, int page, int size) async {
+    try {
+      final params = {'type': type, 'page': page, 'size': size};
+      final res = await getTeamList(params);
+
+      // 只初始化一次团队统计数据
+      teamModel.value ??= TeamModel.fromJson(res);
+
+      final list = (res['list'] as List)
+          .map((e) => TeamMemberModel.fromJson(e))
+          .toList();
+      return list;
+    } catch (e) {
+      print('getList error: $e');
+      return [];
+    }
   }
 }
