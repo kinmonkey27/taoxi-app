@@ -5,7 +5,7 @@ import 'package:boss_im/pages/mine/address/address_page.dart';
 import 'package:boss_im/pages/mine/member/member_binding.dart';
 import 'package:boss_im/pages/mine/member/member_page.dart';
 import 'package:boss_im/pages/mine/order/order_binding.dart';
-import 'package:boss_im/pages/mine/order/order_detail_page.dart';
+import 'package:boss_im/pages/mine/order/process/order_detail_page.dart';
 import 'package:boss_im/pages/mine/order/order_page.dart';
 import 'package:boss_im/pages/mine/points/points_binding.dart';
 import 'package:boss_im/pages/mine/points/points_page.dart';
@@ -23,12 +23,11 @@ import 'package:boss_im/pages/mine/mine_page.dart';
 import 'package:boss_im/pages/auth/register/register_page.dart';
 import 'package:boss_im/pages/auth/login/login_page.dart';
 import 'package:boss_im/pages/home/home_binding.dart';
-import 'package:boss_im/pages/home/home_view.dart';
-import 'package:boss_im/pages/mine/order/order_create_page.dart';
-import 'package:boss_im/pages/mine/order/order_result_page.dart';
+import 'package:boss_im/pages/home/home_page.dart';
+import 'package:boss_im/pages/mine/order/process/order_create_page.dart';
+import 'package:boss_im/pages/mine/order/process/order_result_page.dart';
 import 'package:boss_im/pages/goods/search/search_binding.dart';
 import 'package:boss_im/pages/goods/search/search_page.dart';
-import 'package:boss_im/pages/goods/search/search_result_page.dart';
 import 'package:boss_im/pages/goods/goods_binding.dart';
 import 'package:boss_im/pages/goods/goods_page.dart';
 import 'package:boss_im/pages/splash/ad_view.dart';
@@ -105,10 +104,6 @@ class AppPages {
       name: AppRoutes.searchPage,
       page: () => SearchPage(),
       binding: SearchBinding(),
-    ),
-    _pageBuilder(
-      name: AppRoutes.searchResultPage,
-      page: () => SearchResultPage(),
     ),
     _pageBuilder(
       name: AppRoutes.discoveryPage,

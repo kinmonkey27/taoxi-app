@@ -2,6 +2,7 @@ import 'package:boss_im/getX/download_logic.dart';
 import 'package:boss_im/getX/language_logic.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/lang/app_translations.dart';
+import 'package:boss_im/pages/goods/goods_logic.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -135,6 +136,6 @@ class InitBinding extends Bindings {
   @override
   void dependencies() {
     // Get.put(DownloadLogic());
-    // Get.put(UserLogic());
+    // Get.put(GoodsLogic());
   }
 }

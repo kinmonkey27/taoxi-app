@@ -63,7 +63,7 @@ class PointsPage extends StatelessWidget {
                     children: [
                       _buildHeader(),
                       _buildTabBar(),
-                      Expanded(child: _buildTabView()),
+                      // Expanded(child: _buildTabView()),
                     ],
                   );
                 },
@@ -132,31 +132,31 @@ class PointsPage extends StatelessWidget {
   }
 
   /// Tab 内容（列表）
-  Widget _buildTabView() {
-    final List<BaseListLogic<PointsModel>> logics = [
-      logic.allLogic,
-      logic.inLogic,
-      logic.outLogic,
-    ];
-
-    return TabBarView(
-      children: logics.map((listLogic) {
-        return Container(
-          margin: EdgeInsets.symmetric(horizontal: 10.w),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(
-              bottom: Radius.circular(15.w),
-            ),
-          ),
-          child: RefreshList<PointsModel>(
-            logic: listLogic,
-            itemBuilder: _buildListItem,
-          ),
-        );
-      }).toList(),
-    );
-  }
+  // Widget _buildTabView() {
+  //   final List<BaseListLogic<PointsModel>> logics = [
+  //     logic.allLogic,
+  //     logic.inLogic,
+  //     logic.outLogic,
+  //   ];
+  //
+  //   return TabBarView(
+  //     children: logics.map((listLogic) {
+  //       return Container(
+  //         margin: EdgeInsets.symmetric(horizontal: 10.w),
+  //         decoration: BoxDecoration(
+  //           color: Colors.white,
+  //           borderRadius: BorderRadius.vertical(
+  //             bottom: Radius.circular(15.w),
+  //           ),
+  //         ),
+  //         child: RefreshList<PointsModel>(
+  //           logic: listLogic,
+  //           itemBuilder: _buildListItem,
+  //         ),
+  //       );
+  //     }).toList(),
+  //   );
+  // }
 
   /// 列表项组件
   Widget _buildListItem(PointsModel item, int index) {

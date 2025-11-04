@@ -1,16 +1,12 @@
-import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
-import 'package:boss_im/utils/public.dart';
+import 'package:boss_im/widget/list.dart';
 import 'goods_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class GoodsPage extends StatelessWidget {
-  // final user = Get.find<UserLogic>();
   final logic = Get.find<GoodsLogic>();
-  final refreshController = RefreshController(initialRefresh: false);
   GoodsPage({super.key});
 
   @override
@@ -51,63 +47,38 @@ class GoodsPage extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: DefaultTabController(
-            length: 7,
-            child: NestedScrollView(
-              headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                SliverToBoxAdapter(
-                  child: Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-                    child: GestureDetector(
-                      onTap: () {},
-                      child: Image.asset('assets/images/shop_banner.png'),
-                    ),
-                  ),
-                ),
-                SliverAppBar(
-                  pinned: true,
-                  flexibleSpace: Container(
-                    margin: EdgeInsets.symmetric(horizontal: 10.w),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: TabBar(
-                      splashFactory: NoSplash.splashFactory,
-                      tabAlignment: TabAlignment.start,
-                      isScrollable: true,
-                      indicatorColor: Color(0xffFFCD01),
-                      dividerHeight: 0,
-                      labelStyle: TextStyle(
-                        fontSize: 15.w,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      labelColor: const Color(0xff333333),
-                      tabs: const <Widget>[
-                        Tab(text: '全部'),
-                        Tab(text: '食品'),
-                        Tab(text: '日用'),
-                        Tab(text: '百货'),
-                        Tab(text: '数码'),
-                        Tab(text: '美妆'),
-                        Tab(text: '珠宝'),
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
+            child: Obx(
+              () {
+                if (logic.classList.isEmpty) {
+                  return Center(child: CircularProgressIndicator());
+                }
+                return DefaultTabController(
+                  length: logic.classList.length,
+                  child: RefreshList(
+                    controller: logic.baseLogic.refreshController,
+                    onRefresh: logic.baseLogic.onRefresh,
+                    onLoading: logic.baseLogic.onLoading,
+                    child: CustomScrollView(
+                      slivers: [
+                        SliverToBoxAdapter(
+                          child: Container(
+                            margin: EdgeInsets.symmetric(vertical: 8.h),
+                            child: GestureDetector(
+                              onTap: () {},
+                              child:
+                                  Image.asset('assets/images/shop_banner.png'),
+                            ),
+                          ),
+                        ),
+                        productTab(),
+                        productList(),
                       ],
                     ),
                   ),
-                ),
-              ],
-              body: TabBarView(
-                children: [
-                  list(),
-                  list(),
-                  list(),
-                  list(),
-                  list(),
-                  list(),
-                  list(),
-                ],
-              ),
+                );
+              },
             ),
           ),
         ),
@@ -115,152 +86,187 @@ class GoodsPage extends StatelessWidget {
     );
   }
 
-  Widget list() {
-    return SmartRefresher(
-      controller: refreshController,
-      onRefresh: () => refreshController.refreshCompleted(),
-      header: const WaterDropHeader(complete: Text('刷新成功')),
-      child: GridView.builder(
+  Widget productTab() {
+    return Obx(() {
+      return SliverAppBar(
+        pinned: true,
+        automaticallyImplyLeading: false,
+        toolbarHeight: 56.h,
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          child: TabBar(
+            splashFactory: NoSplash.splashFactory,
+            tabAlignment: TabAlignment.start,
+            isScrollable: true,
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
+            labelPadding: EdgeInsets.symmetric(horizontal: 11.w),
+            indicatorColor: Color(0xffFFCD01),
+            dividerHeight: 0,
+            labelStyle: TextStyle(
+              fontSize: 15.w,
+              fontWeight: FontWeight.w600,
+            ),
+            labelColor: const Color(0xff333333),
+            unselectedLabelColor: const Color(0xff666666),
+            onTap: (index) {
+              logic.classUuid.value = logic.classList[index]['uuid'];
+              logic.baseLogic.onRefresh();
+            },
+            tabs: logic.classList.map((item) {
+              return Tab(text: item['class_title']);
+            }).toList(),
+          ),
+        ),
+      );
+    });
+  }
+
+  Widget productList() {
+    return Obx(() {
+      final list = logic.baseLogic.list;
+      return SliverGrid(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           crossAxisSpacing: 10.h,
           mainAxisSpacing: 10.w,
           childAspectRatio: 173 / 282,
         ),
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        padding: EdgeInsets.all(10.w),
-        itemCount: 9,
-        itemBuilder: (context, index) {
-          // final item = list[index];
-          return InkWell(
-            onTap: () => Get.toNamed(AppRoutes.goodsDetailPage),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Color(0xffffffff),
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Stack(
-                    children: [
-                      Image.asset(
-                        'assets/images/points_banner.png',
-                        width: 172.w,
-                        height: 172.h,
-                        fit: BoxFit.cover,
+        delegate: SliverChildBuilderDelegate(
+          childCount: list.length,
+          (context, index) {
+            final item = list[index];
+            return InkWell(
+              onTap: () => logic.getDetail(item.uuid),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                clipBehavior: Clip.hardEdge,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Image.network(
+                      item.goodThumb,
+                      height: 172.h,
+                      width: double.infinity,
+                      fit: BoxFit.fill,
+                    ),
+                    SizedBox(height: 6.h),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      child: Text(
+                        item.goodName,
+                        style: TextStyle(fontWeight: FontWeight.w600),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      Positioned(
-                        right: 8.w,
-                        bottom: 8.h,
-                        child: Container(
+                    ),
+                    SizedBox(height: 6.h),
+                    Spacer(),
+                    Row(
+                      children: [
+                        SizedBox(width: 10.w),
+                        Container(
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(.4),
-                            borderRadius: BorderRadius.circular(4.r),
+                            color: Color(0xffFFEFEC),
+                            borderRadius: BorderRadius.circular(2.r),
+                            border: Border.all(
+                              color: Color(0x40EE0000),
+                              width: .5.w,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 3.w, vertical: 2.h),
+                                decoration: BoxDecoration(
+                                    color: Color(0xffFA2C18),
+                                    borderRadius: BorderRadius.circular(2.r)),
+                                child: Text(
+                                  '奖励',
+                                  style: TextStyle(
+                                    fontSize: 9.w,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                padding: EdgeInsets.symmetric(horizontal: 6.w),
+                                child: Text(
+                                  '${item.givePoint}喜豆',
+                                  style: TextStyle(
+                                    fontSize: 9.w,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xffFA2C18),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Spacer(),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.grey,
+                            borderRadius: BorderRadius.circular(2.r),
                           ),
                           padding: EdgeInsets.symmetric(
-                              horizontal: 5.w, vertical: 3.h),
+                              horizontal: 5.w, vertical: 2.h),
                           child: Text(
-                            '131131人参与',
+                            '销量:${item.sellNum}',
                             style:
                                 TextStyle(fontSize: 9.w, color: Colors.white),
                           ),
                         ),
-                      )
-                    ],
-                  ),
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                    child: Text(
-                      '意大利香橙夜销魂烤',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                        SizedBox(width: 10.w),
+                      ],
                     ),
-                  ),
-                  Spacer(),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 10.w),
-                    decoration: BoxDecoration(
-                      color: Color(0xffFFEFEC),
-                      borderRadius: BorderRadius.circular(2.r),
-                      border: Border.all(
-                        color: Color(0x40EE0000),
-                        width: .5.w, // 边框宽度
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 3.w, vertical: 2.h),
-                          decoration: BoxDecoration(
-                              color: Color(0xffFA2C18),
-                              borderRadius: BorderRadius.circular(2.r)),
-                          child: Text(
-                            '奖励',
-                            style: TextStyle(
-                              fontSize: 9.w,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        SizedBox(width: 10.w),
+                        Text(
+                          '¥',
+                          style: TextStyle(
+                            color: Color(0xffFA2C18),
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 6.w),
-                          child: Text(
-                            '17喜豆',
-                            style: TextStyle(
-                              fontSize: 9.w,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xffFA2C18),
-                            ),
+                        Text(
+                          '${item.goodPrice}',
+                          style: TextStyle(
+                            fontSize: 20.w,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xffFA2C18),
+                          ),
+                        ),
+                        SizedBox(width: 4.w),
+                        Text(
+                          '¥${item.linePrice}',
+                          style: TextStyle(
+                            fontSize: 12.w,
+                            color: Color(0xff9E9E9E),
+                            decoration: TextDecoration.lineThrough,
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline, // 基线对齐！
-                    textBaseline: TextBaseline.alphabetic, // 必须要有，否则报错
-                    children: [
-                      SizedBox(width: 10.w),
-                      Text(
-                        '¥',
-                        style: TextStyle(
-                          color: Color(0xffFA2C18),
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Text(
-                        '5699.0',
-                        style: TextStyle(
-                          fontSize: 20.w,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xffFA2C18),
-                        ),
-                      ),
-                      SizedBox(width: 4.w),
-                      Text(
-                        '¥3999.0',
-                        style: TextStyle(
-                          fontSize: 12.w,
-                          color: Color(0xff9E9E9E),
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 10.h),
-                ],
+                    SizedBox(height: 10.h),
+                  ],
+                ),
               ),
-            ),
-          );
-        },
-      ),
-    );
+            );
+          },
+        ),
+      );
+    });
   }
 }

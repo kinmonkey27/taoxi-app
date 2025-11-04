@@ -33,80 +33,90 @@ class AddressPage extends StatelessWidget {
         separatorBuilder: (context, index) => SizedBox(height: 10.h),
         itemBuilder: (BuildContext context, int index) {
           final item = logic.list[index];
-          return Container(
-            padding: EdgeInsets.fromLTRB(15.w, 16.h, 15.w, 12.h),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      item.name,
-                      style: TextStyle(
-                        fontSize: 16.w,
-                        fontWeight: FontWeight.w600,
+          return InkWell(
+            onTap: () {
+              final arguments = Get.arguments;
+              final String? type = arguments?['type'];
+              print(type);
+              if (type == 'order') {
+                Get.back(result: item);
+              }
+            },
+            child: Container(
+              padding: EdgeInsets.fromLTRB(15.w, 16.h, 15.w, 12.h),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        item.name,
+                        style: TextStyle(
+                          fontSize: 16.w,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Spacer(),
-                    Text(
-                      item.mobile,
-                      style: TextStyle(
-                        fontSize: 16.w,
-                        fontWeight: FontWeight.w600,
+                      Spacer(),
+                      Text(
+                        item.mobile,
+                        style: TextStyle(
+                          fontSize: 16.w,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    SizedBox(width: 10.w),
-                  ],
-                ),
-                SizedBox(height: 12.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        item.address,
-                        style: TextStyle(color: Colors.grey[600]),
+                      SizedBox(width: 10.w),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          item.address,
+                          style: TextStyle(color: Colors.grey[600]),
+                        ),
                       ),
-                    ),
-                    SizedBox(width: 44.w),
-                  ],
-                ),
-                SizedBox(height: 10.h),
-                const DividerLine(padding: 0),
-                SizedBox(height: 10.h),
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => logic.setCommon(item.uuid),
-                      child: Image.asset(
-                        'assets/images/icons/address_${item.isCommon == 1 ? 'true' : 'false'}.png',
-                        width: 35.w,
+                      SizedBox(width: 44.w),
+                    ],
+                  ),
+                  SizedBox(height: 10.h),
+                  const DividerLine(padding: 0),
+                  SizedBox(height: 10.h),
+                  Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => logic.setCommon(item.uuid),
+                        child: Image.asset(
+                          'assets/images/icons/address_${item.isCommon == 1 ? 'true' : 'false'}.png',
+                          width: 35.w,
+                        ),
                       ),
-                    ),
-                    SizedBox(width: 6.w),
-                    Text('已设为默认地址'.tr),
-                    const Spacer(),
-                    GestureDetector(
-                      child: Image.asset(
-                        'assets/images/icons/address_delete.png',
-                        width: 16.w,
+                      SizedBox(width: 6.w),
+                      Text('已设为默认地址'.tr),
+                      const Spacer(),
+                      GestureDetector(
+                        child: Image.asset(
+                          'assets/images/icons/address_delete.png',
+                          width: 16.w,
+                        ),
+                        onTap: () => logic.delete(item.uuid),
                       ),
-                      onTap: () => logic.delete(item.uuid),
-                    ),
-                    SizedBox(width: 20.w),
-                    GestureDetector(
-                      child: Image.asset(
-                        'assets/images/icons/address_edit.png',
-                        width: 16.w,
+                      SizedBox(width: 20.w),
+                      GestureDetector(
+                        child: Image.asset(
+                          'assets/images/icons/address_edit.png',
+                          width: 16.w,
+                        ),
+                        onTap: () => logic.goEdit(uuid: item.uuid),
                       ),
-                      onTap: () => logic.goEdit(uuid: item.uuid),
-                    ),
-                    SizedBox(width: 10.w),
-                  ],
-                )
-              ],
+                      SizedBox(width: 10.w),
+                    ],
+                  )
+                ],
+              ),
             ),
           );
         },

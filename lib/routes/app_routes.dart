@@ -39,7 +39,6 @@ abstract class AppRoutes {
   static const goodsPointPage = '/goods_points_page';
   static const goodsDetailPage = '/goods_detail_page';
   static const searchPage = '/search_page';
-  static const searchResultPage = '/search_result_page';
 
   static const addressPage = '/address_page';
   static const addressDetailPage = '/address_detail_page';

@@ -6,7 +6,6 @@ import 'package:boss_im/models/user.dart';
 
 class UserLogic extends GetxController {
   final userModel = Rx<UserModel?>(null);
-  // var index = 0.obs; //选项
   var payType = 0.obs;
 
   @override

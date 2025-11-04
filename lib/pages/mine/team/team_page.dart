@@ -1,7 +1,5 @@
 import 'package:boss_im/models/team.dart';
 import 'package:boss_im/widget/button.dart';
-import 'package:boss_im/widget/keep_alive_wrapper.dart';
-import 'package:boss_im/widget/list.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -259,24 +257,24 @@ class _TeamTabs extends StatelessWidget {
                   tabs: tabs.map((t) => Tab(text: t)).toList(),
                 ),
               ),
-              Container(
-                height: 400.h,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(15.r),
-                ),
-                child: TabBarView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: logics.map((logic) {
-                    return KeepAliveWrapper(
-                      child: RefreshList<TeamMemberModel>(
-                        logic: logic,
-                        itemBuilder: _item,
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
+              // Container(
+              //   height: 400.h,
+              //   decoration: BoxDecoration(
+              //     color: Colors.white,
+              //     borderRadius: BorderRadius.circular(15.r),
+              //   ),
+              //   child: TabBarView(
+              //     physics: const NeverScrollableScrollPhysics(),
+              //     children: logics.map((logic) {
+              //       return KeepAliveWrapper(
+              //         child: RefreshList<TeamMemberModel>(
+              //           logic: logic,
+              //           itemBuilder: _item,
+              //         ),
+              //       );
+              //     }).toList(),
+              //   ),
+              // ),
             ],
           );
         }),

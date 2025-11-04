@@ -121,7 +121,7 @@ class ConfirmButton extends StatelessWidget {
           : EdgeInsets.zero,
       child: FilledButton.tonal(
         style: FilledButton.styleFrom(
-          padding: EdgeInsets.all(12.w),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
           backgroundColor: color ?? Color(0xffFFCD01),
           // disabledForegroundColor: Colors.white,
           disabledBackgroundColor: Color(0x70FFCD01),
