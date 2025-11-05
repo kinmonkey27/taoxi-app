@@ -1,12 +1,12 @@
 class GoodsModel {
   final dynamic uuid;
-  final dynamic classUuid;
+  final int? classUuid;
   final dynamic goodName;
   final dynamic goodThumb;
   final List<String> goodImgs;
-  final dynamic goodPrice;
-  final dynamic linePrice;
-  final dynamic givePoint;
+  final num? goodPrice;
+  final num? linePrice;
+  final num? givePoint;
   final dynamic status;
   final dynamic sellNum;
   final dynamic haveNum;
@@ -16,13 +16,13 @@ class GoodsModel {
 
   GoodsModel({
     required this.uuid,
-    required this.classUuid,
+    this.classUuid,
     required this.goodName,
     required this.goodThumb,
     required this.goodImgs,
     required this.goodPrice,
-    required this.linePrice,
-    required this.givePoint,
+    this.linePrice,
+    this.givePoint,
     required this.status,
     required this.sellNum,
     required this.haveNum,

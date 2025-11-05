@@ -98,9 +98,7 @@ formatNumber(String number) {
 
 ///复制
 Future<void> copy(text) async {
-  await Clipboard.setData(
-    ClipboardData(text: text),
-  );
+  await Clipboard.setData(ClipboardData(text: text));
   ToastTitle.showToast('复制成功');
 }
 

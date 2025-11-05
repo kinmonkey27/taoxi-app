@@ -2,15 +2,21 @@ import 'package:boss_im/pages/goods/goods_detail_page.dart';
 import 'package:boss_im/pages/mine/address/address_binding.dart';
 import 'package:boss_im/pages/mine/address/address_detail_page.dart';
 import 'package:boss_im/pages/mine/address/address_page.dart';
+import 'package:boss_im/pages/mine/goods_points/goods_points_detail_page.dart';
 import 'package:boss_im/pages/mine/member/member_binding.dart';
 import 'package:boss_im/pages/mine/member/member_page.dart';
 import 'package:boss_im/pages/mine/order/order_binding.dart';
 import 'package:boss_im/pages/mine/order/process/order_detail_page.dart';
 import 'package:boss_im/pages/mine/order/order_page.dart';
+import 'package:boss_im/pages/mine/order_points/order_points_binding.dart';
+import 'package:boss_im/pages/mine/order_points/order_points_page.dart';
+import 'package:boss_im/pages/mine/order_points/process/order_points_create_page.dart';
+import 'package:boss_im/pages/mine/order_points/process/order_points_detail_page.dart';
+import 'package:boss_im/pages/mine/order_points/process/order_points_result_page.dart';
 import 'package:boss_im/pages/mine/points/points_binding.dart';
 import 'package:boss_im/pages/mine/points/points_page.dart';
-import 'package:boss_im/pages/mine/goods/goods_points_binding.dart';
-import 'package:boss_im/pages/mine/goods/goods_points_page.dart';
+import 'package:boss_im/pages/mine/goods_points/goods_points_binding.dart';
+import 'package:boss_im/pages/mine/goods_points/goods_points_page.dart';
 import 'package:boss_im/pages/mine/team/team_binding.dart';
 import 'package:boss_im/pages/mine/team/team_page.dart';
 import 'package:boss_im/pages/settings/account/account_page.dart';
@@ -100,6 +106,11 @@ class AppPages {
       page: () => GoodsPage(),
       binding: GoodsBinding(),
     ),
+    _pageBuilder(
+      name: AppRoutes.goodsDetailPage,
+      page: () => GoodsDetailPage(),
+    ),
+
     _pageBuilder(
       name: AppRoutes.searchPage,
       page: () => SearchPage(),
@@ -209,10 +220,27 @@ class AppPages {
       binding: GoodsPointsBinding(),
     ),
     _pageBuilder(
-      name: AppRoutes.goodsDetailPage,
-      page: () => GoodsDetailPage(),
+      name: AppRoutes.goodsPointDetailPage,
+      page: () => GoodsPointsDetailPage(),
     ),
-
+    _pageBuilder(
+      name: AppRoutes.orderPointsPage,
+      page: () => OrderPointsPage(),
+      binding: OrderPointsBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.orderPointsDetailPage,
+      page: () => OrderPointsDetailPage(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.orderPointsCreatePage,
+      page: () => OrderPointsCreatePage(),
+      binding: OrderPointsBinding(),
+    ),
+    _pageBuilder(
+      name: AppRoutes.orderPointsResultPage,
+      page: () => OrderPointsResultPage(),
+    ),
     _pageBuilder(
       name: AppRoutes.addressPage,
       page: () => AddressPage(),

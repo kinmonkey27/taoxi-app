@@ -211,21 +211,6 @@ class GoodsPage extends StatelessWidget {
                             ],
                           ),
                         ),
-                        Spacer(),
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.grey,
-                            borderRadius: BorderRadius.circular(2.r),
-                          ),
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 5.w, vertical: 2.h),
-                          child: Text(
-                            '销量:${item.sellNum}',
-                            style:
-                                TextStyle(fontSize: 9.w, color: Colors.white),
-                          ),
-                        ),
-                        SizedBox(width: 10.w),
                       ],
                     ),
                     Row(

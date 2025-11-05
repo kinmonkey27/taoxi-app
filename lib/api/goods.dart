@@ -19,3 +19,15 @@ Future getGoodsDetail(Map<String, dynamic> data) async {
   final res = await api.get('v100/good/detail', data: data);
   return res!.data;
 }
+
+/// 积分商品列表
+Future getPointsGoodsList(Map<String, dynamic> data) async {
+  final res = await api.get('v100/pointGood/list', data: data);
+  return res!.data;
+}
+
+/// 积分商品详情
+Future getPointsGoodsDetail(Map<String, dynamic> data) async {
+  final res = await api.get('v100/pointGood/detail', data: data);
+  return res!.data;
+}

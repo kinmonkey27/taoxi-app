@@ -102,8 +102,9 @@ class ConfirmButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool isEnabled;
   final bool isPadding;
+  final double? padding;
   final Color? color;
-
+  final double? fontSize;
   const ConfirmButton({
     super.key,
     required this.text,
@@ -111,6 +112,8 @@ class ConfirmButton extends StatelessWidget {
     this.isEnabled = true,
     this.isPadding = true,
     this.color,
+    this.fontSize,
+    this.padding,
   });
   @override
   Widget build(BuildContext context) {
@@ -121,11 +124,11 @@ class ConfirmButton extends StatelessWidget {
           : EdgeInsets.zero,
       child: FilledButton.tonal(
         style: FilledButton.styleFrom(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+          padding:
+              EdgeInsets.symmetric(horizontal: 12.w, vertical: padding ?? 12.h),
           backgroundColor: color ?? Color(0xffFFCD01),
-          // disabledForegroundColor: Colors.white,
           disabledBackgroundColor: Color(0x70FFCD01),
-          textStyle: TextStyle(fontSize: 15.w, color: Color(0xff1E2021)),
+          textStyle: TextStyle(fontSize: fontSize ?? 14.w),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10.w),
           ),

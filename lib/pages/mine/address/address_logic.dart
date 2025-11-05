@@ -8,9 +8,8 @@ import 'package:get/get.dart';
 class AddressLogic extends GetxController {
   final list = <AddressModel>[].obs;
   final addressModel = Rx<AddressModel?>(null);
-
+  final type = ''.obs;
   final title = Rx<String>('');
-
   final uuid = Rx<num>(0);
   final isCommon = Rx<num>(0);
 
@@ -24,6 +23,8 @@ class AddressLogic extends GetxController {
 
   @override
   void onInit() {
+    final arguments = Get.arguments;
+    type.value = arguments?['type'] ?? '';
     getList();
     _addListeners(
         [name, mobile, address, nameFocus, mobileFocus, addressFocus]);
@@ -100,10 +101,13 @@ class AddressLogic extends GetxController {
         'is_common': isCommon.value,
         if (uuid.value != 0) 'uuid': uuid.value,
       };
-      await updateAddress(params);
+      final data = await updateAddress(params);
       ToastTitle.showToast(uuid.value == 0 ? '添加成功' : '编辑成功');
       getList();
       Get.back();
+      if ((type.value) == 'order') {
+        Get.back(result: AddressModel.fromJson(data));
+      }
     } catch (e) {
       print(e);
     }

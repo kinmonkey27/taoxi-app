@@ -7,8 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class SearchLogic extends GetxController {
-  final logic = Get.find<GoodsLogic>();
-  final searchKey = TextEditingController().obs;
+  final searchKey = TextEditingController();
   final goodsModel = Rx<GoodsModel?>(null);
   late final BaseListLogic<GoodsModel> baseLogic;
 
@@ -22,10 +21,12 @@ class SearchLogic extends GetxController {
     try {
       final List<dynamic> res = await getGoodsList({
         'class_uuid': 0,
-        'key': searchKey.value.text,
+        'key': searchKey.text,
         'page': page,
         'size': size,
       });
+      print(searchKey.value.text);
+      print(res);
       return res.map((e) => GoodsModel.fromJson(e)).toList();
     } catch (e) {
       print(e);
@@ -46,8 +47,8 @@ class SearchLogic extends GetxController {
 
   @override
   void onClose() {
-    searchKey.value.dispose();
-    logic.baseLogic.onRefresh();
+    searchKey.dispose();
+    baseLogic.onRefresh();
     super.onClose();
   }
 }

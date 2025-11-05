@@ -43,7 +43,9 @@ class OrderCreatePage extends StatelessWidget {
         onTap: () async {
           final data = await Get.toNamed(AppRoutes.addressPage,
               arguments: {'type': 'order'});
-          logic.addressModel.value = data;
+          if (data != null) {
+            logic.addressModel.value = data;
+          }
         },
         child: logic.addressModel.value == null
             ? Container(

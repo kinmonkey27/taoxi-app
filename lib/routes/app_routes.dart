@@ -8,17 +8,17 @@ abstract class AppRoutes {
 
   /// 主要入口
   static const home = '/home';
-  static const goodsPage = '/goods_page';
-  static const discoveryPage = '/discovery_page';
-  static const minePage = '/mine_page';
 
-  static const tribePage = '/tribe_page';
-  static const tribeCreatePage = '/tribe_create_page';
-  static const myTribePage = '/my_tribe_page';
+  static const goodsPage = '/goods_page';
+  static const goodsDetailPage = '/goods_detail_page';
+  static const searchPage = '/search_page';
 
   /// discovery页
+  static const discoveryPage = '/discovery_page';
 
   /// mine页
+  static const minePage = '/mine_page';
+
   static const feedbackPage = '/feedback_page';
 
   static const teamPage = '/team_page';
@@ -37,8 +37,12 @@ abstract class AppRoutes {
   static const orderResultPage = '/order_result_page';
 
   static const goodsPointPage = '/goods_points_page';
-  static const goodsDetailPage = '/goods_detail_page';
-  static const searchPage = '/search_page';
+  static const goodsPointDetailPage = '/goods_points_detail_page';
+
+  static const orderPointsPage = '/order_points_page';
+  static const orderPointsDetailPage = '/order_points_detail_page';
+  static const orderPointsCreatePage = '/order_points_create_page';
+  static const orderPointsResultPage = '/order_points_result_page';
 
   static const addressPage = '/address_page';
   static const addressDetailPage = '/address_detail_page';

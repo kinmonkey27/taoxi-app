@@ -33,7 +33,7 @@ final List<Map<String, dynamic>> rightsList = [
   {
     'icon': 'mine_order_points',
     'title': '兑换订单',
-    'page': AppRoutes.orderPage,
+    'page': AppRoutes.orderPointsPage,
   },
 ];
 final List<Map<String, dynamic>> systemList = [
@@ -94,7 +94,7 @@ class MinePage extends StatelessWidget {
           child: SmartRefresher(
             controller: refreshController,
             onRefresh: () {
-              // user.getGrade();
+              user.getInfo();
               refreshController.refreshCompleted();
             },
             header: const WaterDropHeader(complete: Text('刷新成功')),
@@ -237,7 +237,7 @@ class MinePage extends StatelessWidget {
                       child: Stack(
                         children: [
                           Container(
-                            width: 268.w * progress,
+                            width: 60.w * progress,
                             height: 1.5.h,
                             decoration: BoxDecoration(
                               color: Colors.white,
