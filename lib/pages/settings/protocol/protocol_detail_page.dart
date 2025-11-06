@@ -12,7 +12,9 @@ class ProtocolDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => Scaffold(
+        backgroundColor: Colors.white,
         appBar: AppBar(
+          backgroundColor: Colors.grey[100],
           title: Text(logic.title.value),
         ),
         body: logic.isLoading.value

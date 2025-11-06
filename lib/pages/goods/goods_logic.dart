@@ -15,7 +15,9 @@ class GoodsLogic extends GetxController {
   final classUuid = 0.obs;
   final searchKey = ''.obs;
   final goodsModel = Rx<GoodsModel?>(null);
-  final list = <AddressModel>[].obs;
+
+  final addressList = <AddressModel>[].obs;
+  final bannerList = <BannerModel>[].obs;
   final addressModel = Rx<AddressModel?>(null);
   final payType = '1'.obs;
   final desc = TextEditingController();
@@ -31,6 +33,7 @@ class GoodsLogic extends GetxController {
     getClass();
     baseLogic = BaseListLogic<GoodsModel>(fetchData: getList);
     baseLogic.onRefresh();
+    getBanner();
   }
 
   Future<void> getClass() async {
@@ -39,6 +42,16 @@ class GoodsLogic extends GetxController {
       final allCategory = {'uuid': 0, 'class_title': '全部'};
       data.insert(0, allCategory);
       classList.assignAll(data);
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<void> getBanner() async {
+    try {
+      final List<dynamic> res = await getBannerList();
+      print(res);
+      bannerList.value = res.map((item) => BannerModel.fromJson(item)).toList();
     } catch (e) {
       print(e);
     }
@@ -77,8 +90,10 @@ class GoodsLogic extends GetxController {
   Future<void> getAddress() async {
     try {
       final List<dynamic> res = await getAddressList();
-      list.value = res.map((item) => AddressModel.fromJson(item)).toList();
-      addressModel.value = list.firstWhereOrNull((item) => item.isCommon == 1);
+      addressList.value =
+          res.map((item) => AddressModel.fromJson(item)).toList();
+      addressModel.value =
+          addressList.firstWhereOrNull((item) => item.isCommon == 1);
     } catch (e) {
       print(e);
     }

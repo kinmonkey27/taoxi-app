@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
-import 'package:boss_im/api/helper.dart';
+import 'package:boss_im/api/common.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/widget/toast.dart';
 import 'package:boss_im/models/version.dart';
@@ -30,8 +30,8 @@ class DownloadLogic extends GetxController {
   Future<void> getPackageInfo() async {
     final PackageInfo packageInfo = await PackageInfo.fromPlatform();
     version.value = packageInfo.version;
-    final data = await getNewVersion();
-    versionModel.value = VersionModel.fromJson(data);
+    // final data = await getNewVersion();
+    // versionModel.value = VersionModel.fromJson(data);
   }
 
   Future<void> getVersion() async {

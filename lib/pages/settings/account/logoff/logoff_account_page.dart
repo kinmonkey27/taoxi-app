@@ -77,7 +77,7 @@ class LogoffAccountPage extends StatelessWidget {
           children: [
             ConfirmButton(
               isPadding: false,
-              text: 'confirmDeactivation'.tr,
+              text: 'btn.deleteAccount'.tr,
               onPressed: logoffDialog,
             ),
             SizedBox(height: 8.h),
@@ -112,7 +112,7 @@ class LogoffAccountPage extends StatelessWidget {
                 ),
                 children: [
                   TextSpan(text: 'agree.readAndAccept'.tr),
-                  buildProtocolLink('agreement.user'.tr, 'user_agreet'),
+                  buildProtocolLink('agreement.delete'.tr, 'logout'),
                 ],
               ),
             ),

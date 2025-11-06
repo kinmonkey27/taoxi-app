@@ -3,6 +3,12 @@ import '../utils/access_request.dart';
 final AccessRequest api = AccessRequest();
 
 /// 获取分类列表
+Future getBannerList() async {
+  final res = await api.get('v100/banner/list');
+  return res!.data;
+}
+
+/// 获取分类列表
 Future getClassList() async {
   final res = await api.get('v100/goodClass/list');
   return res!.data;

@@ -50,3 +50,20 @@ class GoodsModel {
     );
   }
 }
+
+class BannerModel {
+  final dynamic image;
+  final dynamic link;
+
+  BannerModel({
+    required this.image,
+    required this.link,
+  });
+
+  factory BannerModel.fromJson(Map<String, dynamic> json) {
+    return BannerModel(
+      image: json['image'],
+      link: json['link'],
+    );
+  }
+}

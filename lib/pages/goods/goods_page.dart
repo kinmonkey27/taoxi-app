@@ -79,11 +79,19 @@ class GoodsPage extends StatelessWidget {
 
   Widget productHeader() {
     return SliverToBoxAdapter(
-      child: Container(
-        margin: EdgeInsets.symmetric(vertical: 8.h),
-        child: GestureDetector(
-          onTap: () {},
-          child: Image.asset('assets/images/shop_banner.png'),
+      child: AspectRatio(
+        aspectRatio: 2.38,
+        child: ListView.builder(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          itemCount: logic.bannerList.length,
+          scrollDirection: Axis.horizontal,
+          itemBuilder: (BuildContext context, int index) {
+            final item = logic.bannerList[index];
+            return GestureDetector(
+              onTap: () => Get.toNamed(item.link),
+              child: Image.network(item.image),
+            );
+          },
         ),
       ),
     );

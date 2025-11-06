@@ -43,7 +43,7 @@ const Map<String, String> zh_CN = {
   // --- 协议 ---
   "agreement.user": "《用户协议》",
   "agreement.privacy": "《隐私协议》",
-  "agreement.realName": "《实名认证服务协议》",
+  "agreement.delete": "《注销协议》",
   "agree.readAndAccept": "我已阅读并同意",
 
   // --- 底部导航 ---
