@@ -1,5 +1,6 @@
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/models/point.dart';
+import 'package:boss_im/widget/divider.dart';
 import 'points_logic.dart';
 import 'package:boss_im/widget/list.dart';
 import 'package:flutter/material.dart';
@@ -23,59 +24,63 @@ class PointsPage extends StatelessWidget {
           SizedBox(width: 16.w),
         ],
       ),
-      body: _buildBody(),
-    );
-  }
-
-  Widget _buildBody() {
-    return Container(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          alignment: Alignment.topCenter,
-          image: AssetImage('assets/images/points_bg.png'),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            alignment: Alignment.topCenter,
+            image: AssetImage('assets/images/points_bg.png'),
+          ),
         ),
-      ),
-      child: SafeArea(
-        child: Stack(
-          children: [
-            DefaultTabController(
-              length: 3,
-              child: Builder(
-                builder: (context) {
-                  final tabController = DefaultTabController.of(context);
-                  tabController.addListener(() {
-                    if (!tabController.indexIsChanging) {
-                      switch (tabController.index) {
-                        case 0:
-                          logic.allLogic.onRefresh();
-                          break;
-                        case 1:
-                          logic.inLogic.onRefresh();
-                          break;
-                        case 2:
-                          logic.outLogic.onRefresh();
-                          break;
-                      }
-                    }
-                  });
-
-                  return Column(
-                    children: [
-                      _buildHeader(),
-                      _buildTabBar(),
-                      // Expanded(child: _buildTabView()),
-                    ],
-                  );
-                },
+        child: SafeArea(
+          bottom: false,
+          child: Stack(
+            children: [
+              DefaultTabController(
+                length: 3,
+                child: Column(
+                  children: [
+                    _buildHeader(),
+                    _buildTabBar(),
+                    Expanded(
+                      child: TabBarView(
+                        children: List.generate(logic.tabList.length, (index) {
+                          final tabLogic = logic.tabLogics[index];
+                          return Obx(() {
+                            final list = tabLogic.list;
+                            return Container(
+                              margin: EdgeInsets.symmetric(horizontal: 10.w),
+                              color: Colors.white,
+                              child: RefreshList(
+                                controller: tabLogic.refreshController,
+                                onRefresh: tabLogic.onRefresh,
+                                onLoading: tabLogic.onLoading,
+                                isEmpty: list.isEmpty,
+                                child: ListView.separated(
+                                  itemCount: list.length,
+                                  separatorBuilder: (_, __) => DividerLine(),
+                                  itemBuilder: (context, i) {
+                                    return orderItem(list[i]);
+                                  },
+                                ),
+                              ),
+                            );
+                          });
+                        }),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Positioned(
-              top: -10.w,
-              right: 15.w,
-              child:
-                  Image.asset('assets/images/points_banner.png', width: 180.w),
-            )
-          ],
+              Positioned(
+                top: -10.w,
+                right: 15.w,
+                child: Image.asset(
+                  'assets/images/points_banner.png',
+                  width: 180.w,
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -117,49 +122,23 @@ class PointsPage extends StatelessWidget {
           image: AssetImage('assets/images/points_tab.png'),
         ),
       ),
-      child: const TabBar(
+      child: TabBar(
         indicatorColor: Color(0xffFFCD01),
         dividerHeight: 0,
-        labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(fontSize: 16.w, fontWeight: FontWeight.w600),
         labelColor: Color(0xff333333),
-        tabs: [
-          Tab(text: '全部'),
-          Tab(text: '积分收入'),
-          Tab(text: '积分支出'),
-        ],
+        onTap: (index) {
+          final tabLogic = logic.tabLogics[index];
+          tabLogic.onRefresh();
+        },
+        tabs: logic.tabList.map((item) {
+          return Tab(text: item['name']);
+        }).toList(),
       ),
     );
   }
 
-  /// Tab 内容（列表）
-  // Widget _buildTabView() {
-  //   final List<BaseListLogic<PointsModel>> logics = [
-  //     logic.allLogic,
-  //     logic.inLogic,
-  //     logic.outLogic,
-  //   ];
-  //
-  //   return TabBarView(
-  //     children: logics.map((listLogic) {
-  //       return Container(
-  //         margin: EdgeInsets.symmetric(horizontal: 10.w),
-  //         decoration: BoxDecoration(
-  //           color: Colors.white,
-  //           borderRadius: BorderRadius.vertical(
-  //             bottom: Radius.circular(15.w),
-  //           ),
-  //         ),
-  //         child: RefreshList<PointsModel>(
-  //           logic: listLogic,
-  //           itemBuilder: _buildListItem,
-  //         ),
-  //       );
-  //     }).toList(),
-  //   );
-  // }
-
-  /// 列表项组件
-  Widget _buildListItem(PointsModel item, int index) {
+  Widget orderItem(item) {
     return Container(
       padding: EdgeInsets.all(15.w),
       child: Row(
@@ -172,8 +151,10 @@ class PointsPage extends StatelessWidget {
                     style: TextStyle(fontSize: 14.w),
                     overflow: TextOverflow.ellipsis),
                 SizedBox(height: 4.h),
-                Text(item.createdAt,
-                    style: TextStyle(fontSize: 12.w, color: Colors.grey)),
+                Text(
+                  item.createdAt,
+                  style: TextStyle(fontSize: 12.w, color: Colors.grey),
+                ),
               ],
             ),
           ),

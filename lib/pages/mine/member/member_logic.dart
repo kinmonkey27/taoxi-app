@@ -69,7 +69,7 @@ class MemberLogic extends GetxController {
     }
   }
 
-  void updateServeList() {
+  void updateServeList() async {
     user.getInfo();
     grade.value = user.userModel.value!.grade.titleCode;
     serveList.assignAll([

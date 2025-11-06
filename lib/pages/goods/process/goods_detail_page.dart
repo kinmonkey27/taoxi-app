@@ -1,4 +1,4 @@
-import 'goods_logic.dart';
+import '../goods_logic.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

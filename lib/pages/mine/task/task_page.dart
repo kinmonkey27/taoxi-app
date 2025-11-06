@@ -9,7 +9,6 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class TaskPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
   final logic = Get.find<TaskLogic>();
-  final refreshController = RefreshController(initialRefresh: false);
   TaskPage({super.key});
 
   @override
@@ -18,14 +17,6 @@ class TaskPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text('btbTaskCenter'.tr),
-        actions: [
-          Icon(
-            Icons.lightbulb_outline_rounded,
-            size: 14.w,
-          ),
-          Text('规则'),
-          SizedBox(width: 16.w),
-        ],
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -34,86 +25,78 @@ class TaskPage extends StatelessWidget {
             image: AssetImage('assets/images/task_bg.png'),
           ),
         ),
-        child: SmartRefresher(
-          controller: refreshController,
-          onRefresh: () {
-            // user.getGrade();
-            refreshController.refreshCompleted();
-          },
-          header: const WaterDropHeader(complete: Text('刷新成功')),
-          child: ListView(
-            padding: EdgeInsets.symmetric(vertical: 16.h),
-            children: [
-              Container(
-                margin: EdgeInsets.symmetric(horizontal: 44.w, vertical: 12.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '我的喜豆'.tr,
-                      style: TextStyle(
-                        color: Color(0xff333333),
-                        fontWeight: FontWeight.w600,
+        child: ListView(
+          padding: EdgeInsets.symmetric(vertical: 16.h),
+          children: [
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 44.w, vertical: 12.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '我的喜豆'.tr,
+                    style: TextStyle(
+                      color: Color(0xff333333),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 4.h),
+                  Row(
+                    children: [
+                      Obx(
+                        () => Text(
+                          user.userModel.value!.value.balance.toString(),
+                          style: TextStyle(
+                              fontSize: 32.w, fontWeight: FontWeight.w500),
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 4.h),
-                    Row(
-                      children: [
-                        Obx(
-                          () => Text(
-                            user.userModel.value!.value.balance.toString(),
-                            style: TextStyle(
-                                fontSize: 32.w, fontWeight: FontWeight.w500),
-                          ),
-                        ),
-                        Image.asset(
-                          'assets/images/icons/points.png',
-                          width: 44.w,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                      Image.asset(
+                        'assets/images/icons/points.png',
+                        width: 44.w,
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                margin: EdgeInsets.symmetric(horizontal: 10.w),
-                decoration: BoxDecoration(
-                  color: Color(0xffffffff),
-                  borderRadius: BorderRadius.circular(15.r),
-                ),
-                child: Column(
-                  children: [
-                    // SizedBox(height: 15.h),
-                    // task(
-                    //   'assets/images/icons/task_01.png',
-                    //   '看广告赚喜豆',
-                    //   '单日最高赚2.5万 已完成（0/10）',
-                    //   '去观看',
-                    //   '/home_page',
-                    // ),
-                    SizedBox(height: 15.h),
-                    task(
-                      'assets/images/icons/task_02.png',
-                      '购买商品',
-                      '下单并确认收货后，可获得喜豆奖励',
-                      '去下单',
-                      AppRoutes.goodsPage,
-                    ),
-                    SizedBox(height: 15.h),
-                    task(
-                      'assets/images/icons/task_03.png',
-                      '邀请好友赚喜豆',
-                      '好友购物后，可获得喜豆奖励',
-                      '去邀请',
-                      AppRoutes.invitePage,
-                    ),
-                    SizedBox(height: 15.h),
-                  ],
-                ),
-              )
-            ],
-          ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              margin: EdgeInsets.symmetric(horizontal: 10.w),
+              decoration: BoxDecoration(
+                color: Color(0xffffffff),
+                borderRadius: BorderRadius.circular(15.r),
+              ),
+              child: Column(
+                children: [
+                  // SizedBox(height: 15.h),
+                  // task(
+                  //   'assets/images/icons/task_01.png',
+                  //   '看广告赚喜豆',
+                  //   '单日最高赚2.5万 已完成（0/10）',
+                  //   '去观看',
+                  //   '/home_page',
+                  // ),
+                  SizedBox(height: 15.h),
+                  task(
+                    'assets/images/icons/task_02.png',
+                    '购买商品',
+                    '下单并确认收货后，可获得喜豆奖励',
+                    '去下单',
+                    AppRoutes.goodsPage,
+                  ),
+                  SizedBox(height: 15.h),
+                  task(
+                    'assets/images/icons/task_03.png',
+                    '邀请好友赚喜豆',
+                    '好友购物后，可获得喜豆奖励',
+                    '去邀请',
+                    AppRoutes.invitePage,
+                  ),
+                  SizedBox(height: 15.h),
+                ],
+              ),
+            )
+          ],
         ),
       ),
     );

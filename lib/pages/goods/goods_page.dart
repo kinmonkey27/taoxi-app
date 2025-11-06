@@ -62,16 +62,7 @@ class GoodsPage extends StatelessWidget {
                     onLoading: logic.baseLogic.onLoading,
                     child: CustomScrollView(
                       slivers: [
-                        SliverToBoxAdapter(
-                          child: Container(
-                            margin: EdgeInsets.symmetric(vertical: 8.h),
-                            child: GestureDetector(
-                              onTap: () {},
-                              child:
-                                  Image.asset('assets/images/shop_banner.png'),
-                            ),
-                          ),
-                        ),
+                        productHeader(),
                         productTab(),
                         productList(),
                       ],
@@ -81,6 +72,18 @@ class GoodsPage extends StatelessWidget {
               },
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget productHeader() {
+    return SliverToBoxAdapter(
+      child: Container(
+        margin: EdgeInsets.symmetric(vertical: 8.h),
+        child: GestureDetector(
+          onTap: () {},
+          child: Image.asset('assets/images/shop_banner.png'),
         ),
       ),
     );

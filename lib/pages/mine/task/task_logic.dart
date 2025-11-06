@@ -6,6 +6,7 @@ class TaskLogic extends GetxController {
 
   @override
   void onInit() {
+    user.getInfo();
     super.onInit();
   }
 }

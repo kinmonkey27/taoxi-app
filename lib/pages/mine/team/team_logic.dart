@@ -26,7 +26,6 @@ class TeamLogic extends GetxController {
         'page': page,
         'size': size,
       });
-      print(res);
       teamModel.value = TeamModel.fromJson(res);
       final List<dynamic> list = res['list'];
       return list.map((e) => TeamMemberModel.fromJson(e)).toList();

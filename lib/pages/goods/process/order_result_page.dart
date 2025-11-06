@@ -1,6 +1,4 @@
-import 'package:boss_im/pages/goods/goods_logic.dart';
-
-import '../order_logic.dart';
+import '../goods_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:flutter/material.dart';
@@ -8,9 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class OrderResultPage extends StatelessWidget {
-  final logic = Get.find<OrderLogic>();
-  final goods = Get.find<GoodsLogic>();
   OrderResultPage({super.key});
+  final logic = Get.find<GoodsLogic>();
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +78,7 @@ class OrderResultPage extends StatelessWidget {
   Widget productList() {
     return Obx(
       () {
-        final list = goods.baseLogic.list;
+        final list = logic.baseLogic.list;
         return GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
@@ -96,7 +93,7 @@ class OrderResultPage extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = list[index];
             return InkWell(
-              onTap: () => goods.getDetail(item.uuid),
+              onTap: () => logic.getDetail(item.uuid),
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,

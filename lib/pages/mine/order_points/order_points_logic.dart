@@ -1,18 +1,10 @@
-import 'package:boss_im/api/address.dart';
-import 'package:boss_im/api/goods.dart';
 import 'package:boss_im/api/points.dart';
-import 'package:boss_im/models/address.dart';
 import 'package:boss_im/models/order.dart';
-import 'package:boss_im/pages/mine/goods_points/goods_points_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/widget/list.dart';
 import 'package:get/get.dart';
 
 class OrderPointsLogic extends GetxController {
-  final goods = Get.find<GoodsPointsLogic>();
-  final list = <AddressModel>[].obs;
-  final desc = ''.obs;
-  final addressModel = Rx<AddressModel?>(null);
   final orderModel = Rx<OrderModel?>(null);
   late final BaseListLogic<OrderModel> baseLogic;
   final statusList = <dynamic>[
@@ -27,7 +19,7 @@ class OrderPointsLogic extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getAddress();
+
     baseLogic = BaseListLogic<OrderModel>(fetchData: getList);
     baseLogic.onRefresh();
   }
@@ -55,29 +47,6 @@ class OrderPointsLogic extends GetxController {
     }
   }
 
-  Future<void> getAddress() async {
-    try {
-      final List<dynamic> res = await getAddressList();
-      list.value = res.map((item) => AddressModel.fromJson(item)).toList();
-      addressModel.value = list.firstWhereOrNull((item) => item.isCommon == 1);
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  Future<void> create() async {
-    try {
-      await createPointsOrder({
-        'good_uuid': goods.goodsModel.value!.uuid,
-        'address_uuid': addressModel.value!.uuid,
-        'desc': desc.value,
-      });
-      Get.toNamed(AppRoutes.orderPointsResultPage);
-    } catch (e) {
-      print(e);
-    }
-  }
-
   Future<void> confirm(id) async {
     try {
       await confirmPointsOrder({'order_uuid': id});
@@ -89,7 +58,7 @@ class OrderPointsLogic extends GetxController {
 
   @override
   void onClose() {
-    goods.baseLogic.onRefresh();
+    baseLogic.onRefresh();
     super.onClose();
   }
 }

@@ -7,6 +7,5 @@ class OrderPointsBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut(() => OrderPointsLogic());
-    Get.lazyPut(() => GoodsPointsLogic());
   }
 }

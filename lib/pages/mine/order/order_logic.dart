@@ -9,11 +9,7 @@ import 'package:get/get.dart';
 
 class OrderLogic extends GetxController {
   final goods = Get.find<GoodsLogic>();
-  final list = <AddressModel>[].obs;
-  final payType = '1'.obs;
-  final desc = ''.obs;
-  final status = ''.obs;
-  final addressModel = Rx<AddressModel?>(null);
+
   final orderModel = Rx<OrderModel?>(null);
   late final List<BaseListLogic<OrderModel>> tabLogics;
   final statusList = <dynamic>[
@@ -25,7 +21,7 @@ class OrderLogic extends GetxController {
     '退货完成',
     '已取消'
   ];
-
+  final status = ''.obs;
   final tabList = [
     {'name': '全部', 'value': 'all'},
     {'name': '待发货', 'value': '1'},
@@ -33,14 +29,8 @@ class OrderLogic extends GetxController {
     {'name': '已完成', 'value': '3'},
   ];
 
-  /// 支付方式列表
-  final payList = [
-    {'icon': 'pay_ali', 'name': '支付宝支付', 'value': '1'},
-    {'icon': 'pay_wechat', 'name': '微信支付', 'value': '2'},
-  ].obs;
   @override
   void onInit() {
-    getAddress();
     tabLogics = List.generate(statusList.length, (index) {
       return BaseListLogic<OrderModel>(
         fetchData: (page, size) => getList(index, page, size),
@@ -70,33 +60,6 @@ class OrderLogic extends GetxController {
       final data = await getOrderDetail({'uuid': id});
       orderModel.value = OrderModel.fromJson(data);
       Get.toNamed(AppRoutes.orderDetailPage);
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  Future<void> getAddress() async {
-    try {
-      final List<dynamic> res = await getAddressList();
-      list.value = res.map((item) => AddressModel.fromJson(item)).toList();
-      addressModel.value = list.firstWhereOrNull((item) => item.isCommon == 1);
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  Future<void> create() async {
-    try {
-      final param = {
-        'good_uuid': goods.goodsModel.value!.uuid,
-        'address_uuid': addressModel.value!.uuid,
-        'pay_type': payType.value,
-        'desc': desc.value,
-      };
-      await createOrder(param);
-      goods.classUuid.value = goods.goodsModel.value!.classUuid!;
-      await goods.baseLogic.onRefresh();
-      Get.toNamed(AppRoutes.orderResultPage);
     } catch (e) {
       print(e);
     }

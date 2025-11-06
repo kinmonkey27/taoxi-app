@@ -1,17 +1,14 @@
-import 'package:boss_im/pages/goods/goods_logic.dart';
+import '../goods_points_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
-
-import '../order_logic.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/widget/divider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class OrderCreatePage extends StatelessWidget {
-  final goods = Get.find<GoodsLogic>();
-  final logic = Get.find<OrderLogic>();
-  OrderCreatePage({super.key});
+class OrderPointsCreatePage extends StatelessWidget {
+  final logic = Get.find<GoodsPointsLogic>();
+  OrderPointsCreatePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,14 +20,6 @@ class OrderCreatePage extends StatelessWidget {
           address(),
           SizedBox(height: 10.h),
           goodsInfo(),
-          Container(
-            padding: EdgeInsets.all(10.w),
-            child: Text(
-              '请选择付款方式',
-              style: TextStyle(fontSize: 12.w, color: Colors.grey[700]),
-            ),
-          ),
-          pay(),
         ],
       ),
       bottomNavigationBar: bottomNavigation(),
@@ -132,7 +121,7 @@ class OrderCreatePage extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8.r),
                     child: Image.network(
-                      goods.goodsModel.value!.goodThumb,
+                      logic.goodsModel.value!.goodThumb,
                       width: 80.w,
                       height: 80.w,
                       fit: BoxFit.cover,
@@ -144,7 +133,7 @@ class OrderCreatePage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${goods.goodsModel.value!.goodName}',
+                          '${logic.goodsModel.value!.goodName}',
                           style: TextStyle(
                             fontSize: 15.w,
                             fontWeight: FontWeight.w600,
@@ -156,8 +145,12 @@ class OrderCreatePage extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                              '¥${goods.goodsModel.value!.goodPrice}',
+                              '${logic.goodsModel.value!.goodPrice}',
                               style: TextStyle(fontWeight: FontWeight.w500),
+                            ),
+                            Image.asset(
+                              'assets/images/icons/points.png',
+                              width: 26.w,
                             ),
                             Spacer(),
                             Text(
@@ -190,8 +183,23 @@ class OrderCreatePage extends StatelessWidget {
                   '买家留言'.tr,
                   style: TextStyle(color: Colors.grey),
                 ),
-                Spacer(),
-                Text('配送方式'),
+                Expanded(
+                  child: TextField(
+                    controller: logic.desc,
+                    textAlign: TextAlign.right,
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(24.r),
+                        borderSide: BorderSide.none,
+                      ),
+                      hintText: '请填写您的备注',
+                      hintStyle: TextStyle(fontSize: 14.w, color: Colors.grey),
+                      isDense: true,
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    ),
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 15.h),
@@ -205,62 +213,16 @@ class OrderCreatePage extends StatelessWidget {
                   style: TextStyle(fontSize: 12.w),
                 ),
                 Text(
-                  '¥${goods.goodsModel.value!.goodPrice}',
+                  '${logic.goodsModel.value!.goodPrice}',
                   style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+                Image.asset(
+                  'assets/images/icons/points.png',
+                  width: 26.w,
                 ),
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget pay() {
-    return Obx(
-      () => Container(
-        padding: EdgeInsets.all(15.w),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(10.r),
-        ),
-        child: Column(
-          children: List.generate(
-            logic.payList.length,
-            (index) {
-              final item = logic.payList[index];
-              final isSelected = logic.payType.value == item['value'];
-              return Column(
-                children: [
-                  InkWell(
-                    // onTap: () => logic.payType.value = item['value']!,
-                    child: Row(
-                      children: [
-                        Image.asset(
-                          'assets/images/icons/${item['icon']}.png',
-                          width: 18.w,
-                        ),
-                        SizedBox(width: 10.w),
-                        Text(item['name']!),
-                        Spacer(),
-                        Image.asset(
-                          'assets/images/icons/${isSelected ? 'check_order_true' : 'check_false'}.png',
-                          width: 16.w,
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (index < logic.payList.length - 1)
-                    Divider(
-                      thickness: .5.h,
-                      color: Colors.grey[200],
-                      height: 32.h,
-                      indent: 28.w,
-                    ),
-                ],
-              );
-            },
-          ),
         ),
       ),
     );
@@ -277,14 +239,19 @@ class OrderCreatePage extends StatelessWidget {
             style: TextStyle(fontSize: 12.w),
           ),
           Text(
-            '¥${goods.goodsModel.value!.goodPrice}',
+            '${logic.goodsModel.value!.goodPrice}',
             style: TextStyle(fontWeight: FontWeight.w600, fontSize: 19.w),
+          ),
+          Image.asset(
+            'assets/images/icons/points.png',
+            width: 26.w,
           ),
           const Spacer(),
           SizedBox(
-            width: 110.w,
+            width: 100.w,
             child: ConfirmButton(
               isPadding: false,
+              padding: 6.h,
               text: '立即提交'.tr,
               onPressed: logic.create,
             ),

@@ -1,16 +1,30 @@
+import 'package:boss_im/api/address.dart';
 import 'package:boss_im/api/goods.dart';
+import 'package:boss_im/api/order.dart';
+import 'package:boss_im/models/address.dart';
 import 'package:boss_im/models/goods.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/widget/list.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class GoodsLogic extends GetxController {
+  late final BaseListLogic<GoodsModel> baseLogic;
+
   final classList = <dynamic>[].obs;
   final classUuid = 0.obs;
   final searchKey = ''.obs;
   final goodsModel = Rx<GoodsModel?>(null);
-  late final BaseListLogic<GoodsModel> baseLogic;
+  final list = <AddressModel>[].obs;
+  final addressModel = Rx<AddressModel?>(null);
+  final payType = '1'.obs;
+  final desc = TextEditingController();
 
+  /// 支付方式列表
+  final payList = [
+    {'icon': 'pay_ali', 'name': '支付宝支付', 'value': '1'},
+    {'icon': 'pay_wechat', 'name': '微信支付', 'value': '2'},
+  ].obs;
   @override
   void onInit() {
     super.onInit();
@@ -57,5 +71,33 @@ class GoodsLogic extends GetxController {
 
   void goBuy() {
     Get.toNamed(AppRoutes.orderCreatePage);
+    getAddress();
+  }
+
+  Future<void> getAddress() async {
+    try {
+      final List<dynamic> res = await getAddressList();
+      list.value = res.map((item) => AddressModel.fromJson(item)).toList();
+      addressModel.value = list.firstWhereOrNull((item) => item.isCommon == 1);
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<void> create() async {
+    try {
+      final param = {
+        'good_uuid': goodsModel.value!.uuid,
+        'address_uuid': addressModel.value!.uuid,
+        'pay_type': payType.value,
+        'desc': desc.text,
+      };
+      await createOrder(param);
+      classUuid.value = goodsModel.value!.classUuid!;
+      await baseLogic.onRefresh();
+      Get.toNamed(AppRoutes.orderResultPage);
+    } catch (e) {
+      print(e);
+    }
   }
 }

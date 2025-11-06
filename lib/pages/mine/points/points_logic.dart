@@ -4,30 +4,36 @@ import 'package:boss_im/widget/list.dart';
 import 'package:get/get.dart';
 
 class PointsLogic extends GetxController {
-  late final BaseListLogic<PointsModel> allLogic;
-  late final BaseListLogic<PointsModel> inLogic;
-  late final BaseListLogic<PointsModel> outLogic;
-
+  late final List<BaseListLogic<PointsModel>> tabLogics;
   var type = 'all'.obs;
-
+  final tabList = [
+    {'name': '全部', 'value': 'all'},
+    {'name': '收入', 'value': 'in'},
+    {'name': '支出', 'value': 'out'},
+  ];
   @override
   void onInit() {
-    allLogic = BaseListLogic(fetchData: (p, s) => getList('all', p, s));
-    inLogic = BaseListLogic(fetchData: (p, s) => getList('in', p, s));
-    outLogic = BaseListLogic(fetchData: (p, s) => getList('out', p, s));
-    allLogic.onRefresh();
+    tabLogics = List.generate(tabList.length, (index) {
+      return BaseListLogic<PointsModel>(
+        fetchData: (page, size) => getList(index, page, size),
+      );
+    });
+    tabLogics[0].onRefresh();
     super.onInit();
   }
 
-  Future<List<PointsModel>> getList(String type, int page, int size) async {
+  Future<List<PointsModel>> getList(int index, int page, int size) async {
     try {
-      final params = {'type': type, 'page': page, 'size': size};
-      final res = await getPointsList(params);
-      return res
-          .map<PointsModel>((item) => PointsModel.fromJson(item))
-          .toList();
+      type.value = tabList[index]['value']!;
+      print(type.value);
+      final List<dynamic> res = await getPointsList({
+        'type': type.value,
+        'page': page,
+        'size': size,
+      });
+      print(res);
+      return res.map((e) => PointsModel.fromJson(e)).toList();
     } catch (e) {
-      print('getList error: $e');
       return [];
     }
   }

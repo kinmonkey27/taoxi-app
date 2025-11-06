@@ -1,5 +1,4 @@
 import 'package:boss_im/pages/mine/goods_points/goods_points_logic.dart';
-import '../order_points_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:flutter/material.dart';
@@ -7,18 +6,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class OrderPointsResultPage extends StatelessWidget {
-  final logic = Get.find<OrderPointsLogic>();
-  final goods = Get.find<GoodsPointsLogic>();
+  final logic = Get.find<GoodsPointsLogic>();
   OrderPointsResultPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      // backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text('下单成功'),
-      ),
+      appBar: AppBar(title: Text('下单成功')),
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
@@ -66,7 +61,7 @@ class OrderPointsResultPage extends StatelessWidget {
                         text: '查看订单',
                         onPressed: () {
                           Get.until((route) => Get.currentRoute == '/home');
-                          Get.toNamed(AppRoutes.orderPointsResultPage);
+                          Get.toNamed(AppRoutes.orderPointsPage);
                         },
                       ),
                     ),
@@ -89,7 +84,7 @@ class OrderPointsResultPage extends StatelessWidget {
   Widget productList() {
     return Obx(
       () {
-        final list = goods.baseLogic.list;
+        final list = logic.baseLogic.list;
         return GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,

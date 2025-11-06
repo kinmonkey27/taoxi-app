@@ -89,7 +89,6 @@ class MinePage extends StatelessWidget {
             stops: [0.0, 0.3],
           ),
         ),
-        padding: EdgeInsets.only(top: 20.h),
         child: SafeArea(
           child: SmartRefresher(
             controller: refreshController,
@@ -101,7 +100,6 @@ class MinePage extends StatelessWidget {
             child: ListView(
               children: [
                 userInfo(),
-                SizedBox(height: 15.h),
                 member(),
                 services(),
               ],
@@ -119,6 +117,7 @@ class MinePage extends StatelessWidget {
         behavior: HitTestBehavior.translucent,
         child: Container(
           padding: EdgeInsets.fromLTRB(15.w, 15.h, 15.w, 15.h),
+          margin: EdgeInsets.fromLTRB(0, 20.h, 0, 15.h),
           child: Row(
             children: [
               CircleAvatar(
