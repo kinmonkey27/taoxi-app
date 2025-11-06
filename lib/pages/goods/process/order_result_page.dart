@@ -15,7 +15,7 @@ class OrderResultPage extends StatelessWidget {
       extendBodyBehindAppBar: true,
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text('下单成功'),
+        title: Text('shop.orderSuccess'.tr),
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -31,7 +31,7 @@ class OrderResultPage extends StatelessWidget {
               SizedBox(height: 24.h),
               Image.asset('assets/images/order_result.png', height: 90.h),
               Text(
-                '支付成功',
+                'shop.orderSuccess'.tr,
                 style: TextStyle(fontSize: 16.w),
                 textAlign: TextAlign.center,
               ),
@@ -43,7 +43,7 @@ class OrderResultPage extends StatelessWidget {
                       child: ConfirmButton(
                         color: Colors.grey[300],
                         isPadding: false,
-                        text: '完成',
+                        text: 'shop.done'.tr,
                         onPressed: () =>
                             Get.until((route) => Get.currentRoute == '/home'),
                       ),
@@ -52,7 +52,7 @@ class OrderResultPage extends StatelessWidget {
                     Expanded(
                       child: ConfirmButton(
                         isPadding: false,
-                        text: '查看订单',
+                        text: 'shop.viewOrder'.tr,
                         onPressed: () {
                           Get.until((route) => Get.currentRoute == '/home');
                           Get.toNamed(AppRoutes.orderPage);
@@ -63,7 +63,7 @@ class OrderResultPage extends StatelessWidget {
                 ),
               ),
               Text(
-                '这些商品也不错，推荐看一看～',
+                'shop.recommend'.tr,
                 style: TextStyle(color: Colors.grey[600], fontSize: 13.w),
                 textAlign: TextAlign.center,
               ),
@@ -143,7 +143,7 @@ class OrderResultPage extends StatelessWidget {
                                     color: Color(0xffFA2C18),
                                     borderRadius: BorderRadius.circular(2.r)),
                                 child: Text(
-                                  '奖励',
+                                  'shop.reward'.tr,
                                   style: TextStyle(
                                     fontSize: 9.w,
                                     color: Colors.white,
@@ -154,7 +154,7 @@ class OrderResultPage extends StatelessWidget {
                               Container(
                                 padding: EdgeInsets.symmetric(horizontal: 6.w),
                                 child: Text(
-                                  '${item.givePoint}喜豆',
+                                  '${item.givePoint} ${'shop.points'.tr}',
                                   style: TextStyle(
                                     fontSize: 9.w,
                                     fontWeight: FontWeight.w600,

@@ -1,4 +1,5 @@
 import 'package:boss_im/routes/app_pages.dart';
+import 'package:boss_im/utils/i18n.dart';
 import 'package:boss_im/widget/list.dart';
 import 'goods_logic.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,7 @@ class GoodsPage extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  '请输入搜索内容',
+                  hint('searchContent'),
                   style: TextStyle(
                     fontSize: 14.w,
                     fontWeight: FontWeight.normal,
@@ -200,7 +201,7 @@ class GoodsPage extends StatelessWidget {
                                     color: Color(0xffFA2C18),
                                     borderRadius: BorderRadius.circular(2.r)),
                                 child: Text(
-                                  '奖励',
+                                  'shop.reward'.tr,
                                   style: TextStyle(
                                     fontSize: 9.w,
                                     color: Colors.white,
@@ -211,7 +212,7 @@ class GoodsPage extends StatelessWidget {
                               Container(
                                 padding: EdgeInsets.symmetric(horizontal: 6.w),
                                 child: Text(
-                                  '${item.givePoint}喜豆',
+                                  '${item.givePoint} ${'shop.points'.tr}',
                                   style: TextStyle(
                                     fontSize: 9.w,
                                     fontWeight: FontWeight.w600,

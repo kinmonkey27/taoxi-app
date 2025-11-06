@@ -14,10 +14,10 @@ class NicknamePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text('nickname'.tr),
+        title: Text('settings.nickname'.tr),
         actions: <Widget>[
           SaveButton(
-            text: 'save'.tr,
+            text: 'btn.save'.tr,
             onPressed: logic.confirm,
           ),
         ],

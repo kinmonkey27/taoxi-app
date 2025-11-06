@@ -16,7 +16,7 @@ class LogoffAccountPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('deactivateAccount'.tr),
+        title: Text('btn.deleteAccount'.tr),
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -32,9 +32,9 @@ class LogoffAccountPage extends StatelessWidget {
             alignment: Alignment.center,
             padding: EdgeInsets.symmetric(vertical: 12.h),
             child: Text(
-              'boundAccounts'
-                  .trArgs([user.userModel.value?.mobile.toString() ?? '']),
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              'deleteAccount.accountToDelete'
+                  .trArgs([user.userModel.value!.mobile.toString()]),
+              style: TextStyle(fontSize: 16.w, fontWeight: FontWeight.w600),
             ),
           ),
           Container(
@@ -52,7 +52,7 @@ class LogoffAccountPage extends StatelessWidget {
                 SizedBox(height: 8),
                 Text('1.注销后，你的账号信息、身份信息、会员权益、社区发布信息将被清空且无法恢复'),
                 SizedBox(height: 8),
-                Text('2.注销后，你的账号在BOSS App 上没有未提取的钱包相关财务，一旦删除将无法再次提取找回'),
+                Text('2.注销后，你的账号在 App 上没有未提取的钱包相关财务，一旦删除将无法再次提取找回'),
                 SizedBox(height: 8),
                 Text(
                     '3.注销申请前，请检查确认:你的账号处于安全状态，钱包没有资金问题待结算，账号已解除与其他app或网站的授权绑定关系'),

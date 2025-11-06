@@ -22,7 +22,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('feedback'.tr),
+        title: Text('me.feedback'.tr),
       ),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
@@ -37,7 +37,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'problemDescription'.tr,
+                '问题描述'.tr,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               SizedBox(height: 4),
@@ -47,7 +47,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 minLines: 3,
                 decoration: InputDecoration(
                   border: InputBorder.none,
-                  hintText: 'descriptionInputPrompt'.tr,
+                  hintText: '请输入您的问题'.tr,
                   hintStyle: TextStyle(
                       color: Color(0xffcccccc),
                       fontWeight: FontWeight.normal,
@@ -82,14 +82,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                 color: Color(0xffcccccc),
                               ),
                               Text(
-                                'uploadImage'.tr,
+                                '上传图片'.tr,
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Color(0xff999999),
                                 ),
                               ),
                               Text(
-                                'maxThreeImages'.tr,
+                                '最多3张'.tr,
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Color(0xff999999),
@@ -133,7 +133,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
       bottomNavigationBar: Material(
         elevation: 16,
         child: ConfirmButton(
-          text: 'submit'.tr,
+          text: 'btn.submit'.tr,
           onPressed: () async {
             if (desc.text.isEmpty) {
               return ToastTitle.showToast(
@@ -141,7 +141,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
             }
             try {
               await uploadFeedback({'desc': desc.text, 'images': imageList});
-              ToastTitle.showToast('success'.trArgs(['submit'.tr]));
+              ToastTitle.showToast('提交成功');
               Get.back();
             } catch (e) {
               print(e);

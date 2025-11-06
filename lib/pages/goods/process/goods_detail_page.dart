@@ -11,10 +11,9 @@ class GoodsDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Color(0xffffffff),
-        title: Text('商品详情'),
+        backgroundColor: Colors.white,
+        title: Text('shop.productDetail'.tr),
       ),
       body: ListView(
         children: [
@@ -82,12 +81,12 @@ class GoodsDetailPage extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        '快递：包邮',
+                        '${'shop.express'.tr} ${'shop.freeShipping'.tr}',
                         style: TextStyle(fontSize: 13.w, color: Colors.grey),
                       ),
                       const Spacer(),
                       Text(
-                        '销量：${logic.goodsModel.value!.sellNum}',
+                        '${'shop.sales'.tr}  ${logic.goodsModel.value!.sellNum}',
                         style: TextStyle(fontSize: 13.w, color: Colors.grey),
                       ),
                     ],
@@ -111,7 +110,7 @@ class GoodsDetailPage extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(15.w),
                     child: Text(
-                      '商品详情',
+                      'shop.productDetail'.tr,
                       style: TextStyle(
                           fontSize: 15.w, fontWeight: FontWeight.w600),
                     ),
@@ -141,7 +140,7 @@ class GoodsDetailPage extends StatelessWidget {
     return Material(
       elevation: 16,
       child: ConfirmButton(
-        text: '立即购买'.tr,
+        text: 'shop.buyNow'.tr,
         onPressed: logic.goBuy,
       ),
     );

@@ -19,7 +19,7 @@ class AvatarPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text('personalAvatar'.tr),
+        title: Text('settings.avatar'.tr),
         actions: <Widget>[
           menu(),
         ],
@@ -44,7 +44,8 @@ class AvatarPage extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 ListTile(
-                  title: Text('takePhoto'.tr, textAlign: TextAlign.center),
+                  title:
+                      Text('action.takePhoto'.tr, textAlign: TextAlign.center),
                   onTap: () async {
                     Get.back();
                     logic.avatar.value =
@@ -54,8 +55,8 @@ class AvatarPage extends StatelessWidget {
                 ),
                 const DividerLine(),
                 ListTile(
-                  title:
-                      Text('selectFromGallery'.tr, textAlign: TextAlign.center),
+                  title: Text('action.chooseFromGallery'.tr,
+                      textAlign: TextAlign.center),
                   onTap: () async {
                     Get.back();
                     logic.avatar.value =
@@ -65,7 +66,7 @@ class AvatarPage extends StatelessWidget {
                 ),
                 Container(color: const Color(0xfff2f3f7), height: 8.h),
                 ListTile(
-                  title: Text('cancel'.tr, textAlign: TextAlign.center),
+                  title: Text('btn.cancel'.tr, textAlign: TextAlign.center),
                   onTap: Get.back,
                 ),
               ],

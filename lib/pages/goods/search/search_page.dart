@@ -1,4 +1,5 @@
 import 'package:boss_im/pages/goods/search/search_logic.dart';
+import 'package:boss_im/utils/i18n.dart';
 import 'package:boss_im/widget/list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,7 +61,7 @@ class SearchPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(24.r),
                   borderSide: BorderSide.none,
                 ),
-                hintText: '请输入搜索内容',
+                hintText: hint('searchContent'),
                 hintStyle: TextStyle(fontSize: 14.w, color: Colors.grey),
                 isDense: true,
                 contentPadding:
@@ -78,7 +79,7 @@ class SearchPage extends StatelessWidget {
                 ),
               ),
               child: Text(
-                '搜索',
+                'btn.search'.tr,
                 style: TextStyle(fontSize: 12.w, fontWeight: FontWeight.normal),
               ),
             ),
@@ -140,7 +141,7 @@ class SearchPage extends StatelessWidget {
                             color: Color(0xffFA2C18),
                             borderRadius: BorderRadius.circular(2.r)),
                         child: Text(
-                          '奖励',
+                          'shop.reward'.tr,
                           style: TextStyle(
                             fontSize: 9.w,
                             color: Colors.white,
@@ -151,7 +152,7 @@ class SearchPage extends StatelessWidget {
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 6.w),
                         child: Text(
-                          '${item.givePoint}喜豆',
+                          '${item.givePoint} ${'shop.points'.tr}',
                           style: TextStyle(
                             fontSize: 9.w,
                             fontWeight: FontWeight.w600,

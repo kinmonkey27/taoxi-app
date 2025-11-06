@@ -24,8 +24,8 @@ class GoodsLogic extends GetxController {
 
   /// 支付方式列表
   final payList = [
-    {'icon': 'pay_ali', 'name': '支付宝支付', 'value': '1'},
-    {'icon': 'pay_wechat', 'name': '微信支付', 'value': '2'},
+    {'icon': 'pay_ali', 'name': 'shop.pay.alipay'.tr, 'value': '1'},
+    {'icon': 'pay_wechat', 'name': 'shop.pay.wechat'.tr, 'value': '2'},
   ].obs;
   @override
   void onInit() {

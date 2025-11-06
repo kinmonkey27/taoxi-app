@@ -19,27 +19,27 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('settings'.tr),
+        title: Text('me.settings'.tr),
       ),
       body: SettingView(
         children: [
           RowTile(
-            title: '个人资料',
+            title: 'settings.profile'.tr,
             onTap: () => Get.toNamed(AppRoutes.infoPage),
           ),
           const DividerLine(),
           RowTile(
-            title: '账号与安全',
+            title: 'settings.accountSecurity'.tr,
             onTap: () => Get.toNamed(AppRoutes.accountPage),
           ),
           const DividerLine(),
           RowTile(
-            title: '语言设置',
+            title: 'settings.language'.tr,
             onTap: () => Get.toNamed(AppRoutes.languagePage),
           ),
           const DividerLine(),
           RowTile(
-            title: '协议',
+            title: 'settings.agreements'.tr,
             onTap: () => Get.toNamed(AppRoutes.protocolPage),
           ),
         ],

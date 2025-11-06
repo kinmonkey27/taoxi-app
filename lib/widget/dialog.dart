@@ -91,8 +91,8 @@ void showAgreeDialog() {
 Future<void> logoutDialog() async {
   final user = Get.find<UserLogic>();
   await showDialog(
-    title: '退出登录',
-    content: 'exit'.tr,
+    title: 'btn.logout'.tr,
+    content: 'logout.confirmTitle'.tr,
     onConfirm: user.logout,
   );
 }
@@ -102,9 +102,9 @@ Future<void> logoffDialog() async {
   final logic = Get.find<LogoffLogic>();
   if (!logic.isChecked.value) return ToastTitle.showToast('msg.agreeTerms'.tr);
   await showDialog(
-    title: 'confirmDeactivation'.tr,
-    content: 'deactivationConfirmation'.tr,
-    confirmText: 'confirm'.tr,
+    title: 'deleteAccount.warningTitle'.tr,
+    content: 'deleteAccount.warningMessage'.tr,
+    confirmText: 'btn.confirm'.tr,
     onConfirm: () {
       Get.toNamed(AppRoutes.logoffDetailPage);
     },
@@ -162,7 +162,7 @@ Future<void> showDialog({
                   child: ConfirmButton(
                     color: const Color(0x101E242E),
                     isPadding: false,
-                    text: cancelText ?? 'cancel'.tr,
+                    text: cancelText ?? 'btn.cancel'.tr,
                     onPressed: () {
                       Get.back();
                       onCancel?.call();
@@ -173,7 +173,7 @@ Future<void> showDialog({
                 Expanded(
                   child: ConfirmButton(
                     isPadding: false,
-                    text: confirmText ?? 'confirm'.tr,
+                    text: confirmText ?? 'btn.confirm'.tr,
                     onPressed: () {
                       Get.back();
                       onConfirm();

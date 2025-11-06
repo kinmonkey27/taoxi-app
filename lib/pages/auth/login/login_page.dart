@@ -36,7 +36,6 @@ class LoginPage extends StatelessWidget {
                   Text(
                     'title.login'.tr,
                     style: TextStyle(
-                      color: const Color(0xff333333),
                       fontSize: 30.w,
                       fontWeight: FontWeight.w600,
                     ),

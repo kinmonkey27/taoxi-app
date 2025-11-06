@@ -15,13 +15,13 @@ class InfoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('编辑资料'),
+        title: Text('me.editProfile'.tr),
       ),
       body: Obx(
         () => SettingView(
           children: [
             RowTile(
-              title: '头像',
+              title: 'settings.avatar'.tr,
               img: CircleAvatar(
                 radius: 18.w,
                 backgroundImage: NetworkImage(user.userModel.value!.avatar),
@@ -30,20 +30,20 @@ class InfoPage extends StatelessWidget {
             ),
             const DividerLine(),
             RowTile(
-              title: '昵称',
+              title: 'settings.nickname'.tr,
               subtitle: user.userModel.value?.nickname,
               onTap: () => Get.toNamed(AppRoutes.nicknamePage),
             ),
             const DividerLine(),
             RowTile(
-              title: '账号ID',
+              title: 'settings.accountId'.tr,
               subtitle: user.userModel.value!.uuid.toString(),
               icon: Icon(Icons.copy, color: Colors.grey, size: 14.w),
               onTap: () => copy(user.userModel.value!.uuid.toString()),
             ),
             const DividerLine(),
             RowTile(
-              title: '邀请码',
+              title: 'me.inviteCode'.tr,
               subtitle: user.userModel.value?.referralCode ?? '',
               icon: Icon(Icons.copy, color: Colors.grey, size: 14.w),
               onTap: () => copy(user.userModel.value?.referralCode ?? ''),

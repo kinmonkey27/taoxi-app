@@ -14,32 +14,12 @@ class AccountPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('账号与安全'),
+        title: Text('settings.accountSecurity'.tr),
       ),
       body: SettingView(
         children: [
           RowTile(
-            title: '抖音授权',
-            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
-          ),
-          const DividerLine(),
-          RowTile(
-            title: '淘宝授权',
-            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
-          ),
-          const DividerLine(),
-          RowTile(
-            title: '京东授权',
-            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
-          ),
-          const DividerLine(),
-          RowTile(
-            title: '拼多多授权',
-            subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
-          ),
-          const DividerLine(),
-          RowTile(
-            title: '手机号',
+            title: 'phone'.tr,
             subtitle: user.userModel.value!.mobile.replaceRange(3, 7, '****'),
           ),
           const DividerLine(),
@@ -48,7 +28,7 @@ class AccountPage extends StatelessWidget {
             color: Color(0xfff5f5f5),
           ),
           RowTile(
-            title: '账户注销',
+            title: 'btn.deleteAccount'.tr,
             onTap: () => Get.toNamed(AppRoutes.logoffAccountPage),
           ),
         ],

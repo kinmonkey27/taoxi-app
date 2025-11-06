@@ -10,61 +10,61 @@ import 'package:url_launcher/url_launcher.dart';
 final List<Map<String, dynamic>> vipList = [
   {
     'icon': 'mine_team',
-    'title': '我的团队',
+    'title': 'me.myTeam'.tr,
     'page': AppRoutes.teamPage,
   },
   {
     'icon': 'mine_invite_friend',
-    'title': '邀请好友',
+    'title': 'me.inviteFriends'.tr,
     'page': AppRoutes.invitePage,
   },
   {
     'icon': 'mine_task',
-    'title': '任务中心',
+    'title': 'me.taskCenter'.tr,
     'page': AppRoutes.taskPage,
   },
 ];
 final List<Map<String, dynamic>> rightsList = [
   {
     'icon': 'mine_order_shopping',
-    'title': '淘喜自营',
+    'title': 'me.selfOrders'.tr,
     'page': AppRoutes.orderPage,
   },
   {
     'icon': 'mine_order_points',
-    'title': '兑换订单',
+    'title': 'me.selfOrders'.tr,
     'page': AppRoutes.orderPointsPage,
   },
 ];
 final List<Map<String, dynamic>> systemList = [
   {
     'icon': 'mine_mall',
-    'title': '喜豆商城',
+    'title': 'me.pointsMall'.tr,
     'page': AppRoutes.goodsPointPage,
   },
   {
     'icon': 'mine_address',
-    'title': '地址管理',
+    'title': 'me.addressManagement'.tr,
     'page': AppRoutes.addressPage,
   },
   {
     'icon': 'mine_question',
-    'title': '常见问题',
+    'title': 'me.faq'.tr,
     'page': '',
   },
   {
     'icon': 'mine_setting',
-    'title': '设置',
+    'title': 'me.settings'.tr,
     'page': AppRoutes.settingsPage,
   },
   {
     'icon': 'mine_feedback',
-    'title': '意见反馈',
+    'title': 'me.feedback'.tr,
     'page': AppRoutes.feedbackPage,
   },
   {
     'icon': 'mine_about_us',
-    'title': '关于我们',
+    'title': 'me.aboutUs'.tr,
     'page': AppRoutes.versionPage,
   },
 ];
@@ -160,9 +160,9 @@ class MinePage extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              '邀请码：${user.userModel.value?.referralCode ?? ""}',
+                              '${'me.inviteCode'.tr}${user.userModel.value?.referralCode ?? ""}',
                               style: TextStyle(
-                                color: Color(0xff666666),
+                                color: Colors.grey[600],
                                 fontSize: 12.w,
                               ),
                             ),
@@ -212,13 +212,13 @@ class MinePage extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  '会员等级越高，奖励越多哦',
+                  'me.memberLevelTip'.tr,
                   style: TextStyle(color: Colors.white, fontSize: 12.w),
                 ),
                 Row(
                   children: [
                     Text(
-                      '我的等级 ',
+                      'me.myLevel'.tr,
                       style: TextStyle(color: Colors.white, fontSize: 12.w),
                     ),
                     Image.asset(
@@ -269,13 +269,13 @@ class MinePage extends StatelessWidget {
           child: Column(
             children: [
               menuGrid(
-                title: '我的喜豆',
+                title: 'me.myPoints'.tr,
                 list: vipList,
                 count: 3,
                 num: user.userModel.value!.value.balance.toString(),
               ),
-              menuGrid(title: '我的订单', list: rightsList),
-              menuGrid(title: '服务与工具', list: systemList),
+              menuGrid(title: 'me.myOrders'.tr, list: rightsList),
+              menuGrid(title: 'me.servicesTools'.tr, list: systemList),
             ],
           ),
         ),

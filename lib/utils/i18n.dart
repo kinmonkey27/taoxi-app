@@ -6,6 +6,10 @@ hint(String key) {
   return 'hint'.trArgs([key.tr]);
 }
 
+select(String key) {
+  return 'select'.trArgs([key.tr]);
+}
+
 error(String key) {
   return 'error'.trArgs([key.tr]);
 }

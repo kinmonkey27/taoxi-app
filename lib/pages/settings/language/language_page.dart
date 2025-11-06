@@ -10,7 +10,7 @@ class LanguagePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('languageSettings'.tr)),
+      appBar: AppBar(title: Text('settings.language'.tr)),
       body: Obx(() {
         return ListView(
           children: [

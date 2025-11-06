@@ -1,5 +1,6 @@
 import 'package:boss_im/pages/goods/goods_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
+import 'package:boss_im/utils/i18n.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/widget/divider.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,7 @@ class OrderCreatePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('确认订单'.tr)),
+      appBar: AppBar(title: Text('shop.confirmOrder'.tr)),
       body: ListView(
         padding: EdgeInsets.all(10.w),
         children: [
@@ -23,7 +24,7 @@ class OrderCreatePage extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(10.w),
             child: Text(
-              '请选择付款方式',
+              select('payment'),
               style: TextStyle(fontSize: 12.w, color: Colors.grey[700]),
             ),
           ),
@@ -59,7 +60,7 @@ class OrderCreatePage extends StatelessWidget {
                     ),
                     SizedBox(width: 12.w),
                     Text(
-                      '添加收货地址',
+                      'shop.addAddress'.tr,
                       style: TextStyle(
                         fontSize: 16.w,
                         fontWeight: FontWeight.w600,
@@ -173,18 +174,18 @@ class OrderCreatePage extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  '配送方式'.tr,
+                  'shop.deliveryMethod'.tr,
                   style: TextStyle(color: Colors.grey),
                 ),
                 Spacer(),
-                Text('物流配送'.tr),
+                Text('shop.logistics'.tr),
               ],
             ),
             SizedBox(height: 8.h),
             Row(
               children: [
                 Text(
-                  '买家留言'.tr,
+                  'shop.buyerNote'.tr,
                   style: TextStyle(color: Colors.grey),
                 ),
                 Expanded(
@@ -196,7 +197,7 @@ class OrderCreatePage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(24.r),
                         borderSide: BorderSide.none,
                       ),
-                      hintText: '请填写您的备注',
+                      hintText: 'shop.buyerNoteContent'.tr,
                       hintStyle: TextStyle(fontSize: 14.w, color: Colors.grey),
                       isDense: true,
                       contentPadding:
@@ -213,7 +214,7 @@ class OrderCreatePage extends StatelessWidget {
               children: [
                 Spacer(),
                 Text(
-                  '共计1件 合计：'.tr,
+                  'shop.totalItems'.tr,
                   style: TextStyle(fontSize: 12.w),
                 ),
                 Text(
@@ -285,7 +286,7 @@ class OrderCreatePage extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            '应付：'.tr,
+            'shop.amountDue'.tr,
             style: TextStyle(fontSize: 12.w),
           ),
           Text(
@@ -297,7 +298,7 @@ class OrderCreatePage extends StatelessWidget {
             width: 110.w,
             child: ConfirmButton(
               isPadding: false,
-              text: '立即提交'.tr,
+              text: 'shop.submitNow'.tr,
               onPressed: logic.create,
             ),
           )

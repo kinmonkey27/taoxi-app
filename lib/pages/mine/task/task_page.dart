@@ -4,7 +4,6 @@ import 'package:boss_im/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class TaskPage extends StatelessWidget {
   final user = Get.find<UserLogic>();
@@ -16,7 +15,7 @@ class TaskPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text('btbTaskCenter'.tr),
+        title: Text('任务中心'.tr),
       ),
       body: Container(
         decoration: const BoxDecoration(

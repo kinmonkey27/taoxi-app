@@ -41,7 +41,6 @@ class RegisterPage extends StatelessWidget {
                         ? 'title.recoverPassword'.tr
                         : 'title.register'.tr,
                     style: TextStyle(
-                      color: Color(0xff333333),
                       fontSize: 30.w,
                       fontWeight: FontWeight.w600,
                     ),

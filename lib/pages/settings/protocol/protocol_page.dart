@@ -12,17 +12,17 @@ class ProtocolPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('协议'),
+        title: Text('settings.agreements'.tr),
       ),
       body: SettingView(
         children: [
           RowTile(
-              title: '隐私协议',
+              title: 'agreement.user'.tr,
               onTap: () => Get.toNamed(AppRoutes.protocolDetailPage,
                   arguments: {'code': 'policy'})),
           const DividerLine(),
           RowTile(
-            title: '用户协议',
+            title: 'agreement.privacy'.tr,
             onTap: () => Get.toNamed(AppRoutes.protocolDetailPage,
                 arguments: {'code': 'user_agreet'}),
           )

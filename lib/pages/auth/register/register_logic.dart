@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'package:boss_im/api/auth.dart';
-import 'package:boss_im/routes/app_navigator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_rx/src/rx_workers/utils/debouncer.dart';
 import 'package:boss_im/widget/toast.dart';
 import 'package:flutter/material.dart';
-import 'dart:io';
 
 class RegisterLogic extends GetxController {
   final registerKey = GlobalKey<FormState>();
@@ -98,9 +96,9 @@ class RegisterLogic extends GetxController {
           'code': verificationCode.value.text,
           'password': password.value.text,
         });
-        ToastTitle.showToast('msg.passwordUpdated'.tr);
+        ToastTitle.showToast('msg.passwordUpdatedSuccess'.tr);
       }
-      AppNavigator.startLogin();
+      Get.back();
     } catch (e) {
       print(e);
     }

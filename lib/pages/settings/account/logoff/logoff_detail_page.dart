@@ -1,3 +1,4 @@
+import 'package:boss_im/utils/i18n.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/widget/divider.dart';
 import 'package:boss_im/getX/user_logic.dart';
@@ -20,7 +21,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('deactivationVerification'.tr),
+        title: Text('deleteAccount.authTitle'.tr),
       ),
       body: Column(
         children: [
@@ -30,7 +31,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
           ),
           SizedBox(height: 8.h),
           Text(
-            'phoneVerificationRequired'.tr,
+            'deleteAccount.securityTip'.tr,
             style: TextStyle(fontSize: 14, color: Color(0xff333333)),
             textAlign: TextAlign.center,
           ),
@@ -54,7 +55,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
                   const DividerLine(),
                   TextFormField(
                     decoration: InputDecoration(
-                      hintText: 'enterVerificationCode'.tr,
+                      hintText: hint('verificationCode'),
                       hintStyle: const TextStyle(
                         color: Color(0xffcccccc),
                         fontWeight: FontWeight.normal,
@@ -80,7 +81,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
                           width: 100,
                           child: Text(
                             logic.isEnabled.value
-                                ? 'getCode'.tr
+                                ? 'btn.getCode'.tr
                                 : '${logic.countdown.value} s',
                             style: TextStyle(color: Color(0xffF9C800)),
                           ),
@@ -89,7 +90,8 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
                     ),
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     validator: (value) {
-                      if (value == null || value.isEmpty) return '验证码不能为空';
+                      if (value == null || value.isEmpty)
+                        return error('verificationCode');
                       return null; // 返回 null 表示校验通过
                     },
                     onChanged: (value) => logic.code.value = value,
@@ -111,7 +113,7 @@ class _LogoffDetailState extends State<LogoffDetailPage> {
           ],
         ),
         child: ConfirmButton(
-          text: 'confirmDeactivation'.tr,
+          text: 'btn.confirm'.tr,
           onPressed: logic.confirm,
         ),
       ),
