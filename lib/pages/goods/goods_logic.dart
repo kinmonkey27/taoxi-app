@@ -50,7 +50,6 @@ class GoodsLogic extends GetxController {
   Future<void> getBanner() async {
     try {
       final List<dynamic> res = await getBannerList();
-      print(res);
       bannerList.value = res.map((item) => BannerModel.fromJson(item)).toList();
     } catch (e) {
       print(e);

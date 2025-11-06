@@ -9,14 +9,13 @@ Future getLanguageList() async {
 }
 
 ///协议详情
-
 Future getProtocolDetail(Map<String, dynamic> data) async {
   final res = await api.get('v100/page/detail', data: data);
   return res!.data;
 }
 
 ///版本详情
-Future getInit(String version) async {
+Future getInit() async {
   final response = await api.get('v100/util/detail');
   return response!.data;
 }

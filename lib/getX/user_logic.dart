@@ -19,7 +19,6 @@ class UserLogic extends GetxController {
     try {
       final data = await getUserInfo();
       userModel.value = UserModel.fromJson(data);
-      print(123);
     } catch (e) {
       print(e);
     }

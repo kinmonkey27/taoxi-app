@@ -37,66 +37,6 @@ class SaveButton extends StatelessWidget {
   }
 }
 
-class AuthButton extends StatelessWidget {
-  final String text;
-  final VoidCallback onPressed;
-  final Widget? img;
-  final double? height;
-  final double? padding;
-  final double? fontSize;
-  final double? borderRadius;
-  final bool? read;
-  final bool? border;
-
-  const AuthButton({
-    super.key,
-    required this.text,
-    required this.onPressed,
-    this.img,
-    this.height,
-    this.padding,
-    this.fontSize,
-    this.borderRadius,
-    this.read,
-    this.border = false,
-  });
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-          height: height ?? 44.h,
-          padding: EdgeInsets.symmetric(horizontal: padding ?? 0),
-          decoration: BoxDecoration(
-              gradient: border == false
-                  ? LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: read == false
-                          ? [Color(0x501081FF), Color(0x501F61FF)]
-                          : [Color(0xff1081FF), Color(0xff1F61FF)],
-                    )
-                  : null,
-              borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
-              border: border == true
-                  ? Border.all(
-                      width: .5.w,
-                      color: Colors.grey.withOpacity(.5.w),
-                    )
-                  : null),
-          child: Center(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: fontSize ?? 14.w,
-                color: border == true ? Color(0xff333333) : Color(0xffffffff),
-              ),
-            ),
-          )),
-    );
-  }
-}
-
 class ConfirmButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;

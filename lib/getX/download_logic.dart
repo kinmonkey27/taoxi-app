@@ -15,28 +15,28 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DownloadLogic extends GetxController {
   final versionModel = Rx<VersionModel?>(null); //版本
-  var version = ''.obs;
+  var versionNow = ''.obs;
   var isDownloading = false.obs;
   var downloadProgress = 0.0.obs;
   CancelToken? _cancelToken; // 用于取消下载的 Token
 
   @override
   void onInit() {
-    // getVersion();
+    getVersion();
     super.onInit();
   }
 
   ///版本更新
   Future<void> getPackageInfo() async {
     final PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    version.value = packageInfo.version;
-    // final data = await getNewVersion();
-    // versionModel.value = VersionModel.fromJson(data);
+    versionNow.value = packageInfo.version;
+    final data = await getInit();
+    versionModel.value = VersionModel.fromJson(data['version']);
   }
 
   Future<void> getVersion() async {
     await getPackageInfo();
-    if (versionModel.value!.version != version.value) {
+    if (versionModel.value!.version != versionNow.value) {
       await Get.dialog(
         AlertDialog(
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -48,7 +48,7 @@ class DownloadLogic extends GetxController {
             () => Stack(
               children: [
                 AspectRatio(
-                  aspectRatio: 280 / 340,
+                  aspectRatio: 280 / 300,
                   child: Container(
                       decoration: BoxDecoration(
                         image: const DecorationImage(
@@ -113,7 +113,7 @@ class DownloadLogic extends GetxController {
                                     ],
                                   ),
                                 ),
-                                SizedBox(height: 20.h),
+                                SizedBox(height: 10.h),
                                 isDownloading.value
                                     ? Column(
                                         children: [
@@ -150,44 +150,28 @@ class DownloadLogic extends GetxController {
                                               if (versionModel.value!.isForce ==
                                                   0)
                                                 Expanded(
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      Get.back();
+                                                  child: ConfirmButton(
+                                                    isPadding: false,
+                                                    padding: 10.h,
+                                                    fontSize: 14.w,
+                                                    color: Colors.grey[200],
+                                                    text: '取消',
+                                                    onPressed: () async {
                                                       if (isDownloading.value ==
                                                           true) {
                                                         cancelDownload();
                                                       }
+                                                      Get.back();
                                                     },
-                                                    behavior: HitTestBehavior
-                                                        .translucent,
-                                                    child: Container(
-                                                      decoration: BoxDecoration(
-                                                        color:
-                                                            Color(0x101E242E),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(8.r),
-                                                      ),
-                                                      height: 38.h,
-                                                      alignment:
-                                                          Alignment.center,
-                                                      child: Text(
-                                                        '以后再说',
-                                                        style: TextStyle(
-                                                          color:
-                                                              Color(0xff999999),
-                                                          fontSize: 14.w,
-                                                        ),
-                                                      ),
-                                                    ),
                                                   ),
                                                 ),
                                               if (versionModel.value!.isForce ==
                                                   0)
                                                 SizedBox(width: 16.w),
                                               Expanded(
-                                                child: AuthButton(
-                                                  height: 38.h,
+                                                child: ConfirmButton(
+                                                  isPadding: false,
+                                                  padding: 10.h,
                                                   fontSize: 14.w,
                                                   text: '立即更新',
                                                   onPressed: () async {
@@ -204,18 +188,6 @@ class DownloadLogic extends GetxController {
                                               ),
                                             ],
                                           ),
-                                          SizedBox(height: 12.w),
-                                          GestureDetector(
-                                            onTap: () async {
-                                              await launchUrl(Uri.parse(
-                                                  'https://app.bosshome.cn/'));
-                                            },
-                                            child: Text(
-                                              '若更新失败，前往官网下载安装 >',
-                                              style: TextStyle(
-                                                  color: Color(0xff3c7df8)),
-                                            ),
-                                          )
                                         ],
                                       )
                               ],
@@ -226,9 +198,12 @@ class DownloadLogic extends GetxController {
                 ),
                 Positioned(
                   top: 0,
-                  right: 12.w,
-                  child: Image.asset('assets/images/version_update.png',
-                      width: 116.w),
+                  right: 16.w,
+                  child: Image.asset(
+                    'assets/images/version_update.png',
+                    width: 104.w,
+                    height: 118.h,
+                  ),
                 )
               ],
             ),
@@ -284,8 +259,7 @@ class DownloadLogic extends GetxController {
     try {
       isDownloading.value = true;
       _cancelToken = CancelToken();
-      final fileName =
-          'BOSS.喜信_v${versionModel.value!.version}.apk'; // 提取 URL 中的文件名
+      final fileName = '淘喜_v${versionModel.value!.version}.apk'; // 提取 URL 中的文件名
       final filePath = '$savePath/$fileName'; // 完整文件路径
       await dio.download(
         url,

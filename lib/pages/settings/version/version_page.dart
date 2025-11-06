@@ -29,7 +29,7 @@ class VersionPage extends StatelessWidget {
             ),
             SizedBox(height: 20.h),
             Text(
-              'BOSS喜信',
+              '淘喜',
               style: TextStyle(
                 color: Color(0xff333333),
                 fontSize: 17.w,
@@ -38,7 +38,7 @@ class VersionPage extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              'V ${logic.version.value}',
+              'V ${logic.versionNow.value}',
               style: TextStyle(
                 color: Color(0xff999999),
                 fontSize: 14.w,
@@ -51,11 +51,11 @@ class VersionPage extends StatelessWidget {
                 children: [
                   RowTile(
                     title: '检查新版本',
-                    subtitle:
-                        logic.version.value == logic.versionModel.value!.version
-                            ? 'V ${logic.version.value}'
-                            : 'V ${logic.versionModel.value!.version}',
-                    img: logic.version.value !=
+                    subtitle: logic.versionNow.value ==
+                            logic.versionModel.value!.version
+                        ? 'V ${logic.versionNow.value}'
+                        : 'V ${logic.versionModel.value!.version}',
+                    img: logic.versionNow.value !=
                             logic.versionModel.value!.version
                         ? Container(
                             alignment: Alignment.center,
