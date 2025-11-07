@@ -111,7 +111,7 @@ class DownloadLogic extends GetxController {
       ToastTitle.showToast('已取消下载');
 
       // 删除已下载的文件（如果存在）
-      final fileName = 'BOSS.喜信_v${versionModel.value!.version}.apk';
+      final fileName = 'BOSS.淘喜_v${versionModel.value!.version}.apk';
       final filePath = '${getDownloadPath()}/$fileName'; // 替换为实际保存路径
       File file = File(filePath);
       if (file.existsSync()) {

@@ -57,24 +57,28 @@ class ConfirmButton extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: isPadding
-          ? EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 36.h)
-          : EdgeInsets.zero,
-      child: FilledButton.tonal(
-        style: FilledButton.styleFrom(
-          padding:
-              EdgeInsets.symmetric(horizontal: 12.w, vertical: padding ?? 12.h),
-          backgroundColor: color ?? Color(0xffFFCD01),
-          disabledBackgroundColor: Color(0x70FFCD01),
-          textStyle: TextStyle(fontSize: fontSize ?? 14.w),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.w),
+    return SafeArea(
+      child: Container(
+        width: double.infinity,
+        padding: isPadding
+            ? EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0)
+            : EdgeInsets.zero,
+        child: FilledButton.tonal(
+          style: FilledButton.styleFrom(
+            padding: EdgeInsets.symmetric(
+              horizontal: 12.w,
+              vertical: padding ?? 12.h,
+            ),
+            backgroundColor: color ?? Color(0xffFFCD01),
+            disabledBackgroundColor: Color(0x70FFCD01),
+            textStyle: TextStyle(fontSize: fontSize ?? 14.w),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.w),
+            ),
           ),
+          onPressed: isEnabled ? onPressed : null,
+          child: Text(text),
         ),
-        onPressed: isEnabled ? onPressed : null,
-        child: Text(text),
       ),
     );
   }

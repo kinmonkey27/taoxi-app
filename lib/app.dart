@@ -33,7 +33,7 @@ class ChatApp extends StatelessWidget {
             locale: Get.put(LanguageLogic()).currentLocale.value,
             fallbackLocale: const Locale('en', 'US'), // 回退语言
             theme: _themeData,
-            title: 'BOSS喜信',
+            title: '淘喜',
             builder: BotToastInit(), //toast
             navigatorObservers: [BotToastNavigatorObserver()],
           );

@@ -15,7 +15,7 @@ class InfoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('me.editProfile'.tr),
+        title: Text('settings.editProfile'.tr),
       ),
       body: Obx(
         () => SettingView(

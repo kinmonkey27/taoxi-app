@@ -1,6 +1,7 @@
 import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/widget/list.dart';
+import 'package:boss_im/widget/null_page.dart';
 import 'package:flutter/material.dart';
 import 'team_logic.dart';
 import 'package:get/get.dart';
@@ -113,7 +114,6 @@ class TeamPage extends StatelessWidget {
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(12.r),
           ),
-          // borderRadius: BorderRadius.circular(12.r),
         ),
         child: TabBar(
           indicatorColor: Color(0xffFFCD01),

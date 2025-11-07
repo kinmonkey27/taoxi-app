@@ -126,126 +126,128 @@ Future<void> versionDialog() async {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/images/version_bg.png'),
-              ),
-            ),
-            width: 280.w,
-            height: 275.h,
-            padding: EdgeInsets.all(16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.symmetric(horizontal: 8.w),
-                    children: [
-                      SizedBox(height: 18.h),
-                      Text(
-                        '发现新版本',
-                        style: TextStyle(
-                          fontSize: 21.w,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(height: 8.h),
-                      Text(
-                        'V${logic.versionModel.value!.version}',
-                        style:
-                            TextStyle(color: Color(0xff999999), fontSize: 13.w),
-                      ),
-                      SizedBox(height: 15.h),
-                      Text(
-                        '更新内容：',
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      Text(
-                        logic.versionModel.value?.content ?? '',
-                        style: TextStyle(
-                          color: Color(0xff333333),
-                          fontSize: 12.w,
-                          height: 1.5.h,
-                        ),
-                      ),
-                    ],
-                  ),
+          Obx(
+            () => Container(
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage('assets/images/version_bg.png'),
                 ),
-                SizedBox(height: 10.h),
-                if (logic.isDownloading.value)
-                  Column(
-                    children: [
-                      Container(
-                        width: 248.w,
-                        height: 2.h,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[100],
-                          borderRadius: BorderRadius.circular(1.r),
+              ),
+              width: 280.w,
+              height: 275.h,
+              padding: EdgeInsets.all(16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: ListView(
+                      padding: EdgeInsets.symmetric(horizontal: 8.w),
+                      children: [
+                        SizedBox(height: 18.h),
+                        Text(
+                          '发现新版本',
+                          style: TextStyle(
+                            fontSize: 21.w,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                        child: Stack(
-                          children: [
-                            Container(
-                              width: 248.w * logic.downloadProgress.value,
-                              height: 2.h,
-                              decoration: BoxDecoration(
-                                color: Color(0xffFFCD01),
-                                borderRadius: BorderRadius.circular(1.r),
-                              ),
-                            ),
-                          ],
+                        SizedBox(height: 8.h),
+                        Text(
+                          'V${logic.versionModel.value!.version}',
+                          style: TextStyle(
+                              color: Color(0xff999999), fontSize: 13.w),
                         ),
-                      ),
-                      SizedBox(height: 6.h),
-                      Text(
-                        logic.downloadProgress.value < 1
-                            ? '请勿退出，正在下载 ${(logic.downloadProgress.value * 100).toStringAsFixed(0)}%'
-                            : '下载完成 100%',
-                        style:
-                            TextStyle(color: Color(0xff333333), fontSize: 12),
-                      ),
-                    ],
+                        SizedBox(height: 15.h),
+                        Text(
+                          '更新内容：',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        Text(
+                          logic.versionModel.value?.content ?? '',
+                          style: TextStyle(
+                            color: Color(0xff333333),
+                            fontSize: 12.w,
+                            height: 1.5.h,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                if (!logic.isDownloading.value)
-                  Column(
-                    children: [
-                      Row(
-                        children: [
-                          if (logic.versionModel.value!.isForce == 0)
+                  SizedBox(height: 10.h),
+                  if (logic.isDownloading.value)
+                    Column(
+                      children: [
+                        Container(
+                          width: 248.w,
+                          height: 2.h,
+                          decoration: BoxDecoration(
+                            color: Colors.grey[100],
+                            borderRadius: BorderRadius.circular(1.r),
+                          ),
+                          child: Stack(
+                            children: [
+                              Container(
+                                width: 248.w * logic.downloadProgress.value,
+                                height: 2.h,
+                                decoration: BoxDecoration(
+                                  color: Color(0xffFFCD01),
+                                  borderRadius: BorderRadius.circular(1.r),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 6.h),
+                        Text(
+                          logic.downloadProgress.value < 1
+                              ? '请勿退出，正在下载 ${(logic.downloadProgress.value * 100).toStringAsFixed(0)}%'
+                              : '下载完成 100%',
+                          style:
+                              TextStyle(color: Color(0xff333333), fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  if (!logic.isDownloading.value)
+                    Column(
+                      children: [
+                        Row(
+                          children: [
+                            if (logic.versionModel.value!.isForce == 0)
+                              Expanded(
+                                child: ConfirmButton(
+                                  isPadding: false,
+                                  padding: 10.h,
+                                  fontSize: 14.w,
+                                  color: Colors.grey[200],
+                                  text: '取消',
+                                  onPressed: () => Get.back(),
+                                ),
+                              ),
+                            if (logic.versionModel.value!.isForce == 0)
+                              SizedBox(width: 16.w),
                             Expanded(
                               child: ConfirmButton(
                                 isPadding: false,
                                 padding: 10.h,
                                 fontSize: 14.w,
-                                color: Colors.grey[200],
-                                text: '取消',
-                                onPressed: () => Get.back(),
+                                text: '立即更新',
+                                onPressed: () async {
+                                  if (Platform.isAndroid) {
+                                    await logic.startDownload(
+                                        logic.versionModel.value!.url);
+                                  } else if (Platform.isIOS) {
+                                    await launchUrl(Uri.parse(
+                                        'https://itunes.apple.com/us/app/apple-store/id6739243009'));
+                                  }
+                                },
                               ),
                             ),
-                          if (logic.versionModel.value!.isForce == 0)
-                            SizedBox(width: 16.w),
-                          Expanded(
-                            child: ConfirmButton(
-                              isPadding: false,
-                              padding: 10.h,
-                              fontSize: 14.w,
-                              text: '立即更新',
-                              onPressed: () async {
-                                if (Platform.isAndroid) {
-                                  await logic.startDownload(
-                                      logic.versionModel.value!.url);
-                                } else if (Platform.isIOS) {
-                                  await launchUrl(Uri.parse(
-                                      'https://itunes.apple.com/us/app/apple-store/id6739243009'));
-                                }
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-              ],
+                          ],
+                        ),
+                      ],
+                    ),
+                ],
+              ),
             ),
           ),
           Positioned(

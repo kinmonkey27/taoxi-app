@@ -146,7 +146,7 @@ class InvitePage extends StatelessWidget {
 
   Widget bottomNavigation() {
     return Container(
-      padding: EdgeInsets.fromLTRB(15.w, 8.h, 15.w, 36.h),
+      padding: EdgeInsets.fromLTRB(15.w, 8.h, 15.w, 0),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [

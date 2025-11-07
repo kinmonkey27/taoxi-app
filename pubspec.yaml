@@ -1,6 +1,6 @@
 name: boss_im
 description: A new Flutter project.
-version: 1.2.9+1
+version: 1.0.1
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -18,7 +18,6 @@ dependencies:
   dio: ^5.7.0
   get:
   sp_util: ^2.0.3
-  percent_indicator: ^4.2.4 #百分比进度条
 #  talker_dio_logger: ^4.4.1
   flutter_widget_from_html: ^0.15.3 #富文本
   html: ^0.15.5 #富文本

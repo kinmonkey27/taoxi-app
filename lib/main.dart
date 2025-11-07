@@ -11,7 +11,7 @@ void main() async {
   // await FlutterUnionad.register(
   //   androidAppId: "5721136",
   //   iosAppId: "5721136",
-  //   appName: "BOSS喜信",
+  //   appName: "淘喜",
   //   useMediation: true,
   //   debug: true,
   // );
