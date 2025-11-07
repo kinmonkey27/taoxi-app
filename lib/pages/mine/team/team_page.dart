@@ -41,7 +41,11 @@ class TeamPage extends StatelessWidget {
                     slivers: [
                       header(),
                       tab(),
-                      productList(),
+                      logic.baseLogic.list.isNotEmpty
+                          ? productList()
+                          : SliverToBoxAdapter(
+                              child: NullPage(),
+                            ),
                     ],
                   ),
                 ),

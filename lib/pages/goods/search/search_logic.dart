@@ -9,7 +9,7 @@ class SearchLogic extends GetxController {
   final searchKey = TextEditingController();
   final goodsModel = Rx<GoodsModel?>(null);
   late final BaseListLogic<GoodsModel> baseLogic;
-
+  var isSearch = false.obs;
   @override
   void onInit() {
     super.onInit();
@@ -24,8 +24,7 @@ class SearchLogic extends GetxController {
         'page': page,
         'size': size,
       });
-      print(searchKey.value.text);
-      print(res);
+      isSearch.value = true;
       return res.map((e) => GoodsModel.fromJson(e)).toList();
     } catch (e) {
       print(e);

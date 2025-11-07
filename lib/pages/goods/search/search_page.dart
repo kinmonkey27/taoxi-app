@@ -1,6 +1,7 @@
 import 'package:boss_im/pages/goods/search/search_logic.dart';
 import 'package:boss_im/utils/i18n.dart';
 import 'package:boss_im/widget/list.dart';
+import 'package:boss_im/widget/null_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -19,25 +20,27 @@ class SearchPage extends StatelessWidget {
       body: Obx(
         () {
           final list = logic.baseLogic.list;
-          return RefreshList(
-            controller: logic.baseLogic.refreshController,
-            onRefresh: logic.baseLogic.onRefresh,
-            onLoading: logic.baseLogic.onLoading,
-            child: GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 10.h,
-                mainAxisSpacing: 10.w,
-                childAspectRatio: 173 / 282,
-              ),
-              padding: EdgeInsets.all(10.w),
-              itemCount: list.length,
-              itemBuilder: (context, index) {
-                final item = list[index];
-                return listItem(item);
-              },
-            ),
-          );
+          return list.isEmpty && logic.isSearch.value
+              ? NullPage()
+              : RefreshList(
+                  controller: logic.baseLogic.refreshController,
+                  onRefresh: logic.baseLogic.onRefresh,
+                  onLoading: logic.baseLogic.onLoading,
+                  child: GridView.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10.h,
+                      mainAxisSpacing: 10.w,
+                      childAspectRatio: 173 / 282,
+                    ),
+                    padding: EdgeInsets.all(10.w),
+                    itemCount: list.length,
+                    itemBuilder: (context, index) {
+                      final item = list[index];
+                      return listItem(item);
+                    },
+                  ),
+                );
         },
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/utils/i18n.dart';
 import 'package:boss_im/widget/list.dart';
+import 'package:boss_im/widget/null_page.dart';
 import 'goods_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -69,7 +70,11 @@ class GoodsPage extends StatelessWidget {
                       slivers: [
                         productHeader(),
                         productTab(),
-                        productList(),
+                        logic.baseLogic.list.isNotEmpty
+                            ? productList()
+                            : SliverToBoxAdapter(
+                                child: NullPage(),
+                              ),
                       ],
                     ),
                   ),

@@ -64,7 +64,6 @@ class GoodsLogic extends GetxController {
         'page': page,
         'size': size,
       });
-      print(res);
       return res.map((e) => GoodsModel.fromJson(e)).toList();
     } catch (e) {
       print(e);
