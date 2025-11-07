@@ -117,7 +117,6 @@ class SearchPage extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            SizedBox(height: 6.h),
             Spacer(),
             Row(
               children: [

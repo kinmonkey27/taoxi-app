@@ -1,3 +1,4 @@
+import 'package:boss_im/getX/download_logic.dart';
 import 'package:boss_im/getX/user_logic.dart';
 import 'package:boss_im/pages/home/home_logic.dart';
 import 'package:boss_im/pages/settings/account/logoff/logoff_logic.dart';
@@ -14,21 +15,23 @@ import 'package:flutter/services.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:boss_im/widget/permissions.dart';
 import 'dart:async';
+import 'package:url_launcher/url_launcher.dart';
 
 Future<void> checkNavigate() async {
+  showAgreeDialog();
   final hasAgreed = SpUtil.getBool('agree', defValue: false);
   if (Platform.isAndroid) {
     if (hasAgreed == true) {
-      _navigateBasedOnLoginState();
+      loginState();
     } else {
       showAgreeDialog();
     }
   } else {
-    _navigateBasedOnLoginState();
+    loginState();
   }
 }
 
-void _navigateBasedOnLoginState() {
+void loginState() {
   var loginState = SpUtil.getBool('loginState');
   if (loginState == true) {
     AppNavigator.startMain(); // 已登录 → 主页
@@ -40,50 +43,52 @@ void _navigateBasedOnLoginState() {
 
 void showAgreeDialog() {
   Get.dialog(
-    AlertDialog(
-      title: const Center(child: Text('欢迎使用BOSS喜信')),
-      content: RichText(
-        text: TextSpan(
-          style: const TextStyle(
-              color: Color(0xff7F828A), fontSize: 16, height: 1.5),
+    Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+      child: Container(
+        padding: EdgeInsets.all(16.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const TextSpan(text: '我们非常重视对个人信息的保护，请仔细阅读'),
-            buildProtocolLink('《用户协议》', 'user_agreet'),
-            const TextSpan(text: '和'),
-            buildProtocolLink('《隐私协议》', 'policy'),
-            const TextSpan(
-                text:
-                    '全部条款。\n\n为了您更好的体验功能，需要您提供必要授权。点击“同意”视为您已同意上述协议的全部内容。\n\n如您不同意提供必要授权，很遗憾，您将无法使用BOSS。'),
+            Text('欢迎使用淘喜', style: TextStyle(fontSize: 20.w)),
+            SizedBox(height: 12.h),
+            RichText(
+              text: TextSpan(
+                style: TextStyle(color: Colors.grey, fontSize: 14.w),
+                children: [
+                  const TextSpan(text: '我们非常重视对个人信息的保护，请仔细阅读'),
+                  buildProtocolLink('《用户协议》', 'user_agreet'),
+                  const TextSpan(text: '和'),
+                  buildProtocolLink('《隐私协议》', 'policy'),
+                  const TextSpan(
+                    text: '全部条款。\n\n为了您更好的体验功能，需要您提供必要授权。点击“同意”视为您已同意上述协议的全部内容。'
+                        '\n\n如您不同意提供必要授权，很遗憾，您将无法使用淘喜。\n\n',
+                  ),
+                ],
+              ),
+            ),
+            ConfirmButton(
+              isPadding: false,
+              text: '同意',
+              onPressed: () async {
+                SpUtil.putBool('agree', true);
+                Get.back();
+                bool granted = await Permissions.notification();
+                AppNavigator.startLogin();
+              },
+            ),
+            TextButton(
+              onPressed: () => SystemNavigator.pop(),
+              child: Text(
+                '不同意',
+                style: TextStyle(color: Color(0xff333333), fontSize: 14.w),
+              ),
+            ),
           ],
         ),
       ),
-      actions: <Widget>[
-        FilledButton(
-          onPressed: () async {
-            Get.back();
-            SpUtil.putBool('agree', true);
-            bool granted = await Permissions.notification();
-            if (granted) {
-              AppNavigator.startLogin();
-            } else {
-              AppNavigator.startLogin();
-            }
-          },
-          style: FilledButton.styleFrom(
-            backgroundColor: const Color(0xff2455FF),
-            minimumSize: Size(double.infinity, 40),
-          ),
-          child: const Text('同意', style: TextStyle(fontSize: 16)),
-        ),
-        Center(
-          child: TextButton(
-            onPressed: () => SystemNavigator.pop(),
-            child: const Text('不同意',
-                style: TextStyle(color: Color(0xff333333), fontSize: 16)),
-          ),
-        ),
-      ],
     ),
+    barrierDismissible: false,
   );
 }
 
@@ -108,6 +113,153 @@ Future<void> logoffDialog() async {
     onConfirm: () {
       Get.toNamed(AppRoutes.logoffDetailPage);
     },
+  );
+}
+
+/// 版本更新
+Future<void> versionDialog() async {
+  final logic = Get.find<DownloadLogic>();
+  await logic.getPackageInfo();
+  Get.dialog(
+    Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/images/version_bg.png'),
+              ),
+            ),
+            width: 280.w,
+            height: 275.h,
+            padding: EdgeInsets.all(16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.symmetric(horizontal: 8.w),
+                    children: [
+                      SizedBox(height: 18.h),
+                      Text(
+                        '发现新版本',
+                        style: TextStyle(
+                          fontSize: 21.w,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                      Text(
+                        'V${logic.versionModel.value!.version}',
+                        style:
+                            TextStyle(color: Color(0xff999999), fontSize: 13.w),
+                      ),
+                      SizedBox(height: 15.h),
+                      Text(
+                        '更新内容：',
+                        style: TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      Text(
+                        logic.versionModel.value?.content ?? '',
+                        style: TextStyle(
+                          color: Color(0xff333333),
+                          fontSize: 12.w,
+                          height: 1.5.h,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 10.h),
+                if (logic.isDownloading.value)
+                  Column(
+                    children: [
+                      Container(
+                        width: 248.w,
+                        height: 2.h,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[100],
+                          borderRadius: BorderRadius.circular(1.r),
+                        ),
+                        child: Stack(
+                          children: [
+                            Container(
+                              width: 248.w * logic.downloadProgress.value,
+                              height: 2.h,
+                              decoration: BoxDecoration(
+                                color: Color(0xffFFCD01),
+                                borderRadius: BorderRadius.circular(1.r),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 6.h),
+                      Text(
+                        logic.downloadProgress.value < 1
+                            ? '请勿退出，正在下载 ${(logic.downloadProgress.value * 100).toStringAsFixed(0)}%'
+                            : '下载完成 100%',
+                        style:
+                            TextStyle(color: Color(0xff333333), fontSize: 12),
+                      ),
+                    ],
+                  ),
+                if (!logic.isDownloading.value)
+                  Column(
+                    children: [
+                      Row(
+                        children: [
+                          if (logic.versionModel.value!.isForce == 0)
+                            Expanded(
+                              child: ConfirmButton(
+                                isPadding: false,
+                                padding: 10.h,
+                                fontSize: 14.w,
+                                color: Colors.grey[200],
+                                text: '取消',
+                                onPressed: () => Get.back(),
+                              ),
+                            ),
+                          if (logic.versionModel.value!.isForce == 0)
+                            SizedBox(width: 16.w),
+                          Expanded(
+                            child: ConfirmButton(
+                              isPadding: false,
+                              padding: 10.h,
+                              fontSize: 14.w,
+                              text: '立即更新',
+                              onPressed: () async {
+                                if (Platform.isAndroid) {
+                                  await logic.startDownload(
+                                      logic.versionModel.value!.url);
+                                } else if (Platform.isIOS) {
+                                  await launchUrl(Uri.parse(
+                                      'https://itunes.apple.com/us/app/apple-store/id6739243009'));
+                                }
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          Positioned(
+            top: -26.h,
+            right: 16.w,
+            child: Image.asset(
+              'assets/images/version_update.png',
+              width: 104.w,
+            ),
+          ),
+        ],
+      ),
+    ),
+    barrierDismissible: false,
   );
 }
 

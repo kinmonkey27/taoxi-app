@@ -1,6 +1,5 @@
 import 'package:boss_im/api/goods.dart';
 import 'package:boss_im/models/goods.dart';
-import 'package:boss_im/pages/goods/goods_logic.dart';
 import 'package:boss_im/routes/app_pages.dart';
 import 'package:boss_im/widget/list.dart';
 import 'package:flutter/cupertino.dart';
@@ -48,7 +47,6 @@ class SearchLogic extends GetxController {
   @override
   void onClose() {
     searchKey.dispose();
-    baseLogic.onRefresh();
     super.onClose();
   }
 }

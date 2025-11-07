@@ -16,7 +16,11 @@ class GoodsPage extends StatelessWidget {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: GestureDetector(
-          onTap: () => Get.toNamed(AppRoutes.searchPage),
+          onTap: () async {
+            final res = await Get.toNamed(AppRoutes.searchPage);
+            print(res);
+            logic.baseLogic.onRefresh();
+          },
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             decoration: BoxDecoration(
@@ -177,7 +181,6 @@ class GoodsPage extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    SizedBox(height: 6.h),
                     Spacer(),
                     Row(
                       children: [

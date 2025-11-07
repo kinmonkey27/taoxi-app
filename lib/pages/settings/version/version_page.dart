@@ -1,3 +1,4 @@
+import 'package:boss_im/widget/dialog.dart';
 import 'package:boss_im/widget/divider.dart';
 import 'package:boss_im/widget/rowTile.dart';
 import 'package:boss_im/getX/download_logic.dart';
@@ -72,9 +73,7 @@ class VersionPage extends StatelessWidget {
                             ),
                           )
                         : SizedBox(),
-                    onTap: () {
-                      logic.getVersion();
-                    },
+                    onTap: versionDialog,
                   ),
                   const DividerLine(),
                   const RowTile(
