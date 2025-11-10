@@ -7,21 +7,25 @@ class NullPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Image.asset(
             'assets/images/null.png',
             width: 240.w,
             height: 224.h,
           ),
-          SizedBox(height: 16.h),
           Text(
             'noDataAvailable'.tr,
-            style: TextStyle(fontSize: 16.w, color: Color(0xff999999)),
+            style: TextStyle(color: Colors.grey),
           ),
+          SizedBox(height: 32.h),
         ],
       ),
     );

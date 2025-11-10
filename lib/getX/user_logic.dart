@@ -18,7 +18,7 @@ class UserLogic extends GetxController {
   Future<void> getInfo() async {
     try {
       final data = await getUserInfo();
-      print(data);
+      // print(data);
       userModel.value = UserModel.fromJson(data);
     } catch (e) {
       print(e);

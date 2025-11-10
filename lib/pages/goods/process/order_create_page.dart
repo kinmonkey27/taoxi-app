@@ -281,23 +281,27 @@ class OrderCreatePage extends StatelessWidget {
 
   Widget bottomNavigation() {
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 36.h),
       color: Colors.white,
       child: Row(
         children: [
-          Text(
-            'shop.amountDue'.tr,
-            style: TextStyle(fontSize: 12.w),
-          ),
-          Text(
-            '¥${logic.goodsModel.value!.goodPrice}',
-            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 19.w),
+          SizedBox(width: 16.w),
+          Row(
+            children: [
+              Text(
+                'shop.amountDue'.tr,
+                style: TextStyle(fontSize: 12.w),
+              ),
+              Text(
+                '¥${logic.goodsModel.value!.goodPrice}',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20.w),
+              ),
+            ],
           ),
           const Spacer(),
           SizedBox(
-            width: 110.w,
+            width: 140.w,
             child: ConfirmButton(
-              isPadding: false,
+              padding: 10.h,
               text: 'shop.submitNow'.tr,
               onPressed: logic.create,
             ),

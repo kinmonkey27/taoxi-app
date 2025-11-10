@@ -70,11 +70,7 @@ class GoodsPage extends StatelessWidget {
                       slivers: [
                         productHeader(),
                         productTab(),
-                        logic.baseLogic.list.isNotEmpty
-                            ? productList()
-                            : SliverToBoxAdapter(
-                                child: NullPage(),
-                              ),
+                        productList(),
                       ],
                     ),
                   ),
@@ -148,130 +144,139 @@ class GoodsPage extends StatelessWidget {
   Widget productList() {
     return Obx(() {
       final list = logic.baseLogic.list;
-      return SliverGrid(
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 10.h,
-          mainAxisSpacing: 10.w,
-          childAspectRatio: 173 / 282,
-        ),
-        delegate: SliverChildBuilderDelegate(
-          childCount: list.length,
-          (context, index) {
-            final item = list[index];
-            return InkWell(
-              onTap: () => logic.getDetail(item.uuid),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                clipBehavior: Clip.hardEdge,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Image.network(
-                      item.goodThumb,
-                      height: 172.h,
-                      width: double.infinity,
-                      fit: BoxFit.fill,
-                    ),
-                    SizedBox(height: 6.h),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 10.w),
-                      child: Text(
-                        item.goodName,
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+      return list.isNotEmpty
+          ? SliverGrid(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 10.h,
+                mainAxisSpacing: 10.w,
+                childAspectRatio: 173 / 282,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                childCount: list.length,
+                (context, index) {
+                  final item = list[index];
+                  return InkWell(
+                    onTap: () => logic.getDetail(item.uuid),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10.r),
                       ),
-                    ),
-                    Spacer(),
-                    Row(
-                      children: [
-                        SizedBox(width: 10.w),
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Color(0xffFFEFEC),
-                            borderRadius: BorderRadius.circular(2.r),
-                            border: Border.all(
-                              color: Color(0x40EE0000),
-                              width: .5.w,
+                      clipBehavior: Clip.hardEdge,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Image.network(
+                            item.goodThumb,
+                            height: 172.h,
+                            width: double.infinity,
+                            fit: BoxFit.fill,
+                          ),
+                          SizedBox(height: 6.h),
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 10.w),
+                            child: Text(
+                              item.goodName,
+                              style: TextStyle(fontWeight: FontWeight.w600),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
+                          Spacer(),
+                          Row(
                             children: [
+                              SizedBox(width: 10.w),
                               Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 3.w, vertical: 2.h),
                                 decoration: BoxDecoration(
-                                    color: Color(0xffFA2C18),
-                                    borderRadius: BorderRadius.circular(2.r)),
-                                child: Text(
-                                  'shop.reward'.tr,
-                                  style: TextStyle(
-                                    fontSize: 9.w,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
+                                  color: Color(0xffFFEFEC),
+                                  borderRadius: BorderRadius.circular(2.r),
+                                  border: Border.all(
+                                    color: Color(0x40EE0000),
+                                    width: .5.w,
                                   ),
                                 ),
-                              ),
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 6.w),
-                                child: Text(
-                                  '${item.givePoint} ${'shop.points'.tr}',
-                                  style: TextStyle(
-                                    fontSize: 9.w,
-                                    fontWeight: FontWeight.w600,
-                                    color: Color(0xffFA2C18),
-                                  ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 3.w, vertical: 2.h),
+                                      decoration: BoxDecoration(
+                                          color: Color(0xffFA2C18),
+                                          borderRadius:
+                                              BorderRadius.circular(2.r)),
+                                      child: Text(
+                                        'shop.reward'.tr,
+                                        style: TextStyle(
+                                          fontSize: 9.w,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                    Container(
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 6.w),
+                                      child: Text(
+                                        '${item.givePoint} ${'shop.points'.tr}',
+                                        style: TextStyle(
+                                          fontSize: 9.w,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xffFA2C18),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                      ],
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              SizedBox(width: 10.w),
+                              Text(
+                                '¥',
+                                style: TextStyle(
+                                  color: Color(0xffFA2C18),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              Text(
+                                '${item.goodPrice}',
+                                style: TextStyle(
+                                  fontSize: 20.w,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0xffFA2C18),
+                                ),
+                              ),
+                              SizedBox(width: 4.w),
+                              Text(
+                                '¥${item.linePrice}',
+                                style: TextStyle(
+                                  fontSize: 12.w,
+                                  color: Color(0xff9E9E9E),
+                                  decoration: TextDecoration.lineThrough,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10.h),
+                        ],
+                      ),
                     ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        SizedBox(width: 10.w),
-                        Text(
-                          '¥',
-                          style: TextStyle(
-                            color: Color(0xffFA2C18),
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        Text(
-                          '${item.goodPrice}',
-                          style: TextStyle(
-                            fontSize: 20.w,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xffFA2C18),
-                          ),
-                        ),
-                        SizedBox(width: 4.w),
-                        Text(
-                          '¥${item.linePrice}',
-                          style: TextStyle(
-                            fontSize: 12.w,
-                            color: Color(0xff9E9E9E),
-                            decoration: TextDecoration.lineThrough,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10.h),
-                  ],
-                ),
+                  );
+                },
+              ),
+            )
+          : SliverToBoxAdapter(
+              child: SizedBox(
+                height: 400.h,
+                child: NullPage(),
               ),
             );
-          },
-        ),
-      );
     });
   }
 }

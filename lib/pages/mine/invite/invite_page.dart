@@ -80,8 +80,8 @@ class InvitePage extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '分享二维码或链接给好友'.tr,
-                          style: TextStyle(fontSize: 13.w),
+                          '加入淘喜，共赢积分好礼'.tr,
+                          style: TextStyle(fontSize: 13.w, color: Colors.grey),
                         ),
                       ],
                     ),
@@ -160,7 +160,6 @@ class InvitePage extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            flex: 2,
             child: ConfirmButton(
               color: const Color(0x101E242E),
               isPadding: false,
@@ -170,10 +169,10 @@ class InvitePage extends StatelessWidget {
                 final String link =
                     'https://app.bosshome.cn/qrcode/?code=$code';
                 final String text = '''
-${"referralCode".trArgs([code])}
-${"step1".trArgs([link])}
-${"step2".tr}
-${"step3".tr}
+${'邀请码【$code】'}
+${'第1步: 复制下方链接浏览器打开：$link'}
+${"第2步: 下载淘喜 APP，注册填写邀请码".tr}
+${"第3步: 加入淘喜，一起发现好物，共赢积分好礼".tr}
 ''';
                 copy(text);
               },
@@ -181,7 +180,6 @@ ${"step3".tr}
           ),
           SizedBox(width: 10.h),
           Expanded(
-            flex: 3,
             child: ConfirmButton(
               isPadding: false,
               text: '保存二维码'.tr,

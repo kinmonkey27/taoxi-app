@@ -28,6 +28,8 @@ const Map<String, String> zh_CN = {
   "verificationCode": "验证码",
   "inviteCode": "邀请码",
   "payment": "付款方式",
+  "name": "联系人",
+  "address": "地址",
   "hint": "请输入%s",
   "select": "请选择%s",
   "label.rememberAccount": "记住账号",

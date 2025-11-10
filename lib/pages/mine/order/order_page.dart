@@ -1,7 +1,6 @@
 import 'package:boss_im/pages/mine/order/order_logic.dart';
 import 'package:boss_im/widget/button.dart';
 import 'package:boss_im/widget/divider.dart';
-import 'package:boss_im/widget/keep_alive.dart';
 import 'package:boss_im/widget/list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

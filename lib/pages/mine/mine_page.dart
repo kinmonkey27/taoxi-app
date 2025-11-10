@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 final List<Map<String, dynamic>> vipList = [
   {
@@ -32,7 +33,7 @@ final List<Map<String, dynamic>> rightsList = [
   },
   {
     'icon': 'mine_order_points',
-    'title': 'me.selfOrders'.tr,
+    'title': 'me.pointsOrders'.tr,
     'page': AppRoutes.orderPointsPage,
   },
 ];
@@ -77,32 +78,40 @@ class MinePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xffFCF3B1),
-              Color(0xfff5f5f5),
-            ],
-            stops: [0.0, 0.3],
-          ),
-        ),
-        child: SafeArea(
-          child: SmartRefresher(
-            controller: refreshController,
-            onRefresh: () {
-              user.getInfo();
-              refreshController.refreshCompleted();
-            },
-            header: const WaterDropHeader(complete: Text('刷新成功')),
-            child: ListView(
-              children: [
-                userInfo(),
-                member(),
-                services(),
+      body: VisibilityDetector(
+        key: const Key('Key'), // 固定 key
+        onVisibilityChanged: (info) async {
+          if (info.visibleFraction > 0.1) {
+            user.getInfo();
+          }
+        },
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xffFCF3B1),
+                Color(0xfff5f5f5),
               ],
+              stops: [0.0, 0.3],
+            ),
+          ),
+          child: SafeArea(
+            child: SmartRefresher(
+              controller: refreshController,
+              onRefresh: () {
+                user.getInfo();
+                refreshController.refreshCompleted();
+              },
+              header: const WaterDropHeader(complete: Text('刷新成功')),
+              child: ListView(
+                children: [
+                  userInfo(),
+                  member(),
+                  services(),
+                ],
+              ),
             ),
           ),
         ),

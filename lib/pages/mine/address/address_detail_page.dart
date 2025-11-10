@@ -104,9 +104,13 @@ class AddressDetailPage extends StatelessWidget {
         floatingLabelBehavior: FloatingLabelBehavior.always,
         prefix: SizedBox(
           width: 80.w,
-          child: Text(label.tr, style: TextStyle(fontSize: 15.w)),
+          child: Text(
+            label.tr,
+            style: TextStyle(fontSize: 15.w, color: Color(0xff333333)),
+          ),
         ),
         hintText: hint(hintText.tr),
+        hintStyle: TextStyle(color: Color(0xffcccccc)),
         suffixIcon: hasText && focused
             ? GestureDetector(
                 onTap: () => controller.clear(),

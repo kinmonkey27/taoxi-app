@@ -41,11 +41,7 @@ class TeamPage extends StatelessWidget {
                     slivers: [
                       header(),
                       tab(),
-                      logic.baseLogic.list.isNotEmpty
-                          ? productList()
-                          : SliverToBoxAdapter(
-                              child: NullPage(),
-                            ),
+                      productList(),
                     ],
                   ),
                 ),
@@ -89,15 +85,15 @@ class TeamPage extends StatelessWidget {
             ),
             Row(
               children: [
-                inviteColumn(model.gmv, '团队总消费额'.tr),
+                inviteColumn(model.teamGmv, '团队总消费额'.tr),
                 Expanded(flex: 2, child: SizedBox()),
               ],
             ),
             Row(
               children: [
                 inviteColumn(model.myGmv, '我的消费额'.tr),
-                inviteColumn(model.sonGmv, '直接消费额'.tr),
-                inviteColumn(model.teamGmv, '间接消费额'.tr),
+                inviteColumn(model.gmv, '直接消费额'.tr),
+                inviteColumn(model.sonGmv, '间接消费额'.tr),
               ],
             ),
           ],
@@ -142,71 +138,81 @@ class TeamPage extends StatelessWidget {
   Widget productList() {
     return Obx(() {
       final list = logic.baseLogic.list;
-      return SliverList(
-        delegate: SliverChildBuilderDelegate(
-          childCount: list.length,
-          (context, index) {
-            final item = list[index];
-            return Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-              margin: EdgeInsets.symmetric(horizontal: 10.w),
-              padding: EdgeInsets.fromLTRB(15.w, 16.h, 15.w, 12.h),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(22.w),
-                      child: Image.network(item.avatar,
-                          height: 36.w, width: 36.w, fit: BoxFit.cover),
-                    ),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(item.nickname,
-                              style: TextStyle(
-                                  fontSize: 15.w, fontWeight: FontWeight.w600)),
-                          Text(item.createdAt,
-                              style: TextStyle(
-                                  color: Colors.grey, fontSize: 13.w)),
-                        ],
-                      ),
-                    ),
-                  ]),
-                  SizedBox(height: 8.h),
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+      return list.isNotEmpty
+          ? SliverList(
+              delegate: SliverChildBuilderDelegate(
+                childCount: list.length,
+                (context, index) {
+                  final item = list[index];
+                  return Container(
                     decoration: BoxDecoration(
-                      color: Color(0xfff7f7f7),
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        colors: [Color(0x40D8D8D8), Color(0x00D8D8D8)],
-                      ),
-                      borderRadius: BorderRadius.circular(8.r),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12.r),
                     ),
-                    child: Row(
+                    margin: EdgeInsets.symmetric(horizontal: 10.w),
+                    padding: EdgeInsets.fromLTRB(15.w, 16.h, 15.w, 12.h),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        inviteRow('直接成员(人)'.tr, '${item.sonNum}'),
-                        Spacer(),
-                        inviteRow('我的消费额(元)'.tr, '${item.myGmv}'),
+                        Row(children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(22.w),
+                            child: Image.network(item.avatar,
+                                height: 36.w, width: 36.w, fit: BoxFit.cover),
+                          ),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(item.nickname,
+                                    style: TextStyle(
+                                        fontSize: 15.w,
+                                        fontWeight: FontWeight.w600)),
+                                Text(item.createdAt,
+                                    style: TextStyle(
+                                        color: Colors.grey, fontSize: 13.w)),
+                              ],
+                            ),
+                          ),
+                        ]),
+                        SizedBox(height: 8.h),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 12.w, vertical: 6.h),
+                          decoration: BoxDecoration(
+                            color: Color(0xfff7f7f7),
+                            gradient: LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [Color(0x40D8D8D8), Color(0x00D8D8D8)],
+                            ),
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          child: Row(
+                            children: [
+                              inviteRow('直接成员(人)'.tr, '${item.sonNum}'),
+                              Spacer(),
+                              inviteRow('我的消费额(元)'.tr, '${item.myGmv}'),
+                            ],
+                          ),
+                        ),
+                        if (list.length - 1 != index)
+                          Divider(color: Colors.grey[100])
                       ],
                     ),
-                  ),
-                  if (list.length - 1 != index) Divider(color: Colors.grey[100])
-                ],
+                  );
+                },
+              ),
+            )
+          : SliverToBoxAdapter(
+              child: Container(
+                margin: EdgeInsets.symmetric(horizontal: 10.w),
+                height: 320.h,
+                child: NullPage(),
               ),
             );
-          },
-        ),
-      );
     });
   }
 

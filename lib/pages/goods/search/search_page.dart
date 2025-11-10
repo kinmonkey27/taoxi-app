@@ -1,3 +1,4 @@
+import 'package:boss_im/pages/goods/goods_logic.dart';
 import 'package:boss_im/pages/goods/search/search_logic.dart';
 import 'package:boss_im/utils/i18n.dart';
 import 'package:boss_im/widget/list.dart';
@@ -9,6 +10,7 @@ import 'package:get/get.dart';
 class SearchPage extends StatelessWidget {
   SearchPage({super.key});
   final logic = Get.find<SearchLogic>();
+  final goods = Get.find<GoodsLogic>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -94,7 +96,7 @@ class SearchPage extends StatelessWidget {
 
   Widget listItem(item) {
     return InkWell(
-      onTap: () => logic.getDetail(item.uuid),
+      onTap: () => goods.getDetail(item.uuid),
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,

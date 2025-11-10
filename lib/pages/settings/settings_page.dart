@@ -33,11 +33,11 @@ class SettingsPage extends StatelessWidget {
             onTap: () => Get.toNamed(AppRoutes.accountPage),
           ),
           const DividerLine(),
-          RowTile(
-            title: 'settings.language'.tr,
-            onTap: () => Get.toNamed(AppRoutes.languagePage),
-          ),
-          const DividerLine(),
+          // RowTile(
+          //   title: 'settings.language'.tr,
+          //   onTap: () => Get.toNamed(AppRoutes.languagePage),
+          // ),
+          // const DividerLine(),
           RowTile(
             title: 'settings.agreements'.tr,
             onTap: () => Get.toNamed(AppRoutes.protocolPage),
