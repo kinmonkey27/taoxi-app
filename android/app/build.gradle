@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.shop.taoxi.test"
+        applicationId = "com.shop.taoxi"
 //        minSdk = flutter.minSdkVersion
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
