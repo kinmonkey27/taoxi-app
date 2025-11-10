@@ -29,9 +29,9 @@ android {
     }
     signingConfigs {
         release {
-            keyAlias 'key0'
+            keyAlias 'taoxiKey'
             keyPassword '123456'
-            storeFile file('./boss.jks')
+            storeFile file('./taoxi.jks')
             storePassword '123456'
         }
     }
