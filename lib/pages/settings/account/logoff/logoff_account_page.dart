@@ -62,27 +62,21 @@ class LogoffAccountPage extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: Container(
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 36.h),
-        decoration: const BoxDecoration(
-          color: Color(0xffffffff),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0xffDFDFDF),
-              spreadRadius: .2,
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ConfirmButton(
-              isPadding: false,
-              text: 'btn.deleteAccount'.tr,
-              onPressed: logoffDialog,
-            ),
-            SizedBox(height: 8.h),
-            bottomNavigation()
-          ],
+        padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
+        color: Colors.white,
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ConfirmButton(
+                isPadding: false,
+                text: 'btn.deleteAccount'.tr,
+                onPressed: logoffDialog,
+              ),
+              SizedBox(height: 8.h),
+              bottomNavigation()
+            ],
+          ),
         ),
       ),
     );

@@ -62,13 +62,13 @@ class SettingsPage extends StatelessWidget {
               ],
             ),
             height: 44.h,
-            margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
             width: double.infinity,
             child: Text(
               'btn.logout'.tr,
               style: TextStyle(
                 fontSize: 16.w,
-                color: Color(0xff999999),
+                color: Colors.grey,
               ),
             ),
           ),

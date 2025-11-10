@@ -58,11 +58,12 @@ class ConfirmButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      bottom: isPadding,
       child: Container(
         width: double.infinity,
-        padding: isPadding
-            ? EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0)
-            : EdgeInsets.zero,
+        // padding: isPadding
+        //     ? EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0)
+        //     : EdgeInsets.zero,
         child: FilledButton.tonal(
           style: FilledButton.styleFrom(
             padding: EdgeInsets.symmetric(

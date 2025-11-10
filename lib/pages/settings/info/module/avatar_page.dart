@@ -25,12 +25,12 @@ class AvatarPage extends StatelessWidget {
         ],
       ),
       body: Center(
-        child: Obx(() {
-          return AspectRatio(
+        child: Obx(
+          () => AspectRatio(
             aspectRatio: 1,
             child: Image.network(logic.avatar.value, fit: BoxFit.cover),
-          );
-        }),
+          ),
+        ),
       ),
     );
   }
@@ -72,7 +72,6 @@ class AvatarPage extends StatelessWidget {
               ],
             ),
           ),
-          isScrollControlled: false, // 是否可滚动
           backgroundColor: Colors.white, // 背景透明，保留圆角
         );
       },
